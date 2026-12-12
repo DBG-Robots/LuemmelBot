@@ -18,9 +18,9 @@ Der LümmelBot ist der Nachfolger des [RockBots](https://github.com/DBG-Robots/R
 | [WAGO-Klemmen 221-412 (5 Stück)](https://www.aliexpress.com/item/1005012151944981.html) | 1 | 3,85 € | 6,85 € | AliExpress, MMLe Electronic Store | 15.07.2026 |
 | [USB-Kameramodul „Webcam USB2.0“ (Variante unbekannt)](https://www.aliexpress.com/item/1005001630814040.html) | 1 | – | – | AliExpress, SFK SECURITY Store | 15.07.2026; zusammen mit der nächsten Zeile in einer Bestellung für 45,21 € |
 | [USB-Kameramodul „4MP USB Module Wide Angle“ (Variante unbekannt)](https://www.aliexpress.com/item/1005004968030691.html) | 1 | – | 45,21 € | AliExpress, SFK SECURITY Store | 15.07.2026; Gesamtbetrag beider Kameramodule |
-| MakerBeam Deluxe Set | 1 | – | – | – | Preis und Link offen |
+| [MakerBeam Premium Starter Kit schwarz (10 × 10 mm)](https://www.makerbeam.com/makerbeam-makerbeam-starter-kit-black-premium.html) | 1 | 145,75 € | 145,75 € | MakerBeam | Listenpreis vom 12.12.2026, ohne Versand; tatsächlich bezahlter Preis offen |
 
-**Summe in Euro: 157,27 €** (ohne die Radnaben in US-Dollar und ohne das MakerBeam Deluxe Set)
+**Summe in Euro: 303,02 €** (ohne die Radnaben in US-Dollar)
 
 ## Vom RockBot übernommen
 
