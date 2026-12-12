@@ -8,15 +8,16 @@ Der LümmelBot ist der Nachfolger des [RockBots](https://github.com/DBG-Robots/R
 
 | Teil | Anzahl | Einzelpreis | Bezahlt | Shop | Hinweis |
 |---|--:|--:|--:|---|---|
-| Radnaben 17 mm Sechskant (Traxxas E-REVO), rot, 2er-Set | 2 Sets | US$ 5,98 | US$ 14,88 | AliExpress, RED SPIDER Store | 21.09.2026; Betrag in US-Dollar inkl. Versand, Umrechnung offen |
-| Hutmuttern DIN 1587 M6, Edelstahl 304, 20 Stück | 1 | 2,85 € | 5,80 € | AliExpress, CANOT Hardware Store | 15.07.2026 |
-| Wellenklemmringe 4 mm (5 Stück je Packung) | 2 | 2,59 € | 14,34 € | AliExpress, Shop1105475830 Store | 15.07.2026; Gesamtbetrag der Bestellung |
-| Linearwelle 4 mm × 500 mm (5 Stück) | 1 | 8,59 € | 11,23 € | AliExpress, SY Hinges Store | 15.07.2026 |
-| AXSPEED Metall-Stoßdämpfer 80 mm, rot (4er-Set) | 3 | 14,39 € | 42,80 € | AliExpress, AXSPEED RC Model Store | 15.07.2026; 3 Sets = 12 Stück |
-| Kippschalter KCD11 10 × 15 mm (5 Stück) | 1 | 2,05 € | 5,19 € | AliExpress, Shop1103666344 Store | 15.07.2026 |
-| USB-Kamera 160° Weitwinkel, 5 MP, 1,8 mm, 2K | 1 | 24,39 € | 25,85 € | AliExpress, Shop1987458 Store | 15.07.2026 |
-| WAGO-Klemmen 221-412 (5 Stück) | 1 | 3,85 € | 6,85 € | AliExpress, MMLe Electronic Store | 15.07.2026 |
-| USB-Kameramodul (Weitwinkel, 4 MP) | – | – | 45,21 € | AliExpress, SFK SECURITY Store | 15.07.2026; genaue Variante und Stückzahl offen |
+| [Radnaben 17 mm Sechskant (Traxxas E-REVO), rot, 2er-Set](https://www.aliexpress.com/item/1005005917333291.html) | 2 Sets | US$ 5,98 | US$ 14,88 | AliExpress, RED SPIDER Store | 21.09.2026; Betrag in US-Dollar inkl. Versand, Umrechnung offen |
+| [Hutmuttern DIN 1587 M6, Edelstahl 304, 20 Stück](https://www.aliexpress.com/item/1005008234345441.html) | 1 | 2,85 € | 5,80 € | AliExpress, CANOT Hardware Store | 15.07.2026 |
+| [Wellenklemmringe 4 mm (5 Stück je Packung)](https://www.aliexpress.com/item/1005012580624664.html) | 2 | 2,59 € | 14,34 € | AliExpress, Shop1105475830 Store | 15.07.2026; Gesamtbetrag der Bestellung |
+| [Linearwelle 4 mm × 500 mm (5 Stück)](https://www.aliexpress.com/item/1005009384686024.html) | 1 | 8,59 € | 11,23 € | AliExpress, SY Hinges Store | 15.07.2026 |
+| [AXSPEED Metall-Stoßdämpfer 80 mm, rot (4er-Set)](https://www.aliexpress.com/item/1005009981344201.html) | 3 | 14,39 € | 42,80 € | AliExpress, AXSPEED RC Model Store | 15.07.2026; 3 Sets = 12 Stück |
+| [Kippschalter KCD11 10 × 15 mm (5 Stück)](https://www.aliexpress.com/item/1005009143297950.html) | 1 | 2,05 € | 5,19 € | AliExpress, Shop1103666344 Store | 15.07.2026 |
+| [USB-Kamera 160° Weitwinkel, 5 MP, 1,8 mm, 2K](https://www.aliexpress.com/item/1005007647171855.html) | 1 | 24,39 € | 25,85 € | AliExpress, Shop1987458 Store | 15.07.2026 |
+| [WAGO-Klemmen 221-412 (5 Stück)](https://www.aliexpress.com/item/1005012151944981.html) | 1 | 3,85 € | 6,85 € | AliExpress, MMLe Electronic Store | 15.07.2026 |
+| [USB-Kameramodul „Webcam USB2.0“ (Variante unbekannt)](https://www.aliexpress.com/item/1005001630814040.html) | 1 | – | – | AliExpress, SFK SECURITY Store | 15.07.2026; zusammen mit der nächsten Zeile in einer Bestellung für 45,21 € |
+| [USB-Kameramodul „4MP USB Module Wide Angle“ (Variante unbekannt)](https://www.aliexpress.com/item/1005004968030691.html) | 1 | – | 45,21 € | AliExpress, SFK SECURITY Store | 15.07.2026; Gesamtbetrag beider Kameramodule |
 | MakerBeam Deluxe Set | 1 | – | – | – | Preis und Link offen |
 
 **Summe in Euro: 157,27 €** (ohne die Radnaben in US-Dollar und ohne das MakerBeam Deluxe Set)
