@@ -1,15 +1,17 @@
 Teil,Anzahl,Einzelpreis_EUR,Bezahlt_EUR_inkl_Versand,Bezahlt_USD_inkl_Versand,Herkunft,Hinweis,Link
-"Radnaben 17 mm Sechskant (Traxxas E-REVO), rot, 2er-Set",2 Sets,5.98,,14.88,"AliExpress, RED SPIDER Store","21.09.2026; Betrag in US-Dollar inkl. Versand, Umrechnung offen",https://www.aliexpress.com/item/1005005917333291.html
+"Radnaben 17 mm Sechskant (Traxxas E-REVO), rot, 2er-Set",2 Sets,,12.95,14.88,"AliExpress, RED SPIDER Store","21.09.2026; bezahlt wurden US$ 14,88 inkl. Versand, umgerechnet mit dem EZB-Referenzkurs vom 21.09.2026 (1,149 US$ je €)",https://www.aliexpress.com/item/1005005917333291.html
 "Hutmuttern DIN 1587 M6, Edelstahl 304, 20 Stück",1,2.85,5.80,,"AliExpress, CANOT Hardware Store",15.07.2026,https://www.aliexpress.com/item/1005008234345441.html
 Wellenklemmringe 4 mm (5 Stück je Packung),2,2.59,14.34,,"AliExpress, Shop1105475830 Store",15.07.2026; Gesamtbetrag der Bestellung,https://www.aliexpress.com/item/1005012580624664.html
 Linearwelle 4 mm × 500 mm (5 Stück),1,8.59,11.23,,"AliExpress, SY Hinges Store",15.07.2026,https://www.aliexpress.com/item/1005009384686024.html
 "AXSPEED Metall-Stoßdämpfer 80 mm, rot (4er-Set)",3,14.39,42.80,,"AliExpress, AXSPEED RC Model Store",15.07.2026; 3 Sets = 12 Stück,https://www.aliexpress.com/item/1005009981344201.html
 Kippschalter KCD11 10 × 15 mm (5 Stück),1,2.05,5.19,,"AliExpress, Shop1103666344 Store",15.07.2026,https://www.aliexpress.com/item/1005009143297950.html
-"USB-Kamera 160° Weitwinkel, 5 MP, 1,8 mm, 2K",1,24.39,25.85,,"AliExpress, Shop1987458 Store",15.07.2026,https://www.aliexpress.com/item/1005007647171855.html
+"USB-Kamera 160°-Fisheye, 5 MP, 1,8 mm, 2K (mit Gehäuse)",1,24.39,25.85,,"AliExpress, Shop1987458 Store",15.07.2026; verbaut,https://www.aliexpress.com/item/1005007647171855.html
 WAGO-Klemmen 221-412 (5 Stück),1,3.85,6.85,,"AliExpress, MMLe Electronic Store",15.07.2026,https://www.aliexpress.com/item/1005012151944981.html
-USB-Kameramodul „Webcam USB2.0“ (Variante unbekannt),1,,,,"AliExpress, SFK SECURITY Store","15.07.2026; zusammen mit der nächsten Zeile in einer Bestellung für 45,21 €",https://www.aliexpress.com/item/1005001630814040.html
-USB-Kameramodul „4MP USB Module Wide Angle“ (Variante unbekannt),1,,45.21,,"AliExpress, SFK SECURITY Store",15.07.2026; Gesamtbetrag beider Kameramodule,https://www.aliexpress.com/item/1005004968030691.html
+"USB-Kameramodul „Webcam USB2.0“ mit wechselbarem Objektiv (2,8 bis 16 mm)",1,,,,"AliExpress, SFK SECURITY Store","15.07.2026; nicht verbaut. Beide SFK-Module zusammen: 45,21 €",https://www.aliexpress.com/item/1005001630814040.html
+"USB-Kameramodul „4MP USB Module Wide Angle“ (Fisheye, Objektiv 1,7 / 1,8 / 2,1 mm wählbar)",1,,45.21,,"AliExpress, SFK SECURITY Store","15.07.2026; verbaut. Gesamtbetrag beider SFK-Module. Welche Objektivvariante, steht nicht in der Bestellliste",https://www.aliexpress.com/item/1005004968030691.html
 MakerBeam Premium Starter Kit schwarz (10 × 10 mm),1,145.75,145.75,,gekauft (MakerBeam),"Listenpreis vom 12.12.2026, ohne Versand; tatsächlich bezahlter Preis offen",https://www.makerbeam.com/makerbeam-makerbeam-starter-kit-black-premium.html
+Livox Mid-360S (3D-LiDAR),1,772.95,,,"noch nicht bestellt, selbst bezahlen","Listenpreis bei Funduino vom 13.12.2026 inkl. MwSt., zzgl. Versand",https://funduinoshop.com/en/robotics/livox-lidar/livox-mid360s/livox-mid-360s-lidar
+"EduArt Minipanel mit TMF8829 (3D-ToF-Sensor, 28 × 24 mm)",4,,,,noch nicht bestellt,"Preis auf Anfrage bei EduArt, Bezugsweg noch offen",https://eduart-robotik.com/de/products/sensorring-vision360.html
 Gleichstrommotoren Faulhaber 2232U024SR mit Planetengetrieben 22GPT,6,,,,"vom RockBot übernommen (gestellt von Herrn May, EduArt)",Preis steht in der BOM des RockBots,
 "Räder: Pxyelec Pentagramm-Felgen mit Reifen, 17 mm Sechskant",6,,,,vom RockBot übernommen,Preis steht in der BOM des RockBots,
 "Raspberry Pi 5, 8 GB",1,,,,vom RockBot übernommen,Preis steht in der BOM des RockBots,
