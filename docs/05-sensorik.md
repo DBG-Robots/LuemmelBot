@@ -56,11 +56,17 @@ Sichtbarer ebener Boden bis 1 m ab Robotermitte (reine Geometrie mit Verdeckung 
 
 Rundum sieht der LiDAR eine Wand in 3 m Abstand bis 1 m Höhe zu 70 % (Wettbewerb) bzw. 59 % (W-Seminar).
 
-![Wettbewerb](../sichtfeld/bilder/sichtfeld-wettbewerb.png)
+Die Sichtfelder in der Marsumgebung: LiDAR in Cyan, ToF-Sensoren in Orange.
 
-![W-Seminar](../sichtfeld/bilder/sichtfeld-wseminar.png)
+**Wettbewerb**
 
-Cyan: nur LiDAR, Orange: nur ToF, Grün: beide.
+![Sichtfeld der Wettbewerbsvariante in der Marsumgebung](../sichtfeld/bilder/mars-wettbewerb.gif)
+
+**W-Seminar**
+
+![Sichtfeld der W-Seminar-Variante in der Marsumgebung](../sichtfeld/bilder/mars-wseminar.gif)
+
+Die Bodenabdeckung (Cyan nur LiDAR, Orange nur ToF, Grün beide) zeigt die interaktive Ansicht [sichtfeld.html](../sichtfeld/sichtfeld.html), siehe [sichtfeld/](../sichtfeld/README.md).
 
 ## Was die Varianten bedeuten
 

@@ -2,7 +2,7 @@
 
 RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger des [RockBots](https://github.com/DBG-Robots/RockBot). Sechs Räder mit Doppelquerlenker-Aufhängung, die neben dem Frame sitzt statt darunter.
 
-![Sichtfeld des LümmelBots in der Wettbewerbsvariante](sichtfeld/bilder/sichtfeld-wettbewerb.png)
+![Sichtfeld des LümmelBots in der Wettbewerbsvariante, Marsumgebung](sichtfeld/bilder/mars-wettbewerb.gif)
 
 | | |
 |---|---|
