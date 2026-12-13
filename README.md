@@ -22,14 +22,16 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 3. [Grundplatte und Frame](docs/03-grundplatte.md)
 4. [Elektronik](docs/04-elektronik.md): Raspberry Pi, EduArt-Stapel, Platine zum Drehen des HAT-Oberteils
 5. [Sensorik und Sichtfeld](docs/05-sensorik.md): LiDAR, ToF-Sensoren, zwei Montagevarianten mit Zahlen
-6. [Simulation](docs/06-simulation.md): ROS-2-Paket für Gazebo und SLAM (`simulation/`)
+6. [Simulation](docs/06-simulation.md): ROS-2-Paket für Gazebo und SLAM (Submodul `simulation/`)
 7. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
 8. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht und Quellen
 9. [CAD](cad/README.md): Hersteller-Modelle
 
 ## Weitere Repos
 
-- [LuemmelBot-Software](https://github.com/DBG-Robots/LuemmelBot-Software): unser Fork des EduArt-Treibers `edu_drive_ros2`, hier als Ordner `software/` eingebunden (Submodul). Klonen mit `git clone --recurse-submodules`. Das Repo enthält nur den Treiber, die Simulation liegt hier in `simulation/`
+- [LuemmelBot-Sim](https://github.com/DBG-Robots/LuemmelBot-Sim): Simulation in Gazebo, hier als Ordner `simulation/` eingebunden (Submodul)
+
+- [LuemmelBot-Software](https://github.com/DBG-Robots/LuemmelBot-Software): unser Fork des EduArt-Treibers `edu_drive_ros2`, hier als Ordner `software/` eingebunden (Submodul). Klonen mit `git clone --recurse-submodules`. Das Repo enthält nur den Treiber
 
 - [PI5-HAT-relocator](https://github.com/DBG-Robots/PI5-HAT-relocator): Platine, die das Oberteil des Pi-HATs um 90° dreht (KiCad)
 - [RockBot](https://github.com/DBG-Robots/RockBot): Vorgänger

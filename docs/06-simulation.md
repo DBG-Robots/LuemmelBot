@@ -1,6 +1,6 @@
 # Simulation
 
-Die Simulation liegt im ROS-2-Paket [`simulation/luemmelbot_sim`](../simulation/luemmelbot_sim/README.md). Sie ist aus dem CAD-Modell erzeugt und enthält den Sechsrad-Roboter mit Doppelquerlenkern, wählbarem LiDAR (Livox Mid-360S oder RPLIDAR A1), Teststrecken im Stil des RMRC und SLAM (RTAB-Map für 3D, slam_toolbox für 2D).
+Die Simulation liegt im ROS-2-Paket [`simulation`](../simulation/README.md) (Repo [LuemmelBot-Sim](https://github.com/DBG-Robots/LuemmelBot-Sim)). Sie ist aus dem CAD-Modell erzeugt und enthält den Sechsrad-Roboter mit Doppelquerlenkern, wählbarem LiDAR (Livox Mid-360S oder RPLIDAR A1), Teststrecken im Stil des RMRC und SLAM (RTAB-Map für 3D, slam_toolbox für 2D).
 
 Ziel: Fahr- und SLAM-Software testen, bevor der Roboter fertig ist. Die README des Pakets enthält Installation (Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic), Startbefehle, Topics und bekannte Vereinfachungen.
 
