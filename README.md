@@ -29,10 +29,16 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 
 ## Weitere Repos
 
+- [LuemmelBot-Software](https://github.com/DBG-Robots/LuemmelBot-Software): ROS-2-Treiber und Simulation, hier als Ordner `software/` eingebunden (Submodul). Klonen mit `git clone --recurse-submodules`
+
 - [PI5-HAT-relocator](https://github.com/DBG-Robots/PI5-HAT-relocator): Platine, die das Oberteil des Pi-HATs um 90° dreht (KiCad)
 - [RockBot](https://github.com/DBG-Robots/RockBot): Vorgänger
-- [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2): Treiber für die EduArt-Elektronik
+- [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2): ursprünglicher Treiber für die EduArt-Elektronik
 - [EduArt Robotik](https://www.eduart-robotik.com): Sponsor der Elektronik
+
+## Lizenz
+
+Alles in diesem Repo steht unter der GPL Version 2 ([LICENSE](LICENSE)). Ausnahmen mit eigener Lizenz: die Hersteller-Modelle in `cad/herstellermodelle/` (Livox), three.js unter `sichtfeld/lib/` (MIT) und das EduArt-Paket `edu_drive_ros2` in `software/` (BSD-3-Clause).
 
 ## Stand
 
