@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LümmelBot auf dem Mars</title>
+<style>
+  html,body { margin:0; height:100%; overflow:hidden; background:#c08e70; }
+  canvas { display:block; cursor:grab; touch-action:none; }
+  canvas:active { cursor:grabbing; }
+</style>
+</head>
+<body>
+<script>/*THREE*/</script>
+<script>/*ORBIT*/</script>
+<script>/*SENSOREN*/</script>
+<script>
+const MESH = /*MESH*/;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xc08e70);
+scene.fog = new THREE.Fog(0xc08e70, 2200, 6500);
+const camera = new THREE.PerspectiveCamera(36, 1, 10, 20000);
+camera.position.set(980, 640, 1080);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 80, 80);
+controls.enablePan = false;
+controls.minDistance = 500;
+controls.maxDistance = 2600;
+controls.maxPolarAngle = rad(84);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.6;
+renderer.domElement.addEventListener('pointerdown', () => controls.autoRotate = false);
+
+scene.add(new THREE.HemisphereLight(0xffe2cc, 0x4a2416, 0.68));
+const sonne = new THREE.DirectionalLight(0xfff0e0, 0.78);
+sonne.position.set(700, 900, 300);
+sonne.castShadow = true;
+sonne.shadow.mapSize.set(2048, 2048);
+Object.assign(sonne.shadow.camera, { left: -900, right: 900, top: 900, bottom: -900, far: 3000 });
+sonne.shadow.bias = -0.0005;
+scene.add(sonne);
+
+// Gelände: unter dem Roboter eben, nach außen Dünen
+function rauschen(x, z) {
+  const h = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j;
+  const g = t => t * t * (3 - 2 * t);
+  return THREE.MathUtils.lerp(THREE.MathUtils.lerp(h(i, j), h(i + 1, j), g(u)), THREE.MathUtils.lerp(h(i, j + 1), h(i + 1, j + 1), g(u)), g(v));
+}
+function hoehe(x, z) {
+  const weit = THREE.MathUtils.smoothstep(Math.hypot(x, z - 80), 450, 2200);
+  return weit * (rauschen(x / 700, z / 700) * 320 - 90) + rauschen(x / 130, z / 130) * 14 - 7 - 6 * (1 - weit);
+}
+
+const boden = new THREE.PlaneGeometry(14000, 14000, 420, 420).rotateX(-Math.PI / 2);
+const p = boden.attributes.position, farben = [], c = new THREE.Color();
+const hell = new THREE.Color(0x9c5234), dunkel = new THREE.Color(0x64301f);
+for (let i = 0; i < p.count; i++) {
+  const x = p.getX(i), z = p.getZ(i);
+  p.setY(i, hoehe(x, z));
+  c.copy(dunkel).lerp(hell, rauschen(x / 260 + 9, z / 260) * 0.8 + rauschen(x / 40, z / 40) * 0.2);
+  farben.push(c.r, c.g, c.b);
+}
+boden.setAttribute('color', new THREE.Float32BufferAttribute(farben, 3));
+boden.computeVertexNormals();
+const land = new THREE.Mesh(boden, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+land.receiveShadow = true;
+scene.add(land);
+
+const zufall = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const fels = [0x6b3424, 0x7e422c, 0x542a1d].map(color => new THREE.MeshStandardMaterial({ color, roughness: 1, flatShading: true }));
+for (let i = 0; i < 260; i++) {
+  const a = zufall() * Math.PI * 2, r = 420 + zufall() ** 1.6 * 3200;
+  const x = r * Math.sin(a), z = 80 + r * Math.cos(a);
+  const g = zufall() < 0.05 ? 70 + zufall() * 60 : 8 + zufall() ** 3 * 50;
+  const geo = new THREE.DodecahedronGeometry(g, 0);
+  const q = geo.attributes.position;
+  for (let k = 0; k < q.count; k++) {
+    const f = 0.75 + 0.5 * rauschen(q.getX(k) * 0.13 + i, q.getZ(k) * 0.13 + q.getY(k) * 0.07);
+    q.setXYZ(k, q.getX(k) * f, q.getY(k) * f * 0.65, q.getZ(k) * f);
+  }
+  geo.computeVertexNormals();
+  const s = new THREE.Mesh(geo, fels[i % 3]);
+  s.position.set(x, hoehe(x, z) + g * 0.2, z);
+  s.rotation.y = zufall() * 6;
+  s.castShadow = s.receiveShadow = true;
+  scene.add(s);
+}
+
+const VARIANTE = '/*VARIANTE*/';
+const modell = roboter(MESH, true), { kopf } = modell;
+modell.zeige(VARIANTE);
+scene.add(modell.robot);
+
+// Umrisse und ToF-Felder, am Gelände abgeschnitten
+function ende(o, d, max) {
+  const q = new THREE.Vector3();
+  for (let l = 40; l < max; l += 8) {
+    q.copy(o).addScaledVector(d, l);
+    if (q.y < hoehe(q.x, q.z)) return q;
+  }
+  return q.copy(o).addScaledVector(d, max);
+}
+const linien = new THREE.Group();
+scene.add(linien);
+function strich(punkte, farbe, deckung) {
+  linien.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(punkte),
+    new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: deckung, depthWrite: false, fog: false })));
+}
+
+const sensoren = alleSensoren();
+setzeLidar(sensoren[0], VARIANTEN[VARIANTE]);
+for (const s of sensoren) {
+  if (s.lidar) {
+    linien.add(lidarFeld(s, 600, 0x35e0ff, (o, d, l) => ende(o, d, l)));
+  } else {
+    const treffer = (o, d) => ende(o, d, 600);
+    strich(zonenLinien(s, 1, 1, treffer), 0xffd23f, 0.9);
+    strich(zonenLinien(s, 48, 32, treffer), 0xffd23f, 0.22);
+  }
+}
+karten(renderer, scene, sensoren, [linien], kopf);
+const vol = volumen(renderer, scene, camera, sensoren);
+vol.uni.lang.value = 600;
+vol.uni.lidarDicht.value = 1.5;
+
+function bild() {
+  renderer.render(scene, camera);
+  vol.zeichne([linien]);
+}
+
+function groesse() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', groesse);
+groesse();
+
+// für Standbild und GIF: ?winkel=40
+const winkel = new URLSearchParams(location.search).get('winkel');
+if (winkel !== null) {
+  const a = rad(+winkel);
+  camera.position.set(1450 * Math.sin(a), 640, 80 + 1450 * Math.cos(a));
+  controls.autoRotate = controls.enableDamping = false;
+  controls.update();
+}
+window.drehe = grad => {
+  renderer.setAnimationLoop(null);
+  const a = rad(grad);
+  camera.position.set(1450 * Math.sin(a), 640, 80 + 1450 * Math.cos(a));
+  controls.update();
+  bild();
+};
+if (winkel !== null) bild();
+else renderer.setAnimationLoop(() => {
+  controls.update();
+  bild();
+});
+window.fertig = true;
+</script>
+</body>
+</html>

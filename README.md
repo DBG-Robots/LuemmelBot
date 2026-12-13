@@ -1,8 +1,37 @@
 # LümmelBot
 
-RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger des [RockBots](https://github.com/DBG-Robots/RockBot). Sechs Räder mit Doppelquerlenker-Aufhängung neben dem Frame.
+RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger des [RockBots](https://github.com/DBG-Robots/RockBot). Sechs Räder mit Doppelquerlenker-Aufhängung, die neben dem Frame sitzt statt darunter.
 
-- [Stückliste (BOM.md)](BOM.md), als Tabelle: [BOM.csv](BOM.csv)
-- Platine für den Pi-HAT: [PI5-HAT-relocator](https://github.com/DBG-Robots/PI5-HAT-relocator)
-- Elektronik und Software-Grundlage: [EduArt Robotik](https://www.eduart-robotik.com), [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2)
-- Projektseite: [DBG-Robots](https://github.com/DBG-Robots)
+![Sichtfeld des LümmelBots in der Wettbewerbsvariante](sichtfeld/bilder/sichtfeld-wettbewerb.png)
+
+| | |
+|---|---|
+| Liga | RoboCup RMRC (Rapidly Manufactured Robot Challenge) |
+| Maße | 30 × 40 × 20 cm (Liga-Grenze: 300 mm Breite) |
+| Fahrwerk | 6 Räder, Doppelquerlenker neben dem Frame, keine Lenkung |
+| Rechner | Raspberry Pi 5 (8 GB) |
+| Antrieb | 6 × Faulhaber-Motor mit Planetengetriebe |
+| Sensoren | Livox Mid-360S, 4 × EduArt Minipanel (TMF8829), 2 USB-Kameras |
+| Software | ROS 2, Python und C++, Simulation |
+| Gebaut | auf der Consumenta 2026 (31.10.–08.11.2026) |
+
+## Inhalt
+
+1. [Entwurf und Entscheidungen](docs/01-entwurf.md): warum der Roboter so aussieht, was wir vom RockBot gelernt haben
+2. [Fahrwerk](docs/02-fahrwerk.md): Aufhängung, Dämpfer, Federn, Motorhalterung, Gewichtsbudget
+3. [Grundplatte und Frame](docs/03-grundplatte.md)
+4. [Elektronik](docs/04-elektronik.md): Raspberry Pi, EduArt-Stapel, Platine zum Drehen des HAT-Oberteils
+5. [Sensorik und Sichtfeld](docs/05-sensorik.md): LiDAR, ToF-Sensoren, zwei Montagevarianten mit Zahlen
+6. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
+7. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht und Quellen
+
+## Weitere Repos
+
+- [PI5-HAT-relocator](https://github.com/DBG-Robots/PI5-HAT-relocator): Platine, die das Oberteil des Pi-HATs um 90° dreht (KiCad)
+- [RockBot](https://github.com/DBG-Robots/RockBot): Vorgänger
+- [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2): Treiber für die EduArt-Elektronik
+- [EduArt Robotik](https://www.eduart-robotik.com): Sponsor der Elektronik
+
+## Stand
+
+Der LümmelBot fährt (drei Läufe am letzten Wettbewerbstag der Consumenta 2026). Die Sensorik ist im CAD eingebaut und in beiden Varianten ausgewertet. Offen sind die Grundplatte aus Aluminium und die Halterungen für beide LiDAR-Varianten (siehe [Elektronik](docs/04-elektronik.md) und [Sensorik](docs/05-sensorik.md)).

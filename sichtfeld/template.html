@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sichtfeld LümmelBot – Mid-360S und 4× TMF8829</title>
+<style>
+  :root { --bg:#12161b; --ink:#e8ecef; --panel:#1b2229; --muted:#96a2ac; --lidar:#19b8d6; --tof:#f08a24; --both:#4fbf67; }
+  :root.hell { --bg:#ffffff; --ink:#141a20; --panel:#f1f3f5; --muted:#5b6770; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,sans-serif; }
+  canvas { display:block; }
+  aside { position:fixed; top:0; left:0; bottom:0; width:270px; overflow:auto; background:var(--panel); padding:16px 18px; box-sizing:border-box; }
+  h1 { font-size:17px; margin:0 0 2px; } h2 { font-size:13px; margin:16px 0 6px; color:var(--muted); font-weight:600; }
+  p { margin:4px 0; color:var(--muted); font-size:12px; }
+  label { display:flex; gap:8px; align-items:center; margin:3px 0; }
+  input[type=range] { width:100%; }
+  button { font:inherit; color:inherit; background:var(--bg); border:0; border-radius:14px; padding:4px 11px; margin:0 4px 4px 0; cursor:pointer; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  td,th { text-align:right; padding:2px 0; font-weight:400; } td:first-child,th:first-child { text-align:left; } th { color:var(--muted); font-size:12px; }
+  .key i { display:inline-block; width:11px; height:11px; margin-right:7px; border-radius:2px; }
+  .ohne aside { display:none; }
+  #vergleich { font-size:12px; }
+  #vergleich td, #vergleich th { padding:2px 0 2px 8px; vertical-align:top; }
+  #vergleich td:first-child, #vergleich th:first-child { padding-left:0; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Sichtfeld LümmelBot</h1>
+  <p>Livox Mid-360S und 4× EduArt Minipanel (TMF8829)</p>
+  <h2>Legende</h2>
+  <div class="key"><i style="background:var(--lidar)"></i>nur LiDAR</div>
+  <div class="key"><i style="background:var(--tof)"></i>nur ToF</div>
+  <div class="key"><i style="background:var(--both)"></i>LiDAR und ToF</div>
+  <h2>Variante</h2>
+  <select id="variante" style="width:100%"></select>
+  <h2>Sensoren</h2>
+  <div id="sensoren"></div>
+  <h2>ToF-Reichweite <span id="rngv"></span></h2>
+  <input type="range" id="rng" min="500" max="4000" step="100" value="2000">
+  <h2>Anzeige</h2>
+  <label><input type="checkbox" id="gelaende" checked> Steine und Stufe</label>
+  <label><input type="checkbox" id="arm"> Arm eingeklappt (vom Heck)</label>
+  <label><input type="checkbox" id="volumen" checked> Sichtfelder als Volumen</label>
+  <label><input type="checkbox" id="kegel" checked> Grenzen und Messfelder</label>
+  <h2>Länge der ToF-Felder <span id="langv"></span></h2>
+  <input type="range" id="lang" min="300" max="2000" step="50" value="800">
+  <label><input type="checkbox" id="raster" checked> ToF-Messzonen
+    <select id="zonen"><option>8×8</option><option>16×16</option><option>32×32</option><option selected>48×32</option></select></label>
+  <h2>Sichtbarer Boden bis 1 m</h2>
+  <table id="zahlen"></table>
+  <p>Ebener Boden ohne Hindernisse, Abstand ab Robotermitte.</p>
+  <p>LiDAR rundum (Wand in 3 m, bis 1 m hoch): <b id="rund"></b></p>
+  <button id="alle">Beide vergleichen</button>
+  <table id="vergleich"></table>
+  <h2>Ansicht</h2>
+  <button data-v="iso">Schräg</button><button data-v="top">Oben</button><button data-v="side">Seite</button><button data-v="front">Vorne</button>
+  <button id="theme">Hell / Dunkel</button><button id="png">Bild speichern</button>
+  <p>Die Dichte des LiDAR-Volumens fällt wie seine Punktdichte mit dem Quadrat der Entfernung.
+  Gezeigt ist die reine Geometrie mit Verdeckung durch den Roboter. Scanmuster, Reflektivität und Störlicht sind nicht berücksichtigt. Raster: 10 cm.</p>
+</aside>
+<script>/*THREE*/</script>
+<script>/*ORBIT*/</script>
+<script>/*SENSOREN*/</script>
+<script>
+const MESH = /*MESH*/;
+const q = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 10, 30000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x30343a, 0.95));
+const sun = new THREE.DirectionalLight(0xffffff, 0.6);
+sun.position.set(400, 900, 500);
+scene.add(sun);
+
+const modell = roboter(MESH, false), { kopf } = modell;
+scene.add(modell.robot);
+
+const arm = new THREE.Mesh(new THREE.BoxGeometry(80, 65, 230), new THREE.MeshStandardMaterial({ color: 0x6b5fb5, transparent: true, opacity: 0.55 }));
+arm.position.set(0, 135 + 32.5, 45);
+arm.visible = false;
+modell.robot.add(arm);
+
+const sensoren = alleSensoren();
+let variante = 'wett';
+function waehle(name) {
+  variante = name;
+  modell.zeige(name);
+  setzeLidar(sensoren[0], VARIANTEN[name]);
+}
+
+// Schattiert Boden und Hindernisse danach, welcher Sensor den Punkt sieht
+const uni = { zonen: { value: new THREE.Vector2(48, 32) }, raster: { value: 1 }, rng: { value: 2000 }, grund: { value: new THREE.Color() }, linie: { value: new THREE.Color() }, stat: { value: 0 } };
+sensoren.forEach((s, i) => {
+  Object.assign(uni, { ['o' + i]: { value: s.o }, ['f' + i]: { value: s.f }, ['r' + i]: { value: s.r }, ['u' + i]: { value: s.u },
+    ['t' + i]: { value: s.rt.texture }, ['a' + i]: { value: 1 } });
+});
+const test = (s, i) => {
+  const fov = s.lidar
+    ? `float el = degrees(asin(dot(d, u${i}) / l)); ok = el >= -7.0 && el <= 52.0 && l > 100.0;`
+    : `float z = dot(d, f${i}); float x = dot(d, r${i}) / (z * ${Math.tan(rad(34)).toFixed(5)}), y = dot(d, u${i}) / (z * ${Math.tan(rad(26.5)).toFixed(5)});
+       ok = z > 0.0 && abs(x) <= 1.0 && abs(y) <= 1.0 && l < rng;
+       vec2 k = (vec2(dot(d, r${i}), dot(d, u${i})) / (max(z, 1.0) * vec2(${Math.tan(rad(34)).toFixed(5)}, ${Math.tan(rad(26.5)).toFixed(5)})) * 0.5 + 0.5) * zonen;`;
+  return `{ vec3 d = w - o${i}; float l = length(d); bool ok; ${fov}
+    if (ok && a${i} > 0.5 && dot(n, d) < 0.0 && (1.0 - textureCube(t${i}, d).r) * 20000.0 > l - 5.0 - l * 0.012) ${s.lidar ? 'li = 1.0;' : '{ to = 1.0; zone(k); }'} }`;
+};
+const sichtMat = new THREE.ShaderMaterial({
+  uniforms: uni,
+  vertexShader: `varying vec3 w; varying vec3 n;
+    void main() { vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; n = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * p; }`,
+  fragmentShader: `varying vec3 w; varying vec3 n;
+    uniform float rng; uniform int stat; uniform vec3 grund; uniform vec3 linie;
+    ${sensoren.map((s, i) => `uniform vec3 o${i}, f${i}, r${i}, u${i}; uniform samplerCube t${i}; uniform float a${i};`).join('\n')}
+    uniform vec2 zonen; uniform int raster;
+    float schach = 0.0, gitter = 0.0, rand = 0.0;
+    void zone(vec2 k) {
+      schach = mod(floor(k.x) + floor(k.y), 2.0);
+      vec2 g = abs(fract(k + 0.5) - 0.5);
+      if (min(g.x, g.y) < 0.07) gitter = 1.0;
+      vec2 e = min(k, zonen - k) / zonen;
+      if (min(e.x, e.y) < 0.012) rand = 1.0;
+    }
+    void main() {
+      float li = 0.0, to = 0.0;
+      ${sensoren.map(test).join('\n')}
+      if (stat == 1) { gl_FragColor = vec4(li, max(li, to), 0.0, 1.0); return; }
+      vec3 c = grund;
+      if (li > 0.5 && to > 0.5) c = mix(grund, vec3(0.31, 0.75, 0.40), 0.85);
+      else if (li > 0.5) c = mix(grund, vec3(0.10, 0.72, 0.84), 0.75);
+      else if (to > 0.5) c = mix(grund, vec3(0.94, 0.54, 0.14), 0.85);
+      if (raster == 1 && to > 0.5) {
+        if (schach > 0.5) c *= 0.86;
+        if (gitter > 0.5) c = mix(c, vec3(0.55, 0.27, 0.02), 0.65);
+        if (rand > 0.5) c = vec3(0.62, 0.22, 0.0);
+      }
+      if (abs(n.y) > 0.99 && w.y < 0.5) {
+        vec2 g = abs(fract(w.xz / 100.0 - 0.5) - 0.5) / fwidth(w.xz / 100.0);
+        c = mix(c, linie, (1.0 - min(min(g.x, g.y), 1.0)) * 0.6);
+      } else c *= 0.65 + 0.35 * max(dot(n, normalize(vec3(0.4, 0.9, 0.5))), 0.0);
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+  extensions: { derivatives: true }
+});
+
+const boden = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000).rotateX(-Math.PI / 2), sichtMat);
+scene.add(boden);
+
+const gelaende = new THREE.Group();
+function stein(x, z, r, h) {
+  const g = new THREE.IcosahedronGeometry(r, 0);
+  g.scale(1, h / r, 1);
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, sichtMat);
+  m.position.set(x, h * 0.45, z);
+  m.rotation.y = x * 0.01;
+  gelaende.add(m);
+}
+[[-120, 620, 55, 60], [330, 480, 80, 70], [520, 90, 60, 90], [-470, -60, 90, 80], [-260, -480, 60, 110], [210, -620, 110, 70],
+ [700, 800, 140, 160], [-640, 520, 100, 130], [80, 1150, 90, 90]].forEach(s => stein(...s));
+const stufe = new THREE.Mesh(new THREE.BoxGeometry(500, 60, 180), sichtMat);
+stufe.position.set(-650, 30, -650);
+stufe.rotation.y = 0.5;
+gelaende.add(stufe);
+scene.add(gelaende);
+
+const kegel = new THREE.Group();
+kegel.visible = false;
+scene.add(kegel);
+function baueKegel() {
+  kegel.clear();
+  for (const s of sensoren) {
+    if (!s.an) continue;
+    if (s.lidar) {
+      const amBoden = (o, d, l) => o.clone().addScaledVector(d, d.y < -1e-6 ? Math.min(l, (2 - o.y) / d.y) : l);
+      kegel.add(lidarFeld(s, 600, 0x0a8fb5, amBoden));
+      continue;
+    }
+    const ende = (o, d) => o.clone().addScaledVector(d, d.y < -1e-6 ? Math.min(vol.uni.lang.value, -o.y / d.y) : vol.uni.lang.value);
+    const rand = zonenLinien(s, 1, 1, ende);
+    if ($('raster').checked) {
+      const flach = (o, d) => { const p = ende(o, d); p.y = Math.max(2, p.y); return p; };
+      kegel.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(zonenLinien(s, uni.zonen.value.x, uni.zonen.value.y, flach)),
+        new THREE.LineBasicMaterial({ color: 0xe07d10, transparent: true, opacity: 0.35, depthWrite: false })));
+    }
+    const ecken = [[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([x, y]) =>
+      [s.o, ende(s.o, new THREE.Vector3().copy(s.f).addScaledVector(s.r, x * TX).addScaledVector(s.u, y * TY).normalize())]);
+    kegel.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([...rand, ...ecken]),
+      new THREE.LineBasicMaterial({ color: 0xc96a0a, transparent: true, opacity: 0.8 })));
+  }
+}
+
+// Entfernungskarte je Sensor, damit Verdeckung stimmt
+function tiefen(mitGelaende) {
+  karten(renderer, scene, sensoren, mitGelaende ? [boden, kegel] : [boden, kegel, gelaende], kopf);
+}
+const vol = volumen(renderer, scene, camera, sensoren);
+
+// Umgebung: abgewickelte Wand in 3 m Abstand, 0 bis 1 m hoch
+const wandGeo = new THREE.CylinderGeometry(3000, 3000, 1000, 180, 20, true, -Math.PI + 0.002, 2 * Math.PI - 0.004);
+wandGeo.translate(0, 500, 80);
+wandGeo.attributes.normal.array.forEach((x, i, a) => a[i] = -x);
+const wandMat = new THREE.ShaderMaterial({ uniforms: uni, side: THREE.DoubleSide, extensions: { derivatives: true },
+  fragmentShader: sichtMat.fragmentShader,
+  vertexShader: sichtMat.vertexShader.replace('gl_Position = projectionMatrix * viewMatrix * p;',
+    'gl_Position = vec4(atan(p.x, p.z - 80.0) / 3.14159265, p.y / 500.0 - 1.0, 0.0, 1.0);') });
+function umgebung() {
+  const rt = new THREE.WebGLRenderTarget(360, 100), px = new Uint8Array(360 * 100 * 4);
+  uni.stat.value = 1;
+  renderer.setRenderTarget(rt);
+  renderer.setClearColor(0x000000, 1);
+  renderer.render(new THREE.Mesh(wandGeo, wandMat), oben);
+  renderer.readRenderTargetPixels(rt, 0, 0, 360, 100, px);
+  renderer.setRenderTarget(null);
+  uni.stat.value = 0;
+  rt.dispose();
+  let n = 0;
+  for (let i = 0; i < px.length; i += 4) n += px[i] > 127;
+  return Math.round(n / 360);
+}
+
+const N = 600, R = 1000, MITTE = 80;
+const statRT = new THREE.WebGLRenderTarget(N, N);
+const oben = new THREE.OrthographicCamera(-R, R, R, -R, 1, 5000);
+oben.position.set(0, 3000, MITTE);
+oben.up.set(0, 0, 1);
+oben.lookAt(0, 0, MITTE);
+function zaehlen() {
+  tiefen(false);
+  const nur = new THREE.Scene();
+  const b = boden.clone();
+  nur.add(b);
+  uni.stat.value = 1;
+  renderer.setRenderTarget(statRT);
+  renderer.setClearColor(0x000000, 1);
+  renderer.render(nur, oben);
+  const px = new Uint8Array(N * N * 4);
+  renderer.readRenderTargetPixels(statRT, 0, 0, N, N, px);
+  renderer.setRenderTarget(null);
+  uni.stat.value = 0;
+  const sum = { vorne: [0, 0, 0], seitlich: [0, 0, 0], hinten: [0, 0, 0], gesamt: [0, 0, 0] };
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const dx = (i + 0.5) / N * 2 * R - R, dz = (j + 0.5) / N * 2 * R - R;
+    const X = -dx, Z = MITTE + dz;
+    if (Math.hypot(X, dz) > R || (Math.abs(X) < 150 && Z > -115 && Z < 275)) continue;
+    const a = Math.abs(Math.atan2(X, dz)) * 180 / Math.PI;
+    const k = (j * N + i) * 4;
+    for (const s of [a <= 45 ? 'vorne' : a < 135 ? 'seitlich' : 'hinten', 'gesamt']) {
+      sum[s][0]++;
+      if (px[k] > 127) sum[s][1]++;
+      if (px[k + 1] > 127) sum[s][2]++;
+    }
+  }
+  $('zahlen').innerHTML = '<tr><th></th><th>nur LiDAR</th><th>mit ToF</th></tr>' + Object.entries(sum)
+    .map(([n, [alle, l, t]]) => `<tr><td>${n}</td><td>${Math.round(l / alle * 100)} %</td><td>${Math.round(t / alle * 100)} %</td></tr>`).join('');
+  const rund = umgebung();
+  $('rund').textContent = rund + ' %';
+  return { ...sum, rund };
+}
+
+function farben() {
+  const hell = document.documentElement.classList.contains('hell');
+  scene.background = new THREE.Color(hell ? 0xffffff : 0x12161b);
+  uni.grund.value.set(hell ? 0xe4e7ea : 0x262d35);
+  uni.linie.value.set(hell ? 0x9aa4ad : 0x4a545e);
+}
+
+function neu() {
+  sensoren.forEach((s, i) => uni['a' + i].value = s.an ? 1 : 0);
+  zaehlen();
+  tiefen(true);
+  baueKegel();
+  zeichne();
+}
+function zeichne() {
+  renderer.render(scene, camera);
+  if ($('volumen').checked) vol.zeichne([kegel]);
+}
+function vergleich() {
+  const vorher = variante;
+  const zeilen = Object.entries(VARIANTEN).map(([k, v]) => {
+    waehle(k);
+    const s = zaehlen(), p = x => Math.round(x[1] / x[0] * 100) + ' %';
+    return [v.name, p(s.gesamt), p(s.vorne), s.rund + ' %'];
+  });
+  waehle(vorher);
+  neu();
+  return zeilen;
+}
+
+const ANSICHT = {
+  iso: [[1150, 1050, 1250], [0, 60, 80]],
+  top: [[0, 3100, 81], [0, 0, 80]],
+  side: [[2300, 500, 80], [0, 100, 80]],
+  front: [[0, 650, 2300], [0, 100, 80]]
+};
+function ansicht(n) {
+  const [p, t] = ANSICHT[n];
+  camera.position.set(...p);
+  controls.target.set(...t);
+  controls.update();
+}
+
+function groesse() {
+  const links = document.body.classList.contains('ohne') ? 0 : 270;
+  const w = innerWidth - links, h = innerHeight;
+  renderer.setSize(w, h);
+  renderer.domElement.style.marginLeft = links + 'px';
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  zeichne();
+}
+
+sensoren.forEach(s => {
+  const l = document.createElement('label');
+  l.innerHTML = '<input type="checkbox" checked> ' + s.name;
+  l.firstChild.onchange = e => { s.an = e.target.checked; neu(); };
+  $('sensoren').appendChild(l);
+});
+const regler = () => {
+  $('rngv').textContent = ($('rng').value / 1000).toFixed(1).replace('.', ',') + ' m';
+  uni.rng.value = +$('rng').value;
+  neu();
+};
+$('rng').oninput = regler;
+$('gelaende').onchange = e => { gelaende.visible = e.target.checked; neu(); };
+$('arm').onchange = e => { arm.visible = e.target.checked; neu(); };
+$('kegel').onchange = e => { kegel.visible = e.target.checked; zeichne(); };
+$('raster').onchange = e => { uni.raster.value = +e.target.checked; zeichne(); };
+$('zonen').onchange = e => { uni.zonen.value.set(...e.target.value.split('×').map(Number)); baueKegel(); zeichne(); };
+$('volumen').onchange = zeichne;
+$('lang').oninput = e => { vol.uni.lang.value = +e.target.value; $('langv').textContent = (e.target.value / 1000).toFixed(2).replace('.', ',') + ' m'; baueKegel(); zeichne(); };
+$('variante').innerHTML = Object.entries(VARIANTEN).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+$('variante').onchange = e => { waehle(e.target.value); neu(); };
+$('alle').onclick = () => {
+  $('vergleich').innerHTML = '<tr><th>Variante</th><th>Boden</th><th>vorne</th><th>rundum</th></tr>' +
+    vergleich().map(z => '<tr>' + z.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('');
+};
+$('theme').onclick = () => { document.documentElement.classList.toggle('hell'); farben(); zeichne(); };
+$('png').onclick = () => {
+  zeichne();
+  const a = document.createElement('a');
+  a.href = renderer.domElement.toDataURL('image/png');
+  a.download = 'sichtfeld.png';
+  a.click();
+};
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => ansicht(b.dataset.v));
+controls.addEventListener('change', zeichne);
+addEventListener('resize', groesse);
+
+if (q.get('theme') === 'hell') document.documentElement.classList.add('hell');
+if (q.has('ohne')) document.body.classList.add('ohne');
+for (const id of ['gelaende', 'arm', 'kegel', 'raster', 'volumen']) if (q.has(id)) { $(id).checked = q.get(id) === '1'; }
+gelaende.visible = $('gelaende').checked;
+arm.visible = $('arm').checked;
+uni.raster.value = +$('raster').checked;
+kegel.visible = $('kegel').checked;
+$('langv').textContent = '0,80 m';
+farben();
+waehle(VARIANTEN[q.get('montage')] ? q.get('montage') : 'wett');
+$('variante').value = variante;
+ansicht(q.get('view') || 'iso');
+groesse();
+regler();
+window.fertig = true;
+</script>
+</body>
+</html>
