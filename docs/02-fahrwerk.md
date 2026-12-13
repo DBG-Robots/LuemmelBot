@@ -1,6 +1,6 @@
 # Fahrwerk
 
-30 × 40 × 20 cm, sechs Räder, keine Lenkung (Kettenfahrzeug-Prinzip: Kurven durch Drehzahlunterschied).
+30 × 40 × 20 cm, sechs Räder, keine Lenkung.
 
 ## Aufhängung
 
@@ -8,7 +8,7 @@
 - Pro Rad zwei Öl-Stoßdämpfer, 80 mm, Eye-to-Eye, am Querlenker befestigt.
 - Die Dämpfer nehmen nur Axiallast auf, keine Querkräfte.
 - Montagewinkel der Dämpfer: etwa 30° zum Boden.
-- Anlenkpunkte am Querlenker: Schulterschrauben. Für die Welle der Gelenke sind 4-mm-Wellen und Wellenklemmringe im Einsatz, die Befestigungsteile stehen in der [Stückliste](../BOM.md).
+- Anlenkpunkte am Querlenker: Schulterschrauben. Gekaufte Kleinteile wie Wellen, Klemmringe und Muttern stehen in der [Stückliste](../BOM.md).
 
 ## Federn
 

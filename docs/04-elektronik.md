@@ -10,7 +10,7 @@ Von unten nach oben:
 4. EduArt-Motorcontroller (zwei Kanäle je Board, zusammen sechs Motoren)
 5. EduArt-Power-Management
 
-![3D-Render des Elektronik-Stapels](../sichtfeld/bilder/sichtfeld-wettbewerb.png)
+![3D-Render des Elektronik-Stapels: unten der Raspberry Pi 5, darauf Adapterplatine, Zwischenplatine, Motorcontroller und Power-Management](bilder/elektronik-stapel-render.webp)
 
 Die Elektronik stammt von [EduArt Robotik](https://www.eduart-robotik.com) und läuft mit deren ROS-2-Treiber [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2). Preise und Teile stehen in der [Stückliste](../BOM.md) und in der [BOM des RockBots](https://github.com/DBG-Robots/RockBot/blob/main/BOM.md).
 
@@ -20,13 +20,11 @@ Der obere Teil des Pi-HATs ist zu breit für den schmalen Frame. Auf der Consume
 
 ## Schalter und Verbinder
 
-- Not-Aus, Ladebuchse und Hauptschalter sitzen am Frame.
-- Wippschalter KCD11 (10 × 15 mm) für die Ein-/Aus-Funktion.
-- WAGO-Klemmen 221-412 für Verzweigungen in der Stromversorgung.
+Not-Aus, Ladebuchse und Schalter sitzen am Frame. Gekauft haben wir Wippschalter KCD11 (10 × 15 mm) und WAGO-Klemmen 221-412, siehe [Stückliste](../BOM.md).
 
 ## Kameras
 
-Zwei USB-Kameras (160°-Weitwinkel und zwei Kameramodule), siehe [Stückliste](../BOM.md).
+USB-Kameras: eine 160°-Weitwinkel-Webcam und zwei Kameramodule, siehe [Stückliste](../BOM.md).
 
 ## Sensoren am CAN-FD-Bus
 

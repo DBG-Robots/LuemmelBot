@@ -11,7 +11,7 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 | Fahrwerk | 6 Räder, Doppelquerlenker neben dem Frame, keine Lenkung |
 | Rechner | Raspberry Pi 5 (8 GB) |
 | Antrieb | 6 × Faulhaber-Motor mit Planetengetriebe |
-| Sensoren | Livox Mid-360S, 4 × EduArt Minipanel (TMF8829), 2 USB-Kameras |
+| Sensoren | Livox Mid-360S, 4 × EduArt Minipanel (TMF8829), USB-Kameras |
 | Software | ROS 2, Python und C++, Simulation |
 | Gebaut | auf der Consumenta 2026 (31.10.–08.11.2026) |
 
