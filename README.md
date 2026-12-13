@@ -22,8 +22,10 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 3. [Grundplatte und Frame](docs/03-grundplatte.md)
 4. [Elektronik](docs/04-elektronik.md): Raspberry Pi, EduArt-Stapel, Platine zum Drehen des HAT-Oberteils
 5. [Sensorik und Sichtfeld](docs/05-sensorik.md): LiDAR, ToF-Sensoren, zwei Montagevarianten mit Zahlen
-6. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
-7. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht und Quellen
+6. [Simulation](docs/06-simulation.md): ROS-2-Paket für Gazebo und SLAM
+7. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
+8. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht und Quellen
+9. [CAD](cad/README.md): Hersteller-Modelle
 
 ## Weitere Repos
 
