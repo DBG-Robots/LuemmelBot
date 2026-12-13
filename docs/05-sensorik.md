@@ -1,6 +1,6 @@
 # Sensorik und Sichtfeld
 
-Der LümmelBot hat einen Livox Mid-360S und vier EduArt Minipanel mit TMF8829. Der LiDAR gibt die Karte und die Lokalisierung, die ToF-Sensoren decken den Boden ab, den der LiDAR nicht sieht. Wie viel jede Anordnung sieht, haben wir geometrisch ausgerechnet und in einer 3D-Ansicht dargestellt: [sichtfeld/](../sichtfeld/README.md).
+Der LümmelBot hat einen Livox Mid-360S und vier EduArt Minipanel mit TMF8829. Der Mid-360S ist noch nicht bestellt. Der LiDAR gibt die Karte und die Lokalisierung, die ToF-Sensoren decken den Boden ab, den der LiDAR nicht sieht. Wie viel jede Anordnung sieht, haben wir geometrisch ausgerechnet und in einer 3D-Ansicht dargestellt: [sichtfeld/](../sichtfeld/README.md).
 
 ## Sensoren
 
@@ -10,6 +10,17 @@ Der LümmelBot hat einen Livox Mid-360S und vier EduArt Minipanel mit TMF8829. D
 | EduArt Minipanel mit TMF8829 | 4 | links und rechts: genau zur Seite, 20° nach unten. Hinten: je etwa 30° schräg nach außen, 15° nach unten |
 
 Der TMF8829 hat ein Sichtfeld von etwa 68° × 53° (horizontal × vertikal), bis zu 48 × 32 Messzonen und eine Reichweite bis 11 m. Im Modell rechnen wir mit 2 m. Er ist besser geeignet als der VL53L8CX (45° × 45°), der bei 15 cm Einbauhöhe am Boden nur etwa 0,75 m weit kommt. Die Boards sprechen CAN FD und hängen am Adapterboard.
+
+## Kameras
+
+Zwei USB-Kameras mit Weitwinkel- bzw. Fisheye-Objektiv:
+
+| Kamera | Einbau |
+|---|---|
+| vorn | fest im Rahmen am Roboter |
+| hinten | auf dem Arm, komplett verstellbar, dient als Rückfahrkamera |
+
+Die Kameras sind provisorisch eingebaut und werden noch professionell integriert. Die Kamera auf dem Arm entsteht mit dem Arm. Die Sichtfeld-Visualisierung rechnet ohne Arm und ohne Kameras.
 
 ## Zwei Varianten
 

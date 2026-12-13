@@ -24,7 +24,7 @@ Not-Aus, Ladebuchse und Schalter sitzen am Frame. Gekauft haben wir Wippschalter
 
 ## Kameras
 
-USB-Kameras: eine 160°-Weitwinkel-Webcam und zwei Kameramodule, siehe [Stückliste](../BOM.md).
+Zwei USB-Kameras, Details in der [Sensorik](05-sensorik.md). Die Teile stehen in der [Stückliste](../BOM.md).
 
 ## Sensoren am CAN-FD-Bus
 
