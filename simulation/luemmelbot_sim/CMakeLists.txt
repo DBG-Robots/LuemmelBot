@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(luemmelbot_sim)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY meshes models urdf launch config worlds DESTINATION share/${PROJECT_NAME})
+install(FILES model.sdf model.config world.sdf DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/joint_state_relay.py scripts/drive_demo.py scripts/verify_sim.py scripts/rmrc_courses.py scripts/sensor_covariance.py scripts/wall_scan.py scripts/cam_compress.py DESTINATION lib/${PROJECT_NAME})
+ament_package()
