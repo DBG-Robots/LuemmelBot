@@ -23,6 +23,16 @@ Die Platte ist als Blechteil in Fusion 360 entworfen (Sheet Metal, Flange-Featur
 | Abstandshalter | 8–10 mm hoch |
 | Reserve nach oben | etwa 11 mm für das Motor-HAT |
 
+### Fertigungsstand (14.12.2026)
+
+Die Platte ist als gebogenes Blechteil bei JLCCNC bestellfertig vorbereitet: Aluminium 5052, 2 mm, U-Form aus Bodenplatte mit Vorder- und Rückwand (zwei Biegungen von 90°, Innenradius 2 mm), Außenmaße 304 × 80 × 56,5 mm.
+
+- 10 Senkungen (90°, Ø 6,3 mm) für Senkkopfschrauben, gesenkt von der Innenseite. Alle anderen Löcher Ø 3,4 mm ohne Senkung.
+- Lasergravur „DBG-Robots“ (etwa 71 × 9 mm) außen auf der Rückwand, zwischen den vier Wandlöchern.
+- Die Frontplatte ist 6,5 mm höher als zuvor und trägt mittig den Not-Aus (Loch Ø 22,3 mm) über dem Kippschalter, siehe [Arm](07-arm.md).
+
+Dateien in [cad/fertigung/](../cad/fertigung/): `Grundplatte_Alu5052_2mm.step`, die Zeichnung `Grundplatte_Alu5052_2mm.pdf` mit den Senkungen und die Gravur `Grundplatte_Beschriftung_Rueckwand.dxf`.
+
 ## Stand
 
-Die Alu-Grundplatte ist entworfen, aber noch nicht gefertigt. Bis dahin hängt die Elektronik provisorisch im Frame.
+Die Alu-Grundplatte ist entworfen und zur Fertigung vorbereitet, aber noch nicht gefertigt. Bis dahin hängt die Elektronik provisorisch im Frame.

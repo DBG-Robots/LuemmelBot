@@ -20,7 +20,19 @@ Zwei USB-Kameras mit Weitwinkel- bzw. Fisheye-Objektiv:
 | vorn | fest im Rahmen am Roboter |
 | hinten | auf dem Arm, komplett verstellbar, dient als Rückfahrkamera |
 
-Die Kameras sind provisorisch eingebaut und werden noch professionell integriert. Die Kamera auf dem Arm entsteht mit dem Arm. Die Sichtfeld-Visualisierung rechnet ohne Arm und ohne Kameras.
+Die Kameras sind provisorisch eingebaut und werden noch professionell integriert. Die Sichtfeld-Visualisierung rechnet ohne Arm und ohne Kameras.
+
+### Frontkamera (im CAD eingebaut)
+
+Als Frontkamera ist das 4-MP-Weitwinkelmodul eingeplant (Platine 32 × 32 mm, Löcher 28 × 28 mm). Die Linse sitzt bei x = −30, y = 72, z = 230 und blickt 20° nach unten. Ziel: Die Räder sollen im Bild zu sehen sein, das stimmt bisher nur in der Rechnung und nur, wenn die Kamera wirklich etwa 170° horizontal hat. Vor dem Drucken die Kamera an die Position halten und das Livebild prüfen.
+
+Der gedruckte Kamerahalter (ein Teil, PETG, [STL](../cad/druckteile/Druckteil%20Kamerahalter%20Front.stl)) hängt mit 2 × M3 von unten (x = −50 und −10) an einem zusätzlichen 60-mm-MakerBeam direkt über der Kamera. Dafür sitzt der Eckwinkel dort 20 mm weiter hinten. Die Platine wird mit 4 × M2 von vorn auf 6-mm-Abstandshalter geschraubt (Kernloch 1,7 mm).
+
+### Heckkamera am Arm (in Planung)
+
+Die zweite Kamera sitzt am Ende des [Arms](07-arm.md). Im Modell ist es Kamera A (160°-Fischauge, 2560 × 1440, USB) mit gedrucktem Halter, bisher als Klotz aus geschätzten Maßen (49 × 50 × 46,5 mm mit Bügel). Das Gehäuse und der Bügel müssen noch mit dem Messschieber geprüft werden.
+
+Die Maße aller drei Kameramodelle im CAD sind aus Produktfotos und ähnlichen Gehäusen geschätzt, nicht gemessen.
 
 ## Zwei Varianten
 
@@ -32,6 +44,16 @@ Wir bauen beide Halterungen. Die Wettbewerbsvariante fährt in den RMRC-Läufen,
 | Neigung | 20° nach vorn | waagrecht |
 | Besonderheit | Schutzkäfig | Montagefläche 30 cm über dem Boden |
 | Livox-Sichtfeld | −7° bis +52° vertikal | gespiegelt: −52° bis +7° |
+
+### Halterung der Wettbewerbsvariante
+
+- Der LiDAR sitzt vorn oben auf dem Frame, 20° nach vorn geneigt, auf einem gebogenen Alublech (Al 5052, 3 mm), das seitlich an die Profile geschraubt ist und die Wärme ableitet. Das Livox-Handbuch verlangt dafür mindestens 3 mm Metall und 10 000 mm² freie Fläche. Datei: [cad/fertigung/LiDAR-Blech_Alu5052_3mm.step](../cad/fertigung/LiDAR-Blech_Alu5052_3mm.step) (86 × 61,5 mm Grundfläche, Biegeteil). Vor der Bestellung ist noch zu prüfen, wie die Käfigschrauben zur Biegung liegen.
+- Darüber sitzt ein Schutzkäfig aus drei geschwungenen PETG-Beinen, die sich über der Kuppel treffen (kein Ring, trapezförmiger Querschnitt, etwa 7 cm³). Er endet 3 mm hinter der Vorderkante der Räder, damit nichts über sie hinaussteht. STL: [Druckteil LiDAR Kaefig](../cad/druckteile/Druckteil%20LiDAR%20Kaefig.stl).
+- Verworfen wurden Käfige aus Stäben mit Ring und Nabe (Optik) sowie ein Dreibein und höhere Bügel (wirkten wacklig, kein Platz für den Arm).
+
+### Halterung der W-Seminar-Variante
+
+Ein PETG-Gerüst (etwa 114 cm³) mit vier Beinen, oben ein Ring, unten je Seite eine Fußleiste an den oberen Profilen (je 3 × M3 seitlich, 2 × M3 von oben). Der LiDAR hängt mit 4 × M3 unter einer Alu-Kopfplatte (Ø 100 × 3 mm). Kanten sind noch nicht verrundet, die Festigkeit ist nicht berechnet. STL: [Gerüst W-Seminar](../cad/druckteile/Druckteil%20Geruest%20W-Seminar.stl).
 
 Das Livox-Handbuch nennt für die kopfüber-Montage mindestens 50 cm Höhe der Montagefläche. Die 30 cm der W-Seminar-Halterung sind mit Livox abgesprochen.
 

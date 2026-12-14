@@ -23,9 +23,10 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 4. [Elektronik](docs/04-elektronik.md): Raspberry Pi, EduArt-Stapel, Platine zum Drehen des HAT-Oberteils
 5. [Sensorik und Sichtfeld](docs/05-sensorik.md): LiDAR, ToF-Sensoren, zwei Montagevarianten mit Zahlen
 6. [Simulation](docs/06-simulation.md): ROS-2-Paket für Gazebo und SLAM (Submodul `simulation/`)
-7. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
-8. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht und Quellen
-9. [CAD](cad/README.md): Hersteller-Modelle
+7. [Kamera-Arm](docs/07-arm.md): erster Entwurf mit vier Achsen
+8. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
+9. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht und Quellen
+10. [CAD](cad/README.md): Hersteller-Modelle, Fertigungsdateien, Druckteile
 
 ## Weitere Repos
 
@@ -44,4 +45,4 @@ Alles in diesem Repo steht unter der GPL Version 2 ([LICENSE](LICENSE)). Ausnahm
 
 ## Stand
 
-Der LümmelBot fährt (drei Läufe am letzten Wettbewerbstag der Consumenta 2026). Die Sensorik ist im CAD eingebaut und in beiden Varianten ausgewertet. Die Kameras sind provisorisch eingebaut und werden noch professionell integriert. Der LiDAR ist noch nicht bestellt. Offen sind außerdem die Grundplatte aus Aluminium und die Halterungen für beide LiDAR-Varianten (siehe [Elektronik](docs/04-elektronik.md) und [Sensorik](docs/05-sensorik.md)).
+Der LümmelBot fährt (drei Läufe am letzten Wettbewerbstag der Consumenta 2026). Die Sensorik ist im CAD eingebaut und in beiden Varianten ausgewertet. Die Kameras sind provisorisch eingebaut, für die Frontkamera gibt es einen Halter im CAD, die Heckkamera am Arm ist in Planung. Der Arm (vier Achsen) ist als Entwurf fertig, aber nicht gedruckt ([Arm](docs/07-arm.md)). Die LiDAR-Halterung der Wettbewerbsvariante (Alublech mit Schutzkäfig) und die Alu-Grundplatte sind zur Fertigung vorbereitet, noch nicht gefertigt. Der LiDAR ist noch nicht bestellt (siehe [Elektronik](docs/04-elektronik.md) und [Sensorik](docs/05-sensorik.md)).
