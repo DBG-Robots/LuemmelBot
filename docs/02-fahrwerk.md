@@ -5,7 +5,7 @@
 ## Aufhängung
 
 - Pro Rad ein Doppelquerlenker (Double Wishbone), neben dem Frame montiert. Querlenker aus schwarzem PETG, Motorhalter aus rotem PLA.
-- Pro Rad zwei Öl-Stoßdämpfer, 80 mm, Eye-to-Eye, am Querlenker befestigt.
+- Pro Rad zwei Öl-Stoßdämpfer, 80 mm, Eye-to-Eye, am Querlenker befestigt (AXSPEED, Variante 80 mm rot, 12 Stück, siehe [Stückliste](../BOM.md)).
 - Die Dämpfer nehmen nur Axiallast auf, keine Querkräfte.
 - Montagewinkel der Dämpfer: etwa 30° zum Boden.
 - Anlenkpunkte am Querlenker: Schulterschrauben. Gekaufte Kleinteile wie Wellen, Klemmringe und Muttern stehen in der [Stückliste](../BOM.md).
@@ -57,6 +57,6 @@ Weich werden die Kappen über wenig Füllung (15–20 % Gyroid), nicht über Lö
 | Räder | 6 × Ø 112 mm, Achsen bei z = −57, 80 und 217 mm, Hüllkurve z = −113 bis 273 mm |
 | Gesamtmaße mit W-Seminar-Halterung | etwa 297 mm breit, 309 mm hoch, 396 mm lang |
 | Querlenker | oben und unten je 60 mm, parallel, 59 mm Abstand |
-| Dämpfer im Modell | 70 mm Auge zu Auge, etwa 17° schräg. Oberes Auge auf der oberen Stange, unteres auf einer M3-Schraube 21 mm neben dem unteren Drehpunkt. Übersetzung Dämpfer zu Rad etwa 0,29 |
+| Dämpfer im Modell | 70 mm Auge zu Auge in der gezeichneten Lage, etwa 17° schräg. Oberes Auge auf der oberen Stange, unteres auf einer M3-Schraube 21 mm neben dem unteren Drehpunkt. Übersetzung Dämpfer zu Rad etwa 0,29 |
 
-Die Angaben unter „Aufhängung“ (80 mm, etwa 30°) stammen aus der Planung, die Werte hier sind im Modell gemessen.
+Gekauft sind die 80-mm-Dämpfer (Bestellung vom 15.07.2026). Im Modell beträgt der Augenabstand 70 mm. Ob das Modell eingefedert ist oder ein kürzerer Dämpfer gezeichnet wurde, ist noch zu prüfen. Auch der Winkel ist offen: geplant waren etwa 30°, im Modell sind es etwa 17°.
