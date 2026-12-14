@@ -1,0 +1,413 @@
+{
+ "hinweis": "Farben für Teile, die es im vorherigen mesh.json noch nicht gab. Kasten um die Teilmitte und, wenn angegeben, Größe ±3 mm (mm, Koordinaten der Baugruppe Robot). Nach dem ersten Lauf erben diese Teile ihre Farbe ohnehin aus mesh.json; die Regeln greifen nur bei neuen Teilen.",
+ "regeln": [
+  {
+   "name": "Arm: Sockel auf den oberen Schienen",
+   "von": [
+    -31.5,
+    104.1,
+    7.2
+   ],
+   "bis": [
+    -28.5,
+    107.1,
+    10.2
+   ],
+   "ort": "arm",
+   "farbe": "333333",
+   "art": "matt",
+   "groesse": [
+    80,
+    50.8,
+    155.4
+   ]
+  },
+  {
+   "name": "Arm: Servo Schulter",
+   "von": [
+    -31.5,
+    98.0,
+    58.5
+   ],
+   "bis": [
+    -28.5,
+    101.0,
+    61.5
+   ],
+   "ort": "arm",
+   "farbe": "191919",
+   "art": "matt",
+   "groesse": [
+    24.8,
+    39.6,
+    45.4
+   ]
+  },
+  {
+   "name": "Arm: Servo",
+   "von": [
+    -31.6,
+    142.4,
+    -54.0
+   ],
+   "bis": [
+    -28.6,
+    145.4,
+    -51.0
+   ],
+   "ort": "arm",
+   "farbe": "191919",
+   "art": "matt",
+   "groesse": [
+    39.6,
+    24.8,
+    45.4
+   ]
+  },
+  {
+   "name": "Arm: Servo",
+   "von": [
+    -31.6,
+    142.4,
+    134.0
+   ],
+   "bis": [
+    -28.6,
+    145.4,
+    137.0
+   ],
+   "ort": "arm",
+   "farbe": "191919",
+   "art": "matt",
+   "groesse": [
+    39.6,
+    24.8,
+    45.4
+   ]
+  },
+  {
+   "name": "Arm: Servo",
+   "von": [
+    -31.6,
+    142.4,
+    52.0
+   ],
+   "bis": [
+    -28.6,
+    145.4,
+    55.0
+   ],
+   "ort": "arm",
+   "farbe": "191919",
+   "art": "matt",
+   "groesse": [
+    39.6,
+    24.8,
+    45.4
+   ]
+  },
+  {
+   "name": "Arm: Drehteller",
+   "von": [
+    -31.5,
+    121.0,
+    46.0
+   ],
+   "bis": [
+    -28.5,
+    124.0,
+    49.0
+   ],
+   "ort": "arm",
+   "farbe": "404040",
+   "art": "matt"
+  },
+  {
+   "name": "Arm: Lagerplatte",
+   "von": [
+    -31.5,
+    121.5,
+    14.7
+   ],
+   "bis": [
+    -28.5,
+    124.5,
+    17.7
+   ],
+   "ort": "arm",
+   "farbe": "404040",
+   "art": "matt"
+  },
+  {
+   "name": "Arm: Servohorn",
+   "von": [
+    -31.5,
+    124.0,
+    14.7
+   ],
+   "bis": [
+    -28.5,
+    127.0,
+    17.7
+   ],
+   "ort": "arm",
+   "farbe": "a0a0a0",
+   "art": "metall"
+  },
+  {
+   "name": "Arm: Kamerahalter",
+   "von": [
+    -31.5,
+    136.7,
+    -41.5
+   ],
+   "bis": [
+    -28.5,
+    139.7,
+    -38.5
+   ],
+   "ort": "arm",
+   "farbe": "c41c1c",
+   "art": "matt",
+   "groesse": [
+    77.5,
+    38.3,
+    77.5
+   ]
+  },
+  {
+   "name": "Arm: Glied 1",
+   "von": [
+    -31.5,
+    142.4,
+    51.0
+   ],
+   "bis": [
+    -28.5,
+    145.4,
+    54.0
+   ],
+   "ort": "arm",
+   "farbe": "c41c1c",
+   "art": "matt",
+   "groesse": [
+    59,
+    31.8,
+    209
+   ]
+  },
+  {
+   "name": "Arm: Glied 2",
+   "von": [
+    -31.5,
+    142.4,
+    94.5
+   ],
+   "bis": [
+    -28.5,
+    145.4,
+    97.5
+   ],
+   "ort": "arm",
+   "farbe": "c41c1c",
+   "art": "matt",
+   "groesse": [
+    70,
+    31.8,
+    128
+   ]
+  },
+  {
+   "name": "Arm: Kamera A",
+   "von": [
+    -31.5,
+    151.9,
+    10.2
+   ],
+   "bis": [
+    -28.5,
+    154.9,
+    13.2
+   ],
+   "ort": "arm",
+   "farbe": "191919",
+   "art": "matt",
+   "groesse": [
+    49,
+    50,
+    82.5
+   ]
+  },
+  {
+   "name": "Front: Teil unten",
+   "von": [
+    -31.5,
+    45.0,
+    224.7
+   ],
+   "bis": [
+    -28.5,
+    48.0,
+    227.7
+   ],
+   "ort": "rest",
+   "farbe": "161618",
+   "art": "matt"
+  },
+  {
+   "name": "Front: MakerBeam 60 mm über der Kamera",
+   "von": [
+    -31.5,
+    108.5,
+    203.5
+   ],
+   "bis": [
+    -28.5,
+    111.5,
+    206.5
+   ],
+   "ort": "rest",
+   "farbe": "404040",
+   "art": "matt"
+  },
+  {
+   "name": "Front: Eckwinkel",
+   "von": [
+    -17.8,
+    108.5,
+    182.2
+   ],
+   "bis": [
+    -14.8,
+    111.5,
+    185.2
+   ],
+   "ort": "rest",
+   "farbe": "a0a0a0",
+   "art": "metall"
+  },
+  {
+   "name": "Frontkamera: Platte",
+   "von": [
+    -31.5,
+    78.8,
+    205.8
+   ],
+   "bis": [
+    -28.5,
+    81.8,
+    208.8
+   ],
+   "ort": "rest",
+   "farbe": "161618",
+   "art": "matt"
+  },
+  {
+   "name": "Frontkamera: Objektivhalter",
+   "von": [
+    -31.5,
+    77.6,
+    212.5
+   ],
+   "bis": [
+    -28.5,
+    80.6,
+    215.5
+   ],
+   "ort": "rest",
+   "farbe": "0a0a0a",
+   "art": "matt"
+  },
+  {
+   "name": "Frontkamera: Objektiv",
+   "von": [
+    -31.5,
+    75.1,
+    223.1
+   ],
+   "bis": [
+    -28.5,
+    78.1,
+    226.1
+   ],
+   "ort": "rest",
+   "farbe": "0a0a0a",
+   "art": "matt"
+  },
+  {
+   "name": "Frontkamera: Mikrofon",
+   "von": [
+    -31.5,
+    89.7,
+    204.7
+   ],
+   "bis": [
+    -28.5,
+    92.7,
+    207.7
+   ],
+   "ort": "rest",
+   "farbe": "191919",
+   "art": "matt"
+  },
+  {
+   "name": "Frontkamera: Halter",
+   "von": [
+    -31.5,
+    81.9,
+    201.3
+   ],
+   "bis": [
+    -28.5,
+    84.9,
+    204.3
+   ],
+   "ort": "rest",
+   "farbe": "161618",
+   "art": "matt"
+  },
+  {
+   "name": "LiDAR-Käfig Wettbewerb",
+   "von": [
+    -31.5,
+    154.9,
+    216.5
+   ],
+   "bis": [
+    -28.5,
+    157.9,
+    219.5
+   ],
+   "groesse": [
+    102.8,
+    101.8,
+    84.4
+   ],
+   "ort": "rest",
+   "farbe": "161618",
+   "art": "matt",
+   "variante": "wett"
+  },
+  {
+   "name": "Schrauben an den Radhaltern",
+   "von": [
+    -90,
+    -6.1,
+    -90
+   ],
+   "bis": [
+    -86.6,
+    -3.1,
+    200
+   ],
+   "groesse": [
+    3.8,
+    3.8,
+    4.2
+   ],
+   "ort": "rest",
+   "farbe": "a0a0a0",
+   "art": "metall"
+  }
+ ]
+}

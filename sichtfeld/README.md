@@ -1,6 +1,6 @@
 # LümmelBot – Kontext für die Gesamtdoku
 
-Faktensammlung (Stand 13.12.2026), keine fertige Doku. Grundlage für eine spätere Gesamtdokumentation, auch für die Website.
+Faktensammlung (Stand 14.12.2026), keine fertige Doku. Grundlage für eine spätere Gesamtdokumentation, auch für die Website.
 
 ## Projekt
 - Team DBG-Robots (Robotik-Wahlfach, Dietrich-Bonhoeffer-Gymnasium). Roboter: „LümmelBot“, für RoboCup Rescue (RMRC).
@@ -26,7 +26,7 @@ Faktensammlung (Stand 13.12.2026), keine fertige Doku. Grundlage für eine spät
 - Plexiglas rot, 3 mm, im hinteren Drittel: Deckel, Rückwand (beginnt über USB/LAN), Trennwand (mit Löchern für Kabel und seitlichem Schlitz für den Batteriestecker), je Seite eine obere und untere Scheibe mit Aussparungen für Dämpfer und Querlenker. Vorbild: SML-Roboter („TinyBot“). Zuschnitte (mm): Deckel 65,6 × 97,8 · Seite oben 34,8 × 90,6 (2×) · Seite unten 49,5 × 90,6 (2×) · Rückwand 65,6 × 73,8 · Trennwand 65,6 × 96,8.
 - Akku-Dummy 145,6 × 36 × 67,5 mm.
 - Not-Aus (Pilztaster) auf eigener Alu-Platte 80 × 36 × 3 mm (rot eloxiert) auf den oberen Schienen, z = 122 bis 158. Weiter vorne als früher, damit der eingeklappte Arm vorbeikommt.
-- Geplant, noch nicht im CAD: Servo-Roboterarm am Heck (dort saß der Spoiler), faltbar über die Oberseite, Schwerpunkt niedrig.
+- Kamera-Arm am Heck (dort saß der Spoiler): 4 Servos, gedruckte Glieder, Kamera A am Ende. Seit 14.12.2026 im CAD, eingeklappt über der Oberseite.
 
 ## Elektronik
 - Raspberry Pi 5 mit HAT, Motorshields, Power-Management, Zusatzstromversorgung, Lüfter 25 mm (Baugruppe „Eduard Kinematics Kit“).
@@ -40,16 +40,19 @@ Faktensammlung (Stand 13.12.2026), keine fertige Doku. Grundlage für eine spät
 
 Winkel im CAD nachgemessen. Die Halter sind L-Winkel und ersetzen zugleich MakerBeam-Eckwinkel.
 
-## Kameras (bestellt am 15.07.2026 bei AliExpress, noch nicht im CAD)
-Kein passendes 3D-Modell gefunden (Downloads-Ordner und Websuche), also selbst modellieren.
+## Kameras (bestellt am 15.07.2026 bei AliExpress)
+Als Platzhaltermodelle im Fusion-Ordner „Electronics“. Objektivachse = +Z.
 
-| Kamera | Bauform | Bekannt | Offen |
+Kamera C ist als Frontkamera in Robot eingebaut: Linse bei x = -30, y = 72, z = 230, 20° nach unten, auf dem gedruckten „Kamerahalter“ (ein Teil, PETG). Der Halter hängt mit 2 × M3 von unten (x = -50 und -10) am zusätzlichen 60-mm-MakerBeam direkt über der Kamera (z = 200 bis 210); der Eckwinkel dort sitzt dafür 20 mm weiter hinten; die Platine wird mit 4 × M2 von vorne in die Abstandshalter geschraubt (6 mm, Kernloch 1,7).
+Räder im Bild nur, wenn die Kamera wirklich etwa 170° horizontal hat (gerendert, nicht an der echten Kamera geprüft). Vor dem Drucken an die Position halten und das Livebild prüfen.
+
+| Datei | Kamera | Maße im Modell (mm) | Herkunft der Maße |
 |---|---|---|---|
-| 160° Fischauge, 1,8 mm, 4/5 MP, USB (Shop1987458) | kleines Metallgehäuse mit U-Haltebügel | 2560 × 1440, 30 fps | alle Maße |
-| Platinenkamera „DSJ-2062-309“, USB 2.0 (SFK SECURITY) | nackte Platine mit M12-Objektiv, 4 Langlöcher | Platine 38 × 38 mm (laut Händlerliste gleicher Baureihe) | bestelltes Objektiv, Lochabstand, Höhe |
-| 4-MP-Weitwinkelmodul, USB (SFK SECURITY) | nackte Platine mit großem Fischauge, 4 Löcher, Mikrofon | Objektiv 1,7, 1,8 oder 2,1 mm | bestellte Brennweite, alle Maße |
+| Kamera A 160 Grad Gehaeuse | 160° Fischauge, 1,8 mm, 2560 × 1440, USB (Shop1987458) | 49 × 50 × 46,5 mit Bügel, Gehäuse 40 × 40 × 22 | aus Produktfotos und ähnlichen Gehäusen geschätzt |
+| Kamera B DSJ-2062-309 | Platinenkamera M12, USB 2.0 (SFK SECURITY) | Platine 38 × 38 × 1,6, Langlöcher auf 28 × 28, gesamt 25,8 tief | Zeichnung derselben Platinennummer (mktechnic.com), Objektivhöhe geschätzt |
+| Kamera C 4MP Fischauge | 4-MP-Weitwinkelmodul mit Mikrofon (SFK SECURITY) | Platine 32 × 32, Löcher 28 × 28, gesamt 30 tief | komplett aus Produktfoto geschätzt |
 
-Vor dem Modellieren mit dem Messschieber messen: Platine, Lochabstand, Objektivdurchmesser und Gesamthöhe.
+Vor einem Halter mit dem Messschieber prüfen: bei C Platine und Lochabstand, bei A Gehäuse und Bügel, bei B Objektivhöhe.
 
 ## LiDAR, Variante Wettbewerb (`LiDAR Halterung`)
 - Vorne oben, 20° nach vorne geneigt.
@@ -75,14 +78,30 @@ Vor dem Modellieren mit dem Messschieber messen: Platine, Lochabstand, Objektivd
 - LiDAR rundum (Wand in 3 m, bis 1 m hoch): Wettbewerb 70 %, W-Seminar 59 %.
 - Reine Geometrie mit Verdeckung durch den Roboter; ohne Scanmuster, Reflektivität, Störlicht und Arm. ToF-Reichweite 2 m angesetzt.
 - `sichtfeld.html` (interaktiv, offline, Umschalter für beide Varianten), `mars-wettbewerb.html`, `mars-wseminar.html` (drehbare Mars-Szenen).
-- Bilder: `bilder/mars-*.gif`, `bilder/mars-*.png`, `bilder/sichtfeld-*.png`.
+- Bilder: `bilder/mars-*.gif`, `bilder/mars-*.png` (Stand 14.12.2026, mit Arm), `bilder/sichtfeld-*.png`.
 - Neu bauen: `python3 build.py` (Quellen: `template.html`, `mars.template.html`, `sensoren.js`, `mesh.json`; three.js, MIT).
+- `explosion.html`: der Roboter fährt in seine Teile auseinander (Regler, Abspielen). `roentgen.html`: eine flüssige Röhre schneidet sich mit der Maus durch Rahmen, Platten und Räder bis zur Elektronik. Beide brauchen eine Grafikkarte; ohne sie (z. B. headless ohne GPU) ist die Röntgenansicht sehr langsam.
+
+### Neue CAD-Version übernehmen
+1. In Fusion die Baugruppe `Robot` zweimal als binäre STL exportieren (mm): einmal mit „LiDAR umschalten“ auf Wettbewerb, einmal auf W-Seminar.
+2. `python3 modell_aktualisieren.py Robot_Wettbewerb.stl Robot_W-Seminar.stl` baut `mesh.json` neu. STL hat keine Farben: Jedes Teil erbt die Farbe, die an derselben Stelle im bisherigen `mesh.json` lag. Was bisher nur zu einer Variante gehörte (LiDAR-Blech, Käfig, Gerüst), bleibt dort, auch wenn es in beiden Exporten sichtbar war. Das alte Modell bleibt als `mesh-vorher.json`.
+3. Teile, die es vorher nicht gab, listet das Skript unter „Neue Teile“. Steht dort „KEINE REGEL“, in `farben-regeln.json` einen Eintrag ergänzen (Kasten um die Teilmitte, optional Größe, Farbe, Variante) und Schritt 2 mit `--vorlage mesh-vorher.json` wiederholen.
+4. `python3 build.py` (Sichtfeld und Mars-Szenen) und `python3 vorschau.py` (Explosion und Röntgen).
+5. GIFs: Mars-Szene mit `?winkel=` bzw. `window.drehe(grad)` pro Bild rendern (headless Chromium mit `--use-angle=gl-egl`, 72 Bilder à 5°).
 
 ## Verlauf der Entscheidungen
 - Elektronikschutz: grauer Kasten um den HAT → Plexiglasscheiben im Rahmen.
 - LiDAR: oben geneigt (20°/30°) → kopfüber getestet (Mast, Dreibein, hoher Bügel) → für den Wettbewerb 20° mit Käfig (niedriger Schwerpunkt, Schutz beim Umfallen, Platz für den Arm), kopfüber nur für das W-Seminar.
 - Käfig: Stäbe mit Ring und Nabe verworfen (Optik) → 3 organische Beine.
 - Entfernt: Spoiler (Datei bleibt im Ordner Frame), Silikonbumper und alte Pi-Case (liegen in `Archiv`, Fusion lässt sie nicht löschen), ursprüngliche Grundplatte.
-- Offen, Federn: Die Augen der Dämpfer sollten auf den Stangen sitzen. Im CAD reichen die sichtbaren Dämpfer von y = -3,3 bis 64,5, die obere Stange liegt bei 68,5. Vor der Doku am Modell prüfen.
+- Aufhängung (im CAD gemessen): Querlenker oben und unten je 60 mm, parallel, 59 mm Abstand. Dämpfer 70 mm Auge zu Auge, ca. 17° schräg; oberes Auge auf der oberen Stange, unteres auf einer M3-Schraube 21 mm neben dem unteren Drehpunkt (Übersetzung Dämpfer/Rad ca. 0,29). Zwei Dämpfer je Rad.
 - E-Mail an Livox (Frage 20° gegen kopfüber) liegt als Entwurf in Gmail, nicht abgeschickt.
 - Generative Design nicht genutzt (nicht per Skript bedienbar), Halterungen von Hand modelliert.
+
+## Elektronikpaket im CAD (13.12.2026)
+- In Robot steckt „Eduard Kinematics Kit vereinfacht“ (Ordner Electronics): wie das Original, aber ohne Kupferlagen (4751 Körper weniger) und ohne den Spannungswandler UWS-Q12 auf der obersten Platine (nur für zusätzliche Spannungen, stand einem Arm im Weg) und ohne den Deckel auf dem 12-V-Stecker daneben. Die Originaldatei ist unverändert.
+- Aktuelles Relocator-Board mit Bestückungsdruck: „PI5-HAT-relocator 2026-12-11“ (Ordner Electronics, KiCad-Stand d0fb70c), noch nicht in den Stapel eingebaut.
+
+## CAD-Exporte (Ordner cad/)
+- Je Variante (Wettbewerb, W-Seminar) STEP, f3z und STL, dazu Druckteil-STL (Bumper oben/unten, LiDAR-Käfig, W-Seminar-Gerüst, Kamerahalter).
+- Die Gesamtmodelle sind vom 13.12., 03 Uhr: noch mit altem Elektronikpaket samt Wandler und mit dem alten Kamerahalter samt Balken weiter hinten. Das Druckteil „Kamerahalter Front“ ist aktuell.

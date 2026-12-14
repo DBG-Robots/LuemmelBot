@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LümmelBot – Explosionsansicht</title>
+<style>
+  html,body { margin:0; height:100%; overflow:hidden; background:#e8e6e1; font:14px/1.4 system-ui,sans-serif; color:#1d2226; }
+  canvas { display:block; cursor:grab; touch-action:none; }
+  canvas:active { cursor:grabbing; }
+  header { position:fixed; top:18px; left:20px; pointer-events:none; }
+  h1 { margin:0; font-size:20px; letter-spacing:-.01em; }
+  header p { margin:2px 0 0; color:#5b6166; }
+  .regler { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); display:flex; align-items:center; gap:12px;
+            background:rgba(255,255,255,.82); padding:10px 14px; border-radius:999px; box-shadow:0 1px 0 rgba(0,0,0,.06); }
+  .regler span { color:#5b6166; font-size:12px; }
+  input[type=range] { width:min(46vw,320px); accent-color:#c41c1c; }
+  button { font:inherit; border:0; border-radius:999px; padding:6px 14px; background:#1d2226; color:#fff; cursor:pointer; min-width:84px; }
+  button:focus-visible, input:focus-visible { outline:2px solid #c41c1c; outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LümmelBot auseinandergenommen</h1>
+  <p id="info">Ziehen zum Drehen, Mausrad zum Zoomen</p>
+</header>
+<div class="regler">
+  <button id="spiel" type="button">Pause</button>
+  <span>zusammen</span>
+  <input id="t" type="range" min="0" max="1000" value="0" aria-label="Wie weit auseinander">
+  <span>auseinander</span>
+</div>
+<script>/*THREE*/</script>
+<script>/*ORBIT*/</script>
+<script>/*VORSCHAU*/</script>
+<script>
+const DATEN = /*DATEN*/;
+const { renderer, scene, camera, controls } = buehne(0xe8e6e1);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.75));
+const sonne = new THREE.DirectionalLight(0xffffff, 0.9);
+sonne.position.set(500, 900, 400);
+scene.add(sonne);
+const gegen = new THREE.DirectionalLight(0xdfe8ff, 0.35);
+gegen.position.set(-600, 300, -500);
+scene.add(gegen);
+
+const uT = { value: 0 };
+const roboter = ladeRoboter(DATEN, (farbe, art) => {
+  const m = standardMaterial(farbe, art);
+  m.onBeforeCompile = s => {
+    s.uniforms.uT = uT;
+    s.vertexShader = 'uniform float uT;\nattribute vec3 versatz;\nattribute float verz;\n' + s.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n  transformed += versatz * smoothstep(0.0, 1.0, clamp((uT - verz) / 0.65, 0.0, 1.0));');
+  };
+  return m;
+});
+scene.add(roboter.gruppe);
+
+// Versatz pro Teil: vor allem nach oben (je höher, desto weiter), außen liegende Teile zur Seite,
+// ein wenig in Längsrichtung. Oben fängt es an, unten zieht es nach.
+const hoechste = Math.max(...roboter.teile.map(t => t.mitte.y));
+const versatz = t => new THREE.Vector3(
+  Math.sign(t.mitte.x) * Math.max(0, Math.abs(t.mitte.x) - 42) * 0.9,
+  Math.max(0, t.mitte.y - 28) * 2.1,
+  (t.mitte.z - 80) * 0.22);
+for (const m of roboter.netze) {
+  teilAttribut(m.geometry, 'versatz', 3, i => versatz(roboter.teile[i]));
+  teilAttribut(m.geometry, 'verz', 1, i => (1 - roboter.teile[i].mitte.y / hoechste) * 0.35);
+}
+const $ = id => document.getElementById(id);
+$('info').textContent = `${roboter.teile.length} Teile · Ziehen zum Drehen, Mausrad zum Zoomen`;
+
+// Kamera so, dass auch der auseinandergezogene Roboter ganz ins Bild passt
+const kasten = new THREE.Box3();
+for (const t of roboter.teile) {
+  const h = t.groesse.clone().multiplyScalar(0.5), p = t.mitte.clone().add(versatz(t));
+  kasten.expandByPoint(t.mitte.clone().sub(h)).expandByPoint(t.mitte.clone().add(h));
+  kasten.expandByPoint(p.clone().sub(h)).expandByPoint(p.clone().add(h));
+}
+const mitte = kasten.getCenter(new THREE.Vector3()), r = kasten.getSize(new THREE.Vector3()).length() / 2;
+controls.target.copy(mitte);
+camera.position.copy(mitte).add(new THREE.Vector3(1.05, 0.55, 1.15).normalize().multiplyScalar(r / Math.sin(THREE.MathUtils.degToRad(16)) * 0.92));
+controls.minDistance = r * 0.6;
+controls.maxDistance = r * 6;
+
+const boden = new THREE.GridHelper(1600, 32, 0xcfcac2, 0xdbd7d0);
+boden.position.y = -0.5;
+scene.add(boden);
+
+// Abspielen: hin und zurück mit kurzer Pause an den Enden. Bei reduzierter Bewegung steht es still.
+// 0 → 1 mit flachen Enden, damit es oben und unten kurz stehen bleibt
+const welle = x => 0.5 - 0.5 * Math.cos(Math.PI * THREE.MathUtils.clamp(x * 1.25 - 0.125, 0, 1));
+let laeuft = !ruhig, phase = 0, zuletzt = performance.now();
+const knopf = $('spiel'), regler = $('t');
+const zeigeKnopf = () => knopf.textContent = laeuft ? 'Pause' : 'Abspielen';
+zeigeKnopf();
+knopf.onclick = () => { laeuft = !laeuft; zeigeKnopf(); };
+regler.oninput = () => { laeuft = false; zeigeKnopf(); uT.value = regler.value / 1000; phase = uT.value; };
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); knopf.click(); } });
+
+renderer.setAnimationLoop(jetzt => {
+  const dt = Math.min(0.05, (jetzt - zuletzt) / 1000);
+  zuletzt = jetzt;
+  if (laeuft) {
+    phase = (phase + dt / 7) % 2;
+    uT.value = phase < 1 ? welle(phase) : 1 - welle(phase - 1);
+    regler.value = Math.round(uT.value * 1000);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

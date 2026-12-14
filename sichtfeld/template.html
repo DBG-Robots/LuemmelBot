@@ -40,7 +40,6 @@
   <input type="range" id="rng" min="500" max="4000" step="100" value="2000">
   <h2>Anzeige</h2>
   <label><input type="checkbox" id="gelaende" checked> Steine und Stufe</label>
-  <label><input type="checkbox" id="arm"> Arm eingeklappt (vom Heck)</label>
   <label><input type="checkbox" id="volumen" checked> Sichtfelder als Volumen</label>
   <label><input type="checkbox" id="kegel" checked> Grenzen und Messfelder</label>
   <h2>Länge der ToF-Felder <span id="langv"></span></h2>
@@ -81,10 +80,6 @@ scene.add(sun);
 const modell = roboter(MESH, false), { kopf } = modell;
 scene.add(modell.robot);
 
-const arm = new THREE.Mesh(new THREE.BoxGeometry(80, 65, 230), new THREE.MeshStandardMaterial({ color: 0x6b5fb5, transparent: true, opacity: 0.55 }));
-arm.position.set(0, 135 + 32.5, 45);
-arm.visible = false;
-modell.robot.add(arm);
 
 const sensoren = alleSensoren();
 let variante = 'wett';
@@ -329,7 +324,6 @@ const regler = () => {
 };
 $('rng').oninput = regler;
 $('gelaende').onchange = e => { gelaende.visible = e.target.checked; neu(); };
-$('arm').onchange = e => { arm.visible = e.target.checked; neu(); };
 $('kegel').onchange = e => { kegel.visible = e.target.checked; zeichne(); };
 $('raster').onchange = e => { uni.raster.value = +e.target.checked; zeichne(); };
 $('zonen').onchange = e => { uni.zonen.value.set(...e.target.value.split('×').map(Number)); baueKegel(); zeichne(); };
@@ -355,9 +349,8 @@ addEventListener('resize', groesse);
 
 if (q.get('theme') === 'hell') document.documentElement.classList.add('hell');
 if (q.has('ohne')) document.body.classList.add('ohne');
-for (const id of ['gelaende', 'arm', 'kegel', 'raster', 'volumen']) if (q.has(id)) { $(id).checked = q.get(id) === '1'; }
+for (const id of ['gelaende', 'kegel', 'raster', 'volumen']) if (q.has(id)) { $(id).checked = q.get(id) === '1'; }
 gelaende.visible = $('gelaende').checked;
-arm.visible = $('arm').checked;
 uni.raster.value = +$('raster').checked;
 kegel.visible = $('kegel').checked;
 $('langv').textContent = '0,80 m';
