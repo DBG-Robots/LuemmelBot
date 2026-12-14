@@ -80,7 +80,7 @@ Vor einem Halter mit dem Messschieber prüfen: bei C Platine und Lochabstand, be
 - `sichtfeld.html` (interaktiv, offline, Umschalter für beide Varianten), `mars-wettbewerb.html`, `mars-wseminar.html` (drehbare Mars-Szenen).
 - Bilder: `bilder/mars-*.gif`, `bilder/mars-*.png` (Stand 14.12.2026, mit Arm), `bilder/sichtfeld-*.png`.
 - Neu bauen: `python3 build.py` (Quellen: `template.html`, `mars.template.html`, `sensoren.js`, `mesh.json`; three.js, MIT).
-- `explosion.html`: der Roboter fährt in seine Teile auseinander (Regler, Abspielen). `roentgen.html`: eine flüssige Röhre schneidet sich mit der Maus durch Rahmen, Platten und Räder bis zur Elektronik. `scan.html`: der Roboter dreht sich, eine Scan-Linie läuft von unten nach oben und macht die Hülle kurz durchsichtig (`?ohne` blendet den Titel aus, `bilder/scan.gif` ist eine Runde davon). Alle drei brauchen eine Grafikkarte; ohne sie (z. B. headless ohne GPU) ist die Röntgenansicht sehr langsam.
+- `explosion.html`: der Roboter fährt in seine Teile auseinander (Regler, Abspielen). `roentgen.html`: eine flüssige Röhre schneidet sich mit der Maus durch Rahmen, Platten und Räder bis zur Elektronik. `scan.html`: der Roboter schwenkt langsam hin und her, ein Röntgen-Loch wischt wie ein Mauszeiger von links nach rechts durch die Hülle (mit der Maus selbst steuerbar) (`?ohne` blendet den Titel aus, `bilder/scan.gif` ist eine Runde davon). Alle drei brauchen eine Grafikkarte; ohne sie (z. B. headless ohne GPU) ist die Röntgenansicht sehr langsam.
 
 ### Neue CAD-Version übernehmen
 1. In Fusion die Baugruppe `Robot` zweimal als binäre STL exportieren (mm): einmal mit „LiDAR umschalten“ auf Wettbewerb, einmal auf W-Seminar.
