@@ -80,13 +80,13 @@ Vor einem Halter mit dem Messschieber prüfen: bei C Platine und Lochabstand, be
 - `sichtfeld.html` (interaktiv, offline, Umschalter für beide Varianten), `mars-wettbewerb.html`, `mars-wseminar.html` (drehbare Mars-Szenen).
 - Bilder: `bilder/mars-*.gif`, `bilder/mars-*.png` (Stand 14.12.2026, mit Arm), `bilder/sichtfeld-*.png`.
 - Neu bauen: `python3 build.py` (Quellen: `template.html`, `mars.template.html`, `sensoren.js`, `mesh.json`; three.js, MIT).
-- `explosion.html`: der Roboter fährt in seine Teile auseinander (Regler, Abspielen). `roentgen.html`: eine flüssige Röhre schneidet sich mit der Maus durch Rahmen, Platten und Räder bis zur Elektronik. Beide brauchen eine Grafikkarte; ohne sie (z. B. headless ohne GPU) ist die Röntgenansicht sehr langsam.
+- `explosion.html`: der Roboter fährt in seine Teile auseinander (Regler, Abspielen). `roentgen.html`: eine flüssige Röhre schneidet sich mit der Maus durch Rahmen, Platten und Räder bis zur Elektronik. `scan.html`: der Roboter dreht sich, eine Scan-Linie läuft von unten nach oben und macht die Hülle kurz durchsichtig (`?ohne` blendet den Titel aus, `bilder/scan.gif` ist eine Runde davon). Alle drei brauchen eine Grafikkarte; ohne sie (z. B. headless ohne GPU) ist die Röntgenansicht sehr langsam.
 
 ### Neue CAD-Version übernehmen
 1. In Fusion die Baugruppe `Robot` zweimal als binäre STL exportieren (mm): einmal mit „LiDAR umschalten“ auf Wettbewerb, einmal auf W-Seminar.
 2. `python3 modell_aktualisieren.py Robot_Wettbewerb.stl Robot_W-Seminar.stl` baut `mesh.json` neu. STL hat keine Farben: Jedes Teil erbt die Farbe, die an derselben Stelle im bisherigen `mesh.json` lag. Was bisher nur zu einer Variante gehörte (LiDAR-Blech, Käfig, Gerüst), bleibt dort, auch wenn es in beiden Exporten sichtbar war. Das alte Modell bleibt als `mesh-vorher.json`.
 3. Teile, die es vorher nicht gab, listet das Skript unter „Neue Teile“. Steht dort „KEINE REGEL“, in `farben-regeln.json` einen Eintrag ergänzen (Kasten um die Teilmitte, optional Größe, Farbe, Variante) und Schritt 2 mit `--vorlage mesh-vorher.json` wiederholen.
-4. `python3 build.py` (Sichtfeld und Mars-Szenen) und `python3 vorschau.py` (Explosion und Röntgen).
+4. `python3 build.py` (Sichtfeld und Mars-Szenen) und `python3 vorschau.py` (Explosion, Röntgen, Scan).
 5. GIFs: Mars-Szene mit `?winkel=` bzw. `window.drehe(grad)` pro Bild rendern (headless Chromium mit `--use-angle=gl-egl`, 72 Bilder à 5°).
 
 ## Verlauf der Entscheidungen

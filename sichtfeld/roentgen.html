@@ -1183,7 +1183,8 @@ function teilAttribut(geo, name, n, wert) {
 function standardMaterial(farbe, art) {
   const blank = art === 'metall' || art === 'kuppel';
   return new THREE.MeshStandardMaterial({
-    color: '#' + farbe, side: THREE.DoubleSide,
+    // Farben aus CAD sind sRGB, gerechnet wird linear: sonst wirkt alles blass
+    color: new THREE.Color('#' + farbe).convertSRGBToLinear(), side: THREE.DoubleSide,
     roughness: art === 'kuppel' ? 0.12 : blank ? 0.38 : 0.62, metalness: blank ? 0.55 : 0.05,
     transparent: art === 'glas', opacity: art === 'glas' ? 0.45 : 1,
   });

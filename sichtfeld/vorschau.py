@@ -1,4 +1,4 @@
-"""Baut die zwei Vorschauen explosion.html und roentgen.html aus mesh.json.
+"""Baut die Vorschauen explosion.html, roentgen.html und scan.html aus mesh.json.
 
 Aufruf (aus diesem Ordner, nach modell_aktualisieren.py):
     python3 vorschau.py              # Wettbewerbsvariante
@@ -59,7 +59,7 @@ def main():
     daten = json.dumps({'gruppen': gruppen, 'teile': teile}, separators=(',', ':'))
     print(f'{len(gruppen)} Farbgruppen, {len(teile)} Teile, davon {sum(t[6] for t in teile)} im Kern, Daten {len(daten) / 1e6:.1f} MB')
 
-    for name in ('explosion', 'roentgen'):
+    for name in ('explosion', 'roentgen', 'scan'):
         html = (hier / f'{name}.template.html').read_text()
         for tag, src in (('/*THREE*/', 'lib/three.min.js'), ('/*ORBIT*/', 'lib/OrbitControls.js'), ('/*VORSCHAU*/', 'vorschau.js')):
             html = html.replace(tag, (hier / src).read_text(), 1)
