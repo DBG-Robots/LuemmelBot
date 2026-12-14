@@ -9,7 +9,7 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 | Liga | RoboCup RMRC (Rapidly Manufactured Robot Challenge) |
 | Maße | 30 × 40 × 20 cm (Liga-Grenze: 300 mm Breite) |
 | Fahrwerk | 6 Räder, Doppelquerlenker neben dem Frame, keine Lenkung |
-| Rechner | Raspberry Pi 5 (8 GB) |
+| Rechner | Raspberry Pi 5 (8 GB bzw. 16 GB) |
 | Antrieb | 6 × Faulhaber-Motor mit Planetengetriebe |
 | Sensoren | Livox Mid-360S, 4 × EduArt Minipanel (TMF8829), 2 USB-Kameras (vorn fest, hinten auf dem Arm) |
 | Software | ROS 2, Python und C++, Simulation |
