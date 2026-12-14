@@ -6,6 +6,13 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 
 | | |
 |---|---|
+| ![CAD-Entwurf mit ausgefahrenem Kamera-Arm](docs/bilder/cad-arm-ausgefahren.webp) | ![LümmelBot mit LiDAR-Gerüst für das W-Seminar auf dem Mars](sichtfeld/bilder/mars-wseminar.gif) |
+| CAD-Entwurf mit ausgefahrenem Kamera-Arm (Dezember 2026) | Variante für das W-Seminar: LiDAR kopfüber auf dem Gerüst |
+| ![CAD-Modell, ein Loch wandert durch die Hülle und zeigt die Elektronik](sichtfeld/bilder/scan.gif) | Mehr zum Drehen und Ausprobieren in [sichtfeld/](sichtfeld/README.md): Sichtfeld-Ansicht, Explosionsansicht, Blick ins Innere und Scan (HTML-Dateien herunterladen und lokal öffnen). |
+| Blick unter die Hülle des CAD-Modells | |
+
+| | |
+|---|---|
 | Liga | RoboCup RMRC (Rapidly Manufactured Robot Challenge) |
 | Maße | 30 × 40 × 20 cm (Liga-Grenze: 300 mm Breite) |
 | Fahrwerk | 6 Räder, Doppelquerlenker neben dem Frame, keine Lenkung |
