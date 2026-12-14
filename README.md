@@ -25,7 +25,7 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 6. [Simulation](docs/06-simulation.md): ROS-2-Paket für Gazebo und SLAM (Submodul `simulation/`)
 7. [Kamera-Arm](docs/07-arm.md): Entwurf mit vier Achsen, mit CAD-Bild des ausgestreckten Arms
 8. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
-9. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht, die W-Seminar-Variante auf dem Mars und drei 3D-Vorschauen zum Herunterladen und lokal Öffnen: [Explosionsansicht](sichtfeld/explosion.html), [Blick ins Innere](sichtfeld/roentgen.html) und [Scan](sichtfeld/scan.html)
+9. [3D-Ansichten](sichtfeld/README.md): Sichtfeld, [Explosionsansicht](sichtfeld/explosion.html), [Blick ins Innere](sichtfeld/roentgen.html) und [Scan](sichtfeld/scan.html) zum Herunterladen und lokal Öffnen, dazu wie man sie aus einer neuen CAD-Version baut
 10. [CAD](cad/README.md): Hersteller-Modelle, Fertigungsdateien, Druckteile
 
 ## Lizenz
