@@ -71,7 +71,11 @@ Ein PETG-Gerüst (etwa 114 cm³) mit vier Beinen, oben ein Ring, unten je Seite 
 
 Warum kopfüber: Ein Rover, der auf LiDAR setzt, bräuchte einen Sensor, der in normaler Lage den Boden sieht. Mit den vorhandenen Teilen lässt sich das nur kopfüber nachstellen. (Curiosity und Perseverance navigieren mit Stereokameras.)
 
-Das Livox-Handbuch nennt für die kopfüber-Montage mindestens 50 cm Höhe der Montagefläche. Die 30 cm der W-Seminar-Halterung sind mit Livox abgesprochen.
+Das Livox-Handbuch nennt für die kopfüber-Montage mindestens 50 cm Höhe der Montagefläche. Wir haben beim Livox-Support nachgefragt (Antwort vom 14.12.2026):
+
+- Beide Lagen, 20° geneigt und kopfüber, sind zulässig und kommen bei anderen Kunden vor. Livox empfiehlt keine von beiden, wir sollen die prüfen, die zu unseren Anforderungen passt.
+- Die 50-cm-Grenze gibt es nur, weil bei zu geringer Höhe der Boden das Sichtfeld verdeckt. 30 cm sind auch machbar. Abzuwägen ist zwischen Bodenabdeckung und gesamtem Sichtfeld.
+- Dünne Streben im Sichtfeld, wie Käfig und Gerüst, sind kein Problem und bei Kunden üblich.
 
 ## Warum der LiDAR allein nicht reicht
 
