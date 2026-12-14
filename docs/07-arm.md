@@ -1,8 +1,12 @@
 # Kamera-Arm
 
-Der Arm ist ein erster Entwurf (Stand 13.12.2026), noch nichts davon ist gedruckt oder gebaut. Er soll am Heck sitzen, dort wo vorher ein Spoiler vorgesehen war, und eine Kamera tragen, die man vom Roboter aus frei ausrichten kann. Eingeklappt liegt er über dem Deck, ausgeklappt schaut die Kamera über den Roboter oder nach hinten.
+Der Arm ist ein Entwurf (Stand 14.12.2026, seit diesem Tag im CAD), noch nichts davon ist gedruckt oder gebaut. Er soll am Heck sitzen, dort wo vorher ein Spoiler vorgesehen war, und eine Kamera tragen, die man vom Roboter aus frei ausrichten kann. Eingeklappt liegt er über dem Deck, ausgeklappt schaut die Kamera über den Roboter oder nach hinten.
 
-![Entwurf des Arms](bilder/arm-entwurf.png)
+![CAD-Entwurf mit ausgestrecktem Arm, Rendering aus Fusion](bilder/cad-arm-ausgefahren.webp)
+
+Der blaue Kasten am Ende steht für die Kamera.
+
+![Erste Skizze des Arms mit den Stellungen](bilder/arm-entwurf.png)
 
 ## Aufbau
 

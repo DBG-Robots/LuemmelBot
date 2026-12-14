@@ -6,13 +6,6 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 
 | | |
 |---|---|
-| ![CAD-Entwurf mit ausgefahrenem Kamera-Arm](docs/bilder/cad-arm-ausgefahren.webp) | ![LümmelBot mit LiDAR-Gerüst für das W-Seminar auf dem Mars](sichtfeld/bilder/mars-wseminar.gif) |
-| CAD-Entwurf mit ausgefahrenem Kamera-Arm (Dezember 2026) | Variante für das W-Seminar: LiDAR kopfüber auf dem Gerüst |
-| ![CAD-Modell, ein Loch wandert durch die Hülle und zeigt die Elektronik](sichtfeld/bilder/scan.gif) | Mehr zum Drehen und Ausprobieren in [sichtfeld/](sichtfeld/README.md): Sichtfeld-Ansicht, Explosionsansicht, Blick ins Innere und Scan (HTML-Dateien herunterladen und lokal öffnen). |
-| Blick unter die Hülle des CAD-Modells | |
-
-| | |
-|---|---|
 | Liga | RoboCup RMRC (Rapidly Manufactured Robot Challenge) |
 | Maße | 30 × 40 × 20 cm (Liga-Grenze: 300 mm Breite) |
 | Fahrwerk | 6 Räder, Doppelquerlenker neben dem Frame, keine Lenkung |
@@ -30,9 +23,9 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 4. [Elektronik](docs/04-elektronik.md): Raspberry Pi, EduArt-Stapel, Platine zum Drehen des HAT-Oberteils
 5. [Sensorik und Sichtfeld](docs/05-sensorik.md): LiDAR, ToF-Sensoren, zwei Montagevarianten mit Zahlen
 6. [Simulation](docs/06-simulation.md): ROS-2-Paket für Gazebo und SLAM (Submodul `simulation/`)
-7. [Kamera-Arm](docs/07-arm.md): erster Entwurf mit vier Achsen
+7. [Kamera-Arm](docs/07-arm.md): Entwurf mit vier Achsen, mit CAD-Bild des ausgestreckten Arms
 8. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
-9. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht und Quellen, dazu zwei 3D-Vorschauen zum Herunterladen und lokal Öffnen: [Explosionsansicht](sichtfeld/explosion.html), [Blick ins Innere](sichtfeld/roentgen.html) und [Scan](sichtfeld/scan.html)
+9. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht, die W-Seminar-Variante auf dem Mars und drei 3D-Vorschauen zum Herunterladen und lokal Öffnen: [Explosionsansicht](sichtfeld/explosion.html), [Blick ins Innere](sichtfeld/roentgen.html) und [Scan](sichtfeld/scan.html)
 10. [CAD](cad/README.md): Hersteller-Modelle, Fertigungsdateien, Druckteile
 
 ## Lizenz

@@ -68,6 +68,14 @@ Vor einem Halter mit dem Messschieber prüfen: bei C Platine und Lochabstand, be
 
 ## Sichtfeld-Simulation (dieser Ordner)
 
+![Variante für das W-Seminar auf dem Mars: LiDAR kopfüber auf dem Gerüst](bilder/mars-wseminar.gif)
+
+Variante für das W-Seminar auf dem Mars. Die Wettbewerbsvariante steht in der Haupt-README.
+
+![CAD-Modell, ein Loch wandert durch die Hülle und zeigt die Elektronik](bilder/scan.gif)
+
+Blick unter die Hülle (`scan.html`).
+
 | Sektor, Boden bis 1 m | Wettbewerb LiDAR | Wettbewerb mit ToF | W-Seminar LiDAR | W-Seminar mit ToF |
 |---|---|---|---|---|
 | vorne | 69 % | 69 % | 87 % | 87 % |
