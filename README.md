@@ -28,21 +28,6 @@ RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger 
 9. [Sichtfeld-Visualisierung](sichtfeld/README.md): interaktive Ansicht und Quellen, dazu zwei 3D-Vorschauen zum Herunterladen und lokal Öffnen: [Explosionsansicht](sichtfeld/explosion.html), [Blick ins Innere](sichtfeld/roentgen.html) und [Scan](sichtfeld/scan.html)
 10. [CAD](cad/README.md): Hersteller-Modelle, Fertigungsdateien, Druckteile
 
-## Weitere Repos
-
-- [LuemmelBot-Sim](https://github.com/DBG-Robots/LuemmelBot-Sim): Simulation in Gazebo, hier als Ordner `simulation/` eingebunden (Submodul)
-
-- [LuemmelBot-Software](https://github.com/DBG-Robots/LuemmelBot-Software): unser Fork des EduArt-Treibers `edu_drive_ros2`, hier als Ordner `software/` eingebunden (Submodul). Klonen mit `git clone --recurse-submodules`. Das Repo enthält nur den Treiber
-
-- [PI5-HAT-relocator](https://github.com/DBG-Robots/PI5-HAT-relocator): Platine, die das Oberteil des Pi-HATs um 90° dreht (KiCad)
-- [RockBot](https://github.com/DBG-Robots/RockBot): Vorgänger
-- [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2): ursprünglicher Treiber für die EduArt-Elektronik
-- [EduArt Robotik](https://www.eduart-robotik.com): Sponsor der Elektronik
-
 ## Lizenz
 
 Alles in diesem Repo steht unter der GPL Version 2 ([LICENSE](LICENSE)). Ausnahmen mit eigener Lizenz: die Hersteller-Modelle in `cad/herstellermodelle/` (Livox), three.js unter `sichtfeld/lib/` (MIT) und das EduArt-Paket `edu_drive_ros2` in `software/` (BSD-3-Clause).
-
-## Stand
-
-Der LümmelBot fährt (drei Läufe am letzten Wettbewerbstag der Consumenta 2026). Die Sensorik ist im CAD eingebaut und in beiden Varianten ausgewertet. Die Kameras sind provisorisch eingebaut, für die Frontkamera gibt es einen Halter im CAD, die Heckkamera am Arm ist in Planung. Der Arm (vier Achsen) ist als Entwurf fertig, aber nicht gedruckt ([Arm](docs/07-arm.md)). Die LiDAR-Halterung der Wettbewerbsvariante (Alublech mit Schutzkäfig) und die Alu-Grundplatte sind zur Fertigung vorbereitet, noch nicht gefertigt. Der LiDAR ist noch nicht bestellt (siehe [Elektronik](docs/04-elektronik.md) und [Sensorik](docs/05-sensorik.md)).
