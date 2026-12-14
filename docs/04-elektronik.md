@@ -10,9 +10,15 @@ Von unten nach oben:
 4. EduArt-Motorcontroller (zwei Kanäle je Board, zusammen sechs Motoren)
 5. EduArt-Power-Management
 
+Dazu kommen eine Zusatzstromversorgung und ein 25-mm-Lüfter.
+
 ![3D-Render des Elektronik-Stapels: unten der Raspberry Pi 5, darauf Adapterplatine, Zwischenplatine, Motorcontroller und Power-Management](bilder/elektronik-stapel-render.webp)
 
 Die Elektronik stammt von [EduArt Robotik](https://www.eduart-robotik.com) und läuft mit deren ROS-2-Treiber [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2). Preise und Teile stehen in der [Stückliste](../BOM.md) und in der [BOM des RockBots](https://github.com/DBG-Robots/RockBot/blob/main/BOM.md).
+
+## Im CAD
+
+Im Gesamtmodell steckt eine vereinfachte Fassung des Kinematics Kits: ohne Kupferlagen (rund 4750 Körper weniger), ohne den Spannungswandler UWS-Q12 auf der obersten Platine (nur für zusätzliche Spannungen, stand dem Arm im Weg) und ohne den Deckel des 12-V-Steckers daneben. Der Akku ist als Platzhalter mit 145,6 × 36 × 67,5 mm modelliert.
 
 ## Warum die Relocator-Platine
 

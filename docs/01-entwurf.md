@@ -28,3 +28,9 @@ Der LümmelBot ist auf der Consumenta 2026 (31.10.–08.11.2026) aus Entwürfen 
 ## Zwei Sensorvarianten
 
 Wir bauen zwei Halterungen für den LiDAR und drucken beide: Die Wettbewerbsvariante für die RMRC-Läufe, die kopfüber montierte Variante für Geländetests. Siehe [Sensorik](05-sensorik.md).
+
+## Verworfen und entfernt
+
+- Elektronikschutz: Statt eines grauen Kastens um den HAT fassen jetzt Plexiglasscheiben die Elektronik ein, siehe [Grundplatte und Frame](03-grundplatte.md).
+- LiDAR: zuerst oben geneigt (20° und 30°), dann kopfüber getestet (Mast, Dreibein, hoher Bügel). Für den Wettbewerb bleibt er 20° geneigt mit Käfig: niedriger Schwerpunkt, Schutz beim Umfallen und Platz für den Arm. Kopfüber nur für das W-Seminar.
+- Entfernt: der Spoiler am Heck (dort sitzt jetzt der [Arm](07-arm.md)), die Silikonbumper, die alte Pi-Hülle und die ursprüngliche Grundplatte.

@@ -2,7 +2,23 @@
 
 ## Frame
 
-Der Frame besteht aus MakerBeam-Profilen (10 × 10 mm, schwarz). Wir nutzen das Starter Kit vom RockBot und ein zusätzliches Premium Starter Kit, siehe [Stückliste](../BOM.md).
+Der Frame besteht aus MakerBeam-Profilen (10 × 10 mm, schwarz), etwa 80 mm breit und 304 mm lang, verbunden mit Eckwinkeln. Wir nutzen das Starter Kit vom RockBot und ein zusätzliches Premium Starter Kit, siehe [Stückliste](../BOM.md).
+
+## Plexiglas im hinteren Drittel
+
+Die Elektronik im hinteren Drittel ist mit rotem Plexiglas (3 mm) eingefasst, nach dem Vorbild unseres SML-Roboters. Vorher war ein grauer Kasten um den HAT geplant.
+
+- Deckel und Rückwand (beginnt über USB und LAN)
+- Trennwand mit Löchern für Kabel und einem seitlichen Schlitz für den Akkustecker
+- je Seite eine obere und eine untere Scheibe mit Aussparungen für Dämpfer und Querlenker
+
+| Teil | Zuschnitt (mm) | Anzahl |
+|---|---|--:|
+| Deckel | 65,6 × 97,8 | 1 |
+| Seite oben | 34,8 × 90,6 | 2 |
+| Seite unten | 49,5 × 90,6 | 2 |
+| Rückwand | 65,6 × 73,8 | 1 |
+| Trennwand | 65,6 × 96,8 | 1 |
 
 ## Grundplatte aus Aluminium
 

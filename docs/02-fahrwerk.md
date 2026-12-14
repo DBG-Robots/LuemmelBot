@@ -4,7 +4,7 @@
 
 ## Aufhängung
 
-- Pro Rad ein Doppelquerlenker (Double Wishbone), neben dem Frame montiert.
+- Pro Rad ein Doppelquerlenker (Double Wishbone), neben dem Frame montiert. Querlenker aus schwarzem PETG, Motorhalter aus rotem PLA.
 - Pro Rad zwei Öl-Stoßdämpfer, 80 mm, Eye-to-Eye, am Querlenker befestigt.
 - Die Dämpfer nehmen nur Axiallast auf, keine Querkräfte.
 - Montagewinkel der Dämpfer: etwa 30° zum Boden.
@@ -38,3 +38,25 @@ Räder: Pentagramm-Felgen mit Reifen, 17 mm Sechskant (vom RockBot). Dazu 17-mm-
 - Eine dünne Metallplatte wird mit zwei Schrauben am Motor befestigt. Der Motor sitzt im Gehäuserohr nur mit Presssitz zur radialen Führung.
 - Das Drehmoment läuft formschlüssig über die Schrauben. Ein Clamshell-Gehäuse ist nicht nötig.
 - Die Presspassung eng wählen, weil der Motor hinten als Kragarm sitzt.
+
+## Stangen und Bumper-Kappen
+
+Vier durchgehende Stangen (Ø 4 mm, 372 mm lang) stehen an jedem Ende 8 mm über. Positionen (x / y in mm, Koordinaten wie in [cad/](../cad/README.md)): −65,2 / 68,5, −65,2 / 10, 5,2 / 68,5 und 5,2 / 10.
+
+Auf den Enden stecken acht Kappen aus schwarzem TPU (Ø 14 mm, flache Stirn, Bohrung Ø 3,8 × 8 mm, halten durch Reibung):
+
+- unten 15 mm lang, bündig mit den Rädern,
+- oben 20 mm lang, 5 mm über die Räder hinaus. Hindernisse über halber Radhöhe schafft der Roboter ohnehin nicht. Die oberen Kappen stoßen deshalb zuerst an, damit er nicht hochfährt und kippt.
+
+Weich werden die Kappen über wenig Füllung (15–20 % Gyroid), nicht über Löcher. STL: [oben](../cad/druckteile/Druckteil%20Bumper%20Kappe%20oben.stl), [unten](../cad/druckteile/Druckteil%20Bumper%20Kappe%20unten.stl).
+
+## Maße im CAD
+
+| | |
+|---|---|
+| Räder | 6 × Ø 112 mm, Achsen bei z = −57, 80 und 217 mm, Hüllkurve z = −113 bis 273 mm |
+| Gesamtmaße mit W-Seminar-Halterung | etwa 297 mm breit, 309 mm hoch, 396 mm lang |
+| Querlenker | oben und unten je 60 mm, parallel, 59 mm Abstand |
+| Dämpfer im Modell | 70 mm Auge zu Auge, etwa 17° schräg. Oberes Auge auf der oberen Stange, unteres auf einer M3-Schraube 21 mm neben dem unteren Drehpunkt. Übersetzung Dämpfer zu Rad etwa 0,29 |
+
+Die Angaben unter „Aufhängung“ (80 mm, etwa 30°) stammen aus der Planung, die Werte hier sind im Modell gemessen.

@@ -9,6 +9,10 @@ Der LümmelBot hat einen Livox Mid-360S und vier EduArt Minipanel mit TMF8829. D
 | Livox Mid-360S | 1 | je nach Variante, siehe unten |
 | EduArt Minipanel mit TMF8829 | 4 | links und rechts: genau zur Seite, 20° nach unten. Hinten: je etwa 30° schräg nach außen, 15° nach unten |
 
+Einbaupositionen der ToF-Sensoren im CAD (mm, x ab Rahmenmitte, Boden bei y = 0): seitlich x = ±52, y = 145, z = 11; hinten x = ±30, y = 130, z = −92. Ihre Halter sind L-Winkel und ersetzen zugleich MakerBeam-Eckwinkel.
+
+Der Mid-360S misst 65 × 65 × 60 mm und sieht 360° rundum, vertikal −7° bis +52°. Er braucht Wärmeableitung über Aluminium.
+
 Der TMF8829 hat ein Sichtfeld von etwa 68° × 53° (horizontal × vertikal), bis zu 48 × 32 Messzonen und eine Reichweite bis 11 m. Im Modell rechnen wir mit 2 m. Er ist besser geeignet als der VL53L8CX (45° × 45°), der bei 15 cm Einbauhöhe am Boden nur etwa 0,75 m weit kommt. Die Boards sprechen CAN FD und hängen am Adapterboard.
 
 ## Kameras
@@ -32,7 +36,17 @@ Der gedruckte Kamerahalter (ein Teil, PETG, [STL](../cad/druckteile/Druckteil%20
 
 Die zweite Kamera sitzt am Ende des [Arms](07-arm.md). Im Modell ist es Kamera A (160°-Fischauge, 2560 × 1440, USB) mit gedrucktem Halter, bisher als Klotz aus geschätzten Maßen (49 × 50 × 46,5 mm mit Bügel). Das Gehäuse und der Bügel müssen noch mit dem Messschieber geprüft werden.
 
-Die Maße aller drei Kameramodelle im CAD sind aus Produktfotos und ähnlichen Gehäusen geschätzt, nicht gemessen.
+### Kameramodelle im CAD
+
+Bestellt haben wir drei Kameras (15.07.2026, AliExpress). Im Fusion-Ordner „Electronics“ liegen sie als Platzhalter, Objektivachse +Z.
+
+| Modell | Kamera | Maße im Modell (mm) | Herkunft der Maße |
+|---|---|---|---|
+| Kamera A | 160°-Fischauge, 1,8 mm, 2560 × 1440, USB | 49 × 50 × 46,5 mit Bügel, Gehäuse 40 × 40 × 22 | aus Produktfotos und ähnlichen Gehäusen geschätzt |
+| Kamera B | Platinenkamera DSJ-2062-309 mit M12-Objektiv, USB 2.0 | Platine 38 × 38 × 1,6, Langlöcher auf 28 × 28, gesamt 25,8 tief | Zeichnung derselben Platinennummer, Objektivhöhe geschätzt |
+| Kamera C | 4-MP-Weitwinkelmodul mit Mikrofon (Frontkamera) | Platine 32 × 32, Löcher 28 × 28, gesamt 30 tief | aus Produktfoto geschätzt |
+
+Vor einem neuen Halter mit dem Messschieber prüfen: bei A Gehäuse und Bügel, bei B die Objektivhöhe, bei C Platine und Lochabstand.
 
 ## Zwei Varianten
 
@@ -54,6 +68,8 @@ Wir bauen beide Halterungen. Die Wettbewerbsvariante fährt in den RMRC-Läufen,
 ### Halterung der W-Seminar-Variante
 
 Ein PETG-Gerüst (etwa 114 cm³) mit vier Beinen, oben ein Ring, unten je Seite eine Fußleiste an den oberen Profilen (je 3 × M3 seitlich, 2 × M3 von oben). Der LiDAR hängt mit 4 × M3 unter einer Alu-Kopfplatte (Ø 100 × 3 mm). Kanten sind noch nicht verrundet, die Festigkeit ist nicht berechnet. STL: [Gerüst W-Seminar](../cad/druckteile/Druckteil%20Geruest%20W-Seminar.stl).
+
+Warum kopfüber: Ein Rover, der auf LiDAR setzt, bräuchte einen Sensor, der in normaler Lage den Boden sieht. Mit den vorhandenen Teilen lässt sich das nur kopfüber nachstellen. (Curiosity und Perseverance navigieren mit Stereokameras.)
 
 Das Livox-Handbuch nennt für die kopfüber-Montage mindestens 50 cm Höhe der Montagefläche. Die 30 cm der W-Seminar-Halterung sind mit Livox abgesprochen.
 
