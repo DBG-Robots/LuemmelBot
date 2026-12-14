@@ -122,18 +122,31 @@ for (const s of sensoren) {
     linien.add(lidarFeld(s, 600, 0x35e0ff, (o, d, l) => ende(o, d, l)));
   } else {
     const treffer = (o, d) => ende(o, d, 600);
-    strich(zonenLinien(s, 1, 1, treffer), 0xffd23f, 0.9);
-    strich(zonenLinien(s, 48, 32, treffer), 0xffd23f, 0.22);
+    strich(zonenLinien(s, 1, 1, treffer), 0xffd23f, 0.6);
+    strich(zonenLinien(s, 48, 32, treffer), 0xffd23f, 0.12);
   }
 }
 karten(renderer, scene, sensoren, [linien], kopf);
 const vol = volumen(renderer, scene, camera, sensoren);
 vol.uni.lang.value = 600;
-vol.uni.lidarDicht.value = 1.5;
+vol.uni.lidarDicht.value = 1.0;
 
+// Die Sichtfelder werden ohne Tiefentest gezeichnet und lägen sonst auch über dem Roboter.
+// Deshalb kommt der Roboter danach noch einmal obenauf (Ebene 1), damit man ihn klar erkennt.
+modell.robot.traverse(o => o.layers.enable(1));
+scene.traverse(o => { if (o.isLight) o.layers.enable(1); });
 function bild() {
   renderer.render(scene, camera);
   vol.zeichne([linien]);
+  const hintergrund = scene.background;
+  scene.background = null;
+  renderer.autoClear = false;
+  renderer.clearDepth();
+  camera.layers.set(1);
+  renderer.render(scene, camera);
+  camera.layers.set(0);
+  renderer.autoClear = true;
+  scene.background = hintergrund;
 }
 
 function groesse() {
@@ -148,14 +161,14 @@ groesse();
 const winkel = new URLSearchParams(location.search).get('winkel');
 if (winkel !== null) {
   const a = rad(+winkel);
-  camera.position.set(1450 * Math.sin(a), 640, 80 + 1450 * Math.cos(a));
+  camera.position.set(1200 * Math.sin(a), 560, 80 + 1200 * Math.cos(a));
   controls.autoRotate = controls.enableDamping = false;
   controls.update();
 }
 window.drehe = grad => {
   renderer.setAnimationLoop(null);
   const a = rad(grad);
-  camera.position.set(1450 * Math.sin(a), 640, 80 + 1450 * Math.cos(a));
+  camera.position.set(1200 * Math.sin(a), 560, 80 + 1200 * Math.cos(a));
   controls.update();
   bild();
 };
