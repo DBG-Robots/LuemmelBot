@@ -1,33 +1,45 @@
+**English** | [Deutsch](README.de.md)
+
 # LümmelBot
 
-RMRC-Roboter des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium, Nachfolger des [RockBots](https://github.com/DBG-Robots/RockBot). Sechs Räder mit Doppelquerlenker-Aufhängung, die neben dem Frame sitzt statt darunter.
+A six-wheeled rescue robot for the RoboCup Rapidly Manufactured Robot Challenge (RMRC), built by the robotics course of Dietrich-Bonhoeffer-Gymnasium. It succeeds the [RockBot](https://github.com/DBG-Robots/RockBot).
 
-![Sichtfeld des LümmelBots in der Wettbewerbsvariante, Marsumgebung](sichtfeld/bilder/mars-wettbewerb.gif)
+![CAD model of the LümmelBot](docs/bilder/robot.png)
 
 | | |
 |---|---|
-| Liga | RoboCup RMRC (Rapidly Manufactured Robot Challenge) |
-| Maße | 30 × 40 × 20 cm (Liga-Grenze: 300 mm Breite) |
-| Fahrwerk | 6 Räder, Doppelquerlenker neben dem Frame, keine Lenkung |
-| Rechner | Raspberry Pi 5 (8 GB bzw. 16 GB) |
-| Antrieb | 6 × Faulhaber-Motor mit Planetengetriebe |
-| Sensoren | Livox Mid-360S, 4 × EduArt Minipanel (TMF8829), 2 USB-Kameras (vorn fest, hinten auf dem Arm) |
-| Software | ROS 2, Python und C++, Simulation |
-| Gebaut | auf der Consumenta 2026 (31.10.–08.11.2026) |
+| Size (CAD) | 286 × 412 × 263 mm with the arm folded (league width limit: 300 mm) |
+| Mass (CAD estimate) | about 6 kg |
+| Drive | 6 × Faulhaber 2232 with 22GPT gearbox, skid steering |
+| Suspension | double wishbones beside the frame, 2 dampers (70 mm) per wheel |
+| Arm | 6 × Feetech STS3215: 5 axes and a parallel gripper, camera in the hand |
+| Computer | Raspberry Pi 5 with EduArt Kinematics Kit |
+| Sensors | Livox Mid-360S, 4 × TMF8829 time-of-flight, 2 USB cameras |
+| Software | ROS 2 |
 
-## Inhalt
+The design in this repository is ahead of the physical robot: the arm and most current part revisions are not yet built or print-tested.
 
-1. [Entwurf und Entscheidungen](docs/01-entwurf.md): warum der Roboter so aussieht, was wir vom RockBot gelernt haben
-2. [Fahrwerk](docs/02-fahrwerk.md): Aufhängung, Dämpfer, Federn, Motorhalterung, Gewichtsbudget
-3. [Grundplatte und Frame](docs/03-grundplatte.md)
-4. [Elektronik](docs/04-elektronik.md): Raspberry Pi, EduArt-Stapel, Platine zum Drehen des HAT-Oberteils
-5. [Sensorik und Sichtfeld](docs/05-sensorik.md): LiDAR, ToF-Sensoren, zwei Montagevarianten mit Zahlen
-6. [Simulation](docs/06-simulation.md): ROS-2-Paket für Gazebo und SLAM (Submodul `simulation/`)
-7. [Kamera-Arm](docs/07-arm.md): Entwurf mit vier Achsen, mit CAD-Bild des ausgestreckten Arms
-8. [Stückliste](BOM.md) ([BOM.csv](BOM.csv))
-9. [3D-Ansichten](sichtfeld/README.md): Sichtfeld, [Explosionsansicht](sichtfeld/explosion.html), [Blick ins Innere](sichtfeld/roentgen.html) und [Scan](sichtfeld/scan.html) zum Herunterladen und lokal Öffnen, dazu wie man sie aus einer neuen CAD-Version baut
-10. [CAD](cad/README.md): Hersteller-Modelle, Fertigungsdateien, Druckteile
+## Contents
 
-## Lizenz
+| Path | Contents |
+|---|---|
+| [docs/](docs/README.md) | Design, mechanics, wiring, sensors, arm, build, software, tests |
+| [cad/](cad/README.md) | Print files, sheet metal files, manufacturer models |
+| [BOM.md](BOM.md) | Bill of materials ([CSV](BOM.csv)) |
+| [sichtfeld/](sichtfeld/README.md) | Interactive 3D views of sensor coverage |
+| `software/` | [LuemmelBot-Software](https://github.com/DBG-Robots/LuemmelBot-Software) (submodule) |
+| `simulation/` | [LuemmelBot-Sim](https://github.com/DBG-Robots/LuemmelBot-Sim) (submodule) |
 
-Alles in diesem Repo steht unter der GPL Version 2 ([LICENSE](LICENSE)). Ausnahmen mit eigener Lizenz: die Hersteller-Modelle in `cad/herstellermodelle/` (Livox), three.js unter `sichtfeld/lib/` (MIT) und das EduArt-Paket `edu_drive_ros2` in `software/` (BSD-3-Clause).
+```bash
+git clone --recurse-submodules https://github.com/DBG-Robots/LuemmelBot.git
+```
+
+## License
+
+| Part | License |
+|---|---|
+| Hardware design files in `cad/` | [CERN-OHL-P-2.0](cad/LICENSE) |
+| Documentation in `docs/` and the READMEs | [CC BY 4.0](docs/LICENSE) |
+| Code and everything else | [GPL-2.0](LICENSE) |
+
+Third-party material keeps its own license: the Livox models in `cad/herstellermodelle/`, three.js in `sichtfeld/lib/` (MIT) and `edu_drive_ros2` in `software/` (BSD-3-Clause).

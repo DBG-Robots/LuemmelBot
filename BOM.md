@@ -1,44 +1,49 @@
-# Stückliste LümmelBot
+# Bill of materials
 
-Dieselben Daten als Tabelle zum Weiterrechnen: [BOM.csv](BOM.csv)
+Same data as a table for calculations: [BOM.csv](BOM.csv). Motors, wheels, electronics and the Raspberry Pi are reused from the [RockBot](https://github.com/DBG-Robots/RockBot). Prices are what was paid including shipping; US dollars are converted at the ECB rate of the order date.
 
-Der LümmelBot ist der Nachfolger des [RockBots](https://github.com/DBG-Robots/RockBot) und übernimmt dessen Motoren, Räder, Elektronik und Raspberry Pi. Die AliExpress-Teile stehen mit dem Preis, den wir laut Bestellung bezahlt haben, inklusive Versand. Beträge in US-Dollar sind mit dem EZB-Referenzkurs vom Bestelltag umgerechnet.
+## Bought
 
-## Gekauft
+| Part | Qty | Paid | Note |
+|---|--:|--:|---|
+| [Wheel hubs 17 mm hex (Traxxas E-REVO), set of 2](https://www.aliexpress.com/item/1005005917333291.html) | 2 sets | 12.95 € | |
+| [Cap nuts DIN 1587 M6, stainless, 20 pcs](https://www.aliexpress.com/item/1005008234345441.html) | 1 | 5.80 € | |
+| [Shaft collars 4 mm, 5 per pack](https://www.aliexpress.com/item/1005012580624664.html) | 2 | 14.34 € | |
+| [Linear shaft 4 × 500 mm, 5 pcs](https://www.aliexpress.com/item/1005009384686024.html) | 1 | 11.23 € | |
+| [AXSPEED metal dampers, red, set of 4](https://www.aliexpress.com/item/1005009981344201.html) | 3 | 42.80 € | 70 mm eye to eye (listed as 80 mm) |
+| [Rocker switch KCD11 10 × 15 mm, 5 pcs](https://www.aliexpress.com/item/1005009143297950.html) | 1 | 5.19 € | |
+| [USB camera 160° fisheye, 5 MP, with housing](https://www.aliexpress.com/item/1005007647171855.html) | 1 | 25.85 € | arm camera |
+| [WAGO 221-412, 5 pcs](https://www.aliexpress.com/item/1005012151944981.html) | 1 | 6.85 € | |
+| [USB camera module with changeable lens](https://www.aliexpress.com/item/1005001630814040.html) | 1 | with the next item | not used |
+| [4 MP wide angle USB camera module](https://www.aliexpress.com/item/1005004968030691.html) | 1 | 45.21 € | front camera; price for both modules |
+| [MakerBeam Premium Starter Kit black](https://www.makerbeam.com/makerbeam-makerbeam-starter-kit-black-premium.html) | 1 | 145.75 € | list price of 2026-12-12 without shipping |
 
-| Teil | Anzahl | Einzelpreis | Bezahlt | Shop | Hinweis |
-|---|--:|--:|--:|---|---|
-| [Radnaben 17 mm Sechskant (Traxxas E-REVO), rot, 2er-Set](https://www.aliexpress.com/item/1005005917333291.html) | 2 Sets | – | 12,95 € | RED SPIDER Store | 21.09.2026; bezahlt wurden US$ 14,88 inkl. Versand, umgerechnet mit dem EZB-Referenzkurs vom 21.09.2026 (1,149 US$ je €) |
-| [Hutmuttern DIN 1587 M6, Edelstahl 304, 20 Stück](https://www.aliexpress.com/item/1005008234345441.html) | 1 | 2,85 € | 5,80 € | CANOT Hardware Store | 15.07.2026 |
-| [Wellenklemmringe 4 mm (5 Stück je Packung)](https://www.aliexpress.com/item/1005012580624664.html) | 2 | 2,59 € | 14,34 € | Shop1105475830 Store | 15.07.2026; Gesamtbetrag der Bestellung |
-| [Linearwelle 4 mm × 500 mm (5 Stück)](https://www.aliexpress.com/item/1005009384686024.html) | 1 | 8,59 € | 11,23 € | SY Hinges Store | 15.07.2026 |
-| [AXSPEED Metall-Stoßdämpfer 80 mm, rot (4er-Set)](https://www.aliexpress.com/item/1005009981344201.html) | 3 | 14,39 € | 42,80 € | AXSPEED RC Model Store | 15.07.2026; 3 Sets = 12 Stück |
-| [Kippschalter KCD11 10 × 15 mm (5 Stück)](https://www.aliexpress.com/item/1005009143297950.html) | 1 | 2,05 € | 5,19 € | Shop1103666344 Store | 15.07.2026 |
-| [USB-Kamera 160°-Fisheye, 5 MP, 1,8 mm, 2K (mit Gehäuse)](https://www.aliexpress.com/item/1005007647171855.html) | 1 | 24,39 € | 25,85 € | Shop1987458 Store | 15.07.2026; verbaut |
-| [WAGO-Klemmen 221-412 (5 Stück)](https://www.aliexpress.com/item/1005012151944981.html) | 1 | 3,85 € | 6,85 € | MMLe Electronic Store | 15.07.2026 |
-| [USB-Kameramodul „Webcam USB2.0“ mit wechselbarem Objektiv (2,8 bis 16 mm)](https://www.aliexpress.com/item/1005001630814040.html) | 1 | – | – | SFK SECURITY Store | 15.07.2026; nicht verbaut. Beide SFK-Module zusammen: 45,21 € |
-| [USB-Kameramodul „4MP USB Module Wide Angle“ (Fisheye, Objektiv 1,7 / 1,8 / 2,1 mm wählbar)](https://www.aliexpress.com/item/1005004968030691.html) | 1 | – | 45,21 € | SFK SECURITY Store | 15.07.2026; verbaut. Gesamtbetrag beider SFK-Module. Welche Objektivvariante, steht nicht in der Bestellliste |
-| [MakerBeam Premium Starter Kit schwarz (10 × 10 mm)](https://www.makerbeam.com/makerbeam-makerbeam-starter-kit-black-premium.html) | 1 | 145,75 € | 145,75 € | gekauft (MakerBeam) | Listenpreis vom 12.12.2026, ohne Versand; tatsächlich bezahlter Preis offen |
+Total: 315.97 €
 
-**Summe: 315,97 €** (das MakerBeam Premium Starter Kit mit dem Listenpreis ohne Versand)
+## Needed and not yet ordered
 
-## Noch nicht gekauft
+| Part | Qty | Price | Note |
+|---|--:|--:|---|
+| [Livox Mid-360S](https://funduinoshop.com/en/robotics/livox-lidar/livox-mid360s/livox-mid-360s-lidar) | 1 | 772.95 € | list price of 2026-12-13 plus shipping |
+| [EduArt Minipanel with TMF8829](https://eduart-robotik.com/de/products/sensorring-vision360.html) | 4 | on request | |
 
-Den LiDAR müssen wir selbst bezahlen.
+## Required by the current design, not yet listed with a supplier
 
-| Teil | Anzahl | Einzelpreis | Bezahlt | Herkunft | Hinweis |
-|---|--:|--:|--:|---|---|
-| [Livox Mid-360S (3D-LiDAR)](https://funduinoshop.com/en/robotics/livox-lidar/livox-mid360s/livox-mid-360s-lidar) | 1 | 772,95 € | – | noch nicht bestellt, selbst bezahlen | Listenpreis bei Funduino vom 13.12.2026 inkl. MwSt., zzgl. Versand |
-| [EduArt Minipanel mit TMF8829 (3D-ToF-Sensor, 28 × 24 mm)](https://eduart-robotik.com/de/products/sensorring-vision360.html) | 4 | – | – | noch nicht bestellt | Preis auf Anfrage bei EduArt, Bezugsweg noch offen |
+| Part | Qty |
+|---|--:|
+| Feetech STS3215 servo, 12 V | 6 |
+| Ball bearing 6808 (40 × 52 × 7) | 1 |
+| Aluminium parts in `cad/fertigung/` | see files |
+| Filament: PETG, TPU 95A, PLA | |
 
-## Vom RockBot übernommen
+## Reused from the RockBot
 
-Preise und Links stehen in der [BOM des RockBots](https://github.com/DBG-Robots/RockBot/blob/main/BOM.md).
+Prices and links: [RockBot BOM](https://github.com/DBG-Robots/RockBot/blob/main/BOM.md).
 
-| Teil | Anzahl | Herkunft |
-|---|--:|---|
-| Gleichstrommotoren Faulhaber 2232U024SR mit Planetengetrieben 22GPT | 6 | vom RockBot übernommen (gestellt von Herrn May, EduArt) |
-| Räder: Pxyelec Pentagramm-Felgen mit Reifen, 17 mm Sechskant | 6 | vom RockBot übernommen |
-| Raspberry Pi 5, 8 GB | 1 | vom RockBot übernommen |
-| Elektronik von EduArt (Kinematics Kit: Adapterboard, Motorcontroller, Power-Management), Akku, Kabel, Not-Aus, Ladebuchse | – | vom RockBot übernommen (gesponsert von EduArt) |
-| MakerBeam Regular Starter Kit schwarz | 1 | vom RockBot übernommen |
+| Part | Qty |
+|---|--:|
+| Faulhaber 2232U024SR motors with 22GPT gearboxes | 6 |
+| Wheels with 17 mm hex | 6 |
+| Raspberry Pi 5 | 1 |
+| EduArt Kinematics Kit, battery, cables, emergency stop, charging socket | |
+| MakerBeam Regular Starter Kit black | 1 |

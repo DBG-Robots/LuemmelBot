@@ -1,0 +1,30 @@
+# Arm and gripper
+
+The arm is designed but not yet built.
+
+| | |
+|---|---|
+| Servos | 6 × Feetech STS3215 (12 V, 30 kg·cm): turn, shoulder, elbow, wrist pitch, wrist roll, gripper |
+| Turntable | 6808 bearing, gear ratio 68 : 44 |
+| Gripper | two printed racks on one pinion (module 1, 20 teeth), opening 0 to 60 mm, TPU pads |
+| Camera | 160° fisheye in the hand, tilt set by hand with two screws |
+
+| Joint | Range in CAD |
+|---|---|
+| Turn | ±150° |
+| Shoulder | −8° to 180° |
+| Elbow | −162° to 5° |
+| Wrist pitch | ±91° |
+| Wrist roll | ±180° |
+
+The joint limits are not mechanical stops and have to be enforced in software. When folded, the hand rests on two supports on the turntable so that a fall does not load the servo gears.
+
+## Limit the grip force
+
+At stall the gripper servo can press with about 147 N per finger (2.9 N·m on a 10 mm pitch radius, shared by two racks). The finger is estimated for 40 N (safety factor 3.1, see [tests](08-testing.md)). Set the servo torque limit to about 27 %.
+
+## To check before printing all parts
+
+- Fit of the servo horns, M2 holes and servo pockets with one test joint.
+- Assembly order of the clamped servos and the cable path through the joints.
+- Servo current under load.

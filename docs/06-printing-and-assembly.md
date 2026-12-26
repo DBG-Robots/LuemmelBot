@@ -1,0 +1,87 @@
+# Printing and assembly
+
+## Print settings
+
+The STL files are already rotated onto their print face. The number in the file name is the quantity. Masses are CAD estimates. The current revisions have not all been test-printed; check the slicer preview for unsupported areas.
+
+### Chassis
+
+| File (in `cad/druckteile/`) | Part | Qty | Material | Walls | Infill | g each |
+|---|---|--:|---|--:|--:|--:|
+| ausfederpuffer_8x_TPU.stl | Down stop | 8 | TPU 95A | 3 | 40 % | <1 |
+| eckbogen_4x_TPU.stl | Corner bumper | 4 | TPU 95A | 4 | 100 % | 14 |
+| querlenker_oben_6x_PETG.stl | Upper wishbone | 6 | PETG | 6 | 100 % | 26 |
+| querlenker_unten_6x_PETG.stl | Lower wishbone | 6 | PETG | 6 | 100 % | 38 |
+| radgleiter_6x_PETG.stl | Wheel slider | 6 | PETG | 4 | 100 % | <1 |
+| radkappe_6x_TPU.stl | Wheel cap | 6 | TPU 95A | 4 | 100 % | 6 |
+| stangenclip_8x_PETG.stl | Rod clip | 8 | PETG | 4 | 100 % | <1 |
+
+### Frame and protection
+
+| File (in `cad/druckteile/`) | Part | Qty | Material | Walls | Infill | g each |
+|---|---|--:|---|--:|--:|--:|
+| akkuanker_2x_PETG.stl | Battery anchor | 2 | PETG | 6 | 100 % | 1 |
+| akkubuegel_2x_PETG.stl | Battery yoke | 2 | PETG | 5 | 60 % | 7 |
+| akkuwanne_1x_PETG.stl | Battery tray | 1 | PETG | 5 | 100 % | 109 |
+| kaefig_krone_1x_TPU.stl | LiDAR cage dome | 1 | TPU 95A | 2 | 12 % | 42 |
+| kaefig_rahmen_2x_PETG.stl | LiDAR cage arch | 2 | PETG | 6 | 100 % | 13 |
+| shield_traeger_2x_PETG.stl | Shield carrier | 2 | PETG | 4 | 40 % | 7 |
+
+### Arm and gripper
+
+| File (in `cad/druckteile/`) | Part | Qty | Material | Walls | Infill | g each |
+|---|---|--:|---|--:|--:|--:|
+| antriebsdeckel_1x_PETG.stl | Gripper drive cover | 1 | PETG | 3 | 100 % | 8 |
+| armsockel_1x_PETG.stl | Arm base | 1 | PETG | 4 | 100 % | 67 |
+| backe_links_1x_PETG.stl | Left gripper neck | 1 | PETG | 6 | 100 % | 5 |
+| backe_rechts_1x_PETG.stl | Right slider | 1 | PETG | 6 | 100 % | 10 |
+| drehkranz_1x_PETG.stl | Turntable | 1 | PETG | 4 | 40 % | 54 |
+| drehritzel_1x_PETG.stl | Turn pinion | 1 | PETG | 4 | 50 % | 17 |
+| greiferbett_1x_PETG.stl | Gripper bed | 1 | PETG | 4 | 50 % | 14 |
+| greiffinger_2x_PETG.stl | Gripper finger | 2 | PETG | 6 | 100 % | 2 |
+| greifpolster_2x_TPU.stl | Finger pad | 2 | TPU | 3 | 100 % | 2 |
+| greifritzel_1x_PETG.stl | Gripper pinion | 1 | PETG | 5 | 100 % | 2 |
+| haltering_1x_PETG.stl | Bearing retainer | 1 | PETG | 4 | 100 % | 4 |
+| hand_1x_PETG.stl | Hand | 1 | PETG | 4 | 35 % | 21 |
+| handwurzel_1x_PETG.stl | Wrist | 1 | PETG | 4 | 35 % | 41 |
+| nabenkappe_1x_PETG.stl | Hub cap | 1 | PETG | 4 | 60 % | 2 |
+| oberarm_1x_PETG.stl | Upper arm | 1 | PETG | 5 | 60 % | 63 |
+| servokorb_1x_PETG.stl | Servo basket | 1 | PETG | 4 | 35 % | 14 |
+| unterarm_1x_PETG.stl | Forearm | 1 | PETG | 4 | 35 % | 26 |
+| zahnstange_links_1x_PETG.stl | Left slider | 1 | PETG | 6 | 100 % | 12 |
+
+### Other printed parts
+
+| File | Qty | Material |
+|---|--:|---|
+| motorgehaeuse_links, motorgehaeuse_rechts | 3 each | PLA |
+| kamerahalter_front | 1 | PETG |
+| tofhalter_links, tofhalter_rechts, tofhalter_hinten_links, tofhalter_hinten_rechts | 1 each | PETG |
+| scheibe_* (only if not laser-cut from acrylic) | see file name | PLA, 4 walls, 100 % |
+| geruest_wseminar (W-Seminar variant only) | 1 | PETG, 3 walls, 20 % |
+
+Print the wishbones, battery tray and fingers first as test pieces: they carry the highest loads. TPU bores vary between spools, so check one bumper on a rod before printing four.
+
+## Assembly order
+
+1. Frame from MakerBeam profiles, then the base plate with countersunk screws.
+2. Heat-set nuts into the battery tray, tray onto the base plate from below with M3 × 10 countersunk.
+3. Rods, wishbones, motor housings, dampers, rod clips.
+4. Wheels, wheel caps with sliders.
+5. Electronics stack, shield carriers, cables ([lengths](03-electronics-and-wiring.md)).
+6. Panels, LiDAR carrier, LiDAR, cage.
+7. Arm from the base upwards; fit each servo cable before closing the next part.
+8. Corner bumpers last.
+
+## Fasteners named in the design
+
+| Joint | Screw |
+|---|---|
+| Battery tray to base plate | 3 × M3 × 10 countersunk into heat-set nuts |
+| Shield carrier to rail | M3 × 6 countersunk in slot nuts |
+| Gripper drive cover | 4 × M2 × 5 |
+| Each finger | 2 × M3 × 12 countersunk |
+| Left slider to neck | 3 × M3 × 12 |
+| Gripper bed to hand | 4 × M3 × 8, plus 2 × M2 into the servo |
+
+This is not a complete screw list.
