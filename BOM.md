@@ -10,7 +10,7 @@ Same data as a table for calculations: [BOM.csv](BOM.csv). Motors, wheels, elect
 | [Cap nuts DIN 1587 M6, stainless, 20 pcs](https://www.aliexpress.com/item/1005008234345441.html) | 1 | 5.80 € | |
 | [Shaft collars 4 mm, 5 per pack](https://www.aliexpress.com/item/1005012580624664.html) | 2 | 14.34 € | |
 | [Linear shaft 4 × 500 mm, 5 pcs](https://www.aliexpress.com/item/1005009384686024.html) | 1 | 11.23 € | |
-| [AXSPEED metal dampers, red, set of 4](https://www.aliexpress.com/item/1005009981344201.html) | 3 | 42.80 € | 70 mm eye to eye (listed as 80 mm) |
+| [AXSPEED metal dampers, red, set of 4](https://www.aliexpress.com/item/1005009981344201.html) | 3 | 42.80 € | 70 mm eye to eye, 80 mm overall |
 | [Rocker switch KCD11 10 × 15 mm, 5 pcs](https://www.aliexpress.com/item/1005009143297950.html) | 1 | 5.19 € | |
 | [USB camera 160° fisheye, 5 MP, with housing](https://www.aliexpress.com/item/1005007647171855.html) | 1 | 25.85 € | arm camera |
 | [WAGO 221-412, 5 pcs](https://www.aliexpress.com/item/1005012151944981.html) | 1 | 6.85 € | |
