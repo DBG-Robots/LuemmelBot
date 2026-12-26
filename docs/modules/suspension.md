@@ -23,7 +23,16 @@ Six driven wheels, each on its own double wishbone, skid steering, no differenti
 
 The suspension sits beside the frame instead of below it. This lowers the centre of mass, at the price of a narrow frame: the upper HAT board has to be turned by 90° with a [relocator board](https://github.com/DBG-Robots/PI5-HAT-relocator).
 
-Four 4 mm rods run along the whole chassis and carry the wishbones. Printed open sleeves fill the gaps between wishbones and posts, so neither a screw nor the bumpers have to hold them.
+Four 4 mm rods run along the whole chassis and carry the wishbones. Printed open sleeves fill the gaps between posts, wishbones and dampers, so nothing on the rods can walk sideways and no screw or collar is needed.
+
+## Rod sleeves
+
+Push each sleeve onto the rod from below, open side down. Order from front to rear, lengths in mm; left and right are the same.
+
+| Rod | Sleeves |
+|---|---|
+| Upper | 1.5, 10, 26, 2, 20, 20, 3.5, 1.5, 23, 23, 2, 3.5, 20, 20, 1.5, 26, 9.5, 2 |
+| Lower | 12.5, 30.7, 3.5, 2.5, 2.5, 3.5, 30.7, 13 |
 
 ## Bumpers and wheel caps
 
@@ -36,7 +45,7 @@ Each wheel carries a smooth TPU cap with a hard plastic slider in the centre. Ba
 | File in `cad/druckteile/` | Qty |
 |---|--:|
 | querlenker_oben, querlenker_unten | 6 each |
-| stangenclip | 8 |
+| stangenclip, 12 lengths | 52 |
 | ausfederpuffer | 8 |
 | eckbogen_vorn_links, _vorn_rechts, _hinten_links, _hinten_rechts | 1 each |
 | radkappe, radgleiter | 6 each |

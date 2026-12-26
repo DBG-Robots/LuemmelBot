@@ -19,7 +19,18 @@ The STL files are already rotated onto their print face. The number in the file 
 | querlenker_unten_6x_PETG.stl | Lower wishbone | 6 | PETG | 6 | 100 % | 38 |
 | radgleiter_6x_PETG.stl | Wheel slider | 6 | PETG | 4 | 100 % | <1 |
 | radkappe_6x_TPU.stl | Wheel cap | 6 | TPU 95A | 4 | 100 % | 6 |
-| stangenclip_8x_PETG.stl | Rod clip | 8 | PETG | 4 | 100 % | <1 |
+| stangenclip_1_5mm_6x_PETG.stl | Rod sleeve 1.5 mm | 6 | PETG | 4 | 100 % | <1 |
+| stangenclip_2mm_6x_PETG.stl | Rod sleeve 2 mm | 6 | PETG | 4 | 100 % | <1 |
+| stangenclip_2_5mm_4x_PETG.stl | Rod sleeve 2.5 mm | 4 | PETG | 4 | 100 % | <1 |
+| stangenclip_3_5mm_8x_PETG.stl | Rod sleeve 3.5 mm | 8 | PETG | 4 | 100 % | <1 |
+| stangenclip_9_5mm_2x_PETG.stl | Rod sleeve 9.5 mm | 2 | PETG | 4 | 100 % | <1 |
+| stangenclip_10mm_2x_PETG.stl | Rod sleeve 10 mm | 2 | PETG | 4 | 100 % | <1 |
+| stangenclip_12_5mm_2x_PETG.stl | Rod sleeve 12.5 mm | 2 | PETG | 4 | 100 % | <1 |
+| stangenclip_13mm_2x_PETG.stl | Rod sleeve 13 mm | 2 | PETG | 4 | 100 % | <1 |
+| stangenclip_20mm_8x_PETG.stl | Rod sleeve 20 mm | 8 | PETG | 4 | 100 % | <1 |
+| stangenclip_23mm_4x_PETG.stl | Rod sleeve 23 mm | 4 | PETG | 4 | 100 % | <1 |
+| stangenclip_26mm_4x_PETG.stl | Rod sleeve 26 mm | 4 | PETG | 4 | 100 % | <1 |
+| stangenclip_30_7mm_4x_PETG.stl | Rod sleeve 30.7 mm | 4 | PETG | 4 | 100 % | <1 |
 | kabelclip_9x_PETG.stl | Camera cable clip | 9 | PETG | 4 | 100 % | <1 |
 
 ### Frame and protection
@@ -72,7 +83,7 @@ Print the wishbones, battery tray and fingers first as test pieces: they carry t
 
 1. Frame from MakerBeam profiles, then the base plate with countersunk screws.
 2. Heat-set nuts into the battery tray, tray onto the base plate from below with M3 × 10 countersunk.
-3. Rods, wishbones, motor housings, dampers, rod clips.
+3. Rods, wishbones, motor housings, dampers, rod sleeves ([order](../modules/suspension.md#rod-sleeves)).
 4. Wheels, wheel caps with sliders.
 5. Electronics stack and shield carriers, then the cables ([wiring](../wiring.md)).
 6. Panels, LiDAR carrier, LiDAR, cage.
