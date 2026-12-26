@@ -46,4 +46,5 @@ Prices and links: [RockBot BOM](https://github.com/DBG-Robots/RockBot/blob/main/
 | Wheels with 17 mm hex | 6 |
 | Raspberry Pi 5 | 1 |
 | EduArt Kinematics Kit, battery, cables, emergency stop, charging socket | |
+| BotBlox SwitchBlox Nano Ethernet switch | 1 |
 | MakerBeam Regular Starter Kit black | 1 |

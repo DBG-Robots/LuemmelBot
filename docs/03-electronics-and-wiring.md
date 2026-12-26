@@ -22,7 +22,8 @@ The drivers come from [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_dri
 | 4 ToF boards | CAN FD to the adapter board |
 | EduArt Extension Shield (display, servo bus) | ribbon cable to the adapter board |
 | 6 STS3215 servos | serial servo bus, daisy chain |
-| LiDAR | Ethernet and power through its M12 connector |
+| LiDAR | M12 connector: power, and Ethernet to the switch |
+| Ethernet switch (BotBlox SwitchBlox Nano) | LiDAR, Raspberry Pi, operator laptop; powered from the battery through a fuse |
 | 2 cameras | USB |
 
 ## Cable lengths
@@ -32,7 +33,7 @@ Routes in the CAD model, chassis at rest and arm folded. The lengths contain no 
 | Cable | Route length (mm) | Available length (mm) |
 |---|--:|--:|
 | Battery leads to power management | 126 | 150 |
-| LiDAR (M12) to the rear | 343 |  |
+| LiDAR (M12) to the switch |  |  |
 | Ribbon cable, extension shield | 105 | 300 |
 | Emergency stop, switch, charging socket | 224 |  |
 | Motor front left | 227 | 280 |
@@ -45,7 +46,9 @@ Routes in the CAD model, chassis at rest and arm folded. The lengths contain no 
 | ToF right | 108 |  |
 | ToF rear left | 98 |  |
 | ToF rear right | 98 |  |
-| USB front camera | 353 |  |
-| USB arm camera | 220 |  |
+| USB front camera |  |  |
+| USB arm camera |  |  |
+
+The camera cables run in clips along the outside of the upper MakerBeam rails and rear posts, above the travel of springs and wishbones. Lengths without a value have to be measured on the robot.
 
 Assumptions still to check on the robot: which motor goes to which controller header (front and middle to the front headers, rear to the rear headers), and where the CAN and ribbon connectors sit on the adapter board. Wiring inside the arm is not routed yet.

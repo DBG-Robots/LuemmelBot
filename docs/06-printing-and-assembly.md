@@ -9,12 +9,17 @@ The STL files are already rotated onto their print face. The number in the file 
 | File (in `cad/druckteile/`) | Part | Qty | Material | Walls | Infill | g each |
 |---|---|--:|---|--:|--:|--:|
 | ausfederpuffer_8x_TPU.stl | Down stop | 8 | TPU 95A | 3 | 40 % | <1 |
-| eckbogen_4x_TPU.stl | Corner bumper | 4 | TPU 95A | 4 | 100 % | 14 |
+| eckbogen_vorn_links_1x_TPU.stl | Corner bumper front left | 1 | TPU 95A | 4 | 100 % | 14 |
+| eckbogen_vorn_rechts_1x_TPU.stl | Corner bumper front right | 1 | TPU 95A | 4 | 100 % | 14 |
+| eckbogen_hinten_links_1x_TPU.stl | Corner bumper rear left | 1 | TPU 95A | 4 | 100 % | 14 |
+| eckbogen_hinten_rechts_1x_TPU.stl | Corner bumper rear right | 1 | TPU 95A | 4 | 100 % | 14 |
 | querlenker_oben_6x_PETG.stl | Upper wishbone | 6 | PETG | 6 | 100 % | 26 |
 | querlenker_unten_6x_PETG.stl | Lower wishbone | 6 | PETG | 6 | 100 % | 38 |
 | radgleiter_6x_PETG.stl | Wheel slider | 6 | PETG | 4 | 100 % | <1 |
 | radkappe_6x_TPU.stl | Wheel cap | 6 | TPU 95A | 4 | 100 % | 6 |
 | stangenclip_8x_PETG.stl | Rod clip | 8 | PETG | 4 | 100 % | <1 |
+| kabelclip_9x_PETG.stl | Camera cable clip | 9 | PETG | 4 | 100 % | <1 |
+| switch_halter_1x_PETG.stl | Ethernet switch bracket | 1 | PETG | 4 | 40 % | 8 |
 
 ### Frame and protection
 
