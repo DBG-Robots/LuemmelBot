@@ -1,6 +1,6 @@
 # Bill of materials
 
-Same data as a table for calculations: [BOM.csv](BOM.csv). Motors, wheels, electronics and the Raspberry Pi are reused from the [RockBot](https://github.com/DBG-Robots/RockBot). Prices in the first table are what was paid including shipping (US dollars converted at the ECB rate of the order date). All other prices are estimates without shipping.
+Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronics were provided by EduArt; they, the wheels and the Raspberry Pi are reused from the [RockBot](https://github.com/DBG-Robots/RockBot). Prices in the first table are what was paid including shipping (US dollars converted at the ECB rate of the order date). All other prices are estimates without shipping.
 
 ## Ordered
 
@@ -27,11 +27,8 @@ Total: 315.97 €
 | Livox Mid-360S | 1 | 773 € | |
 | M12 cable for the Mid-360S, A-coded, 12-pin, angled, or the Livox 1-to-3 splitter cable | 1 | 40 € | not in the LiDAR box |
 | EduArt Minipanel TMF8829 | 4 | 120 € | |
-| EduArt Extension Shield for Raspberry Pi 5 (display, servo bus) | 1 | 50 € | |
 | USB 3 to Gigabit Ethernet adapter | 1 | 15 € | |
 | Ethernet cable, robot to laptop | 1 | 10 € | length to suit the test field |
-| 5 mm status LED with metal bezel | 1 | 3 € | 6 mm hole |
-| Rocker switch, KCD1, cutout 19.2 × 13 mm | 1 | 5 € | fits the front wall |
 
 ### Arm
 
@@ -85,7 +82,27 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 
 Not part of the CAD model yet: a temperature sensor on a GPIO extender and a small display or LEDs on top between arm and LiDAR.
 
-Estimated total of the parts without a paid price: about 1364 €.
+Estimated total of the parts without a paid price: about 1306 €.
+
+## Provided by EduArt
+
+[EduArt Robotik](https://eduart-robotik.com) sponsored the electronics. The motors and gearboxes came from Herr May of EduArt.
+
+| Part | Qty |
+|---|--:|
+| Faulhaber 2232U024SR DC motor | 6 |
+| Faulhaber 22GPT planetary gearbox | 6 |
+| Kinematics Kit: Raspberry Pi adapter board | 1 |
+| Kinematics Kit: 2-channel motor controller | 3 |
+| Kinematics Kit: power management board | 1 |
+| Kinematics Kit: DCDC shield | 1 |
+| Extension Shield for Raspberry Pi 5 (display, servo bus) | 1 |
+| Battery, 19.2 V NiMH | 1 |
+| Emergency stop button | 1 |
+| Rocker switch | 1 |
+| Status LED | 1 |
+| Charging socket | 1 |
+| Cable set | 1 |
 
 ## Reused from the RockBot
 
@@ -93,8 +110,6 @@ Prices and links: [RockBot BOM](https://github.com/DBG-Robots/RockBot/blob/main/
 
 | Part | Qty |
 |---|--:|
-| Faulhaber 2232U024SR motors with 22GPT gearboxes | 6 |
 | Wheels with 17 mm hex | 6 |
 | Raspberry Pi 5 | 1 |
-| EduArt Kinematics Kit, battery, cables, emergency stop, charging socket | |
 | MakerBeam Regular Starter Kit black | 1 |
