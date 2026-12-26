@@ -22,9 +22,11 @@ The drivers come from [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_dri
 | 4 ToF boards | CAN FD to the adapter board |
 | EduArt Extension Shield (display, servo bus) | ribbon cable to the adapter board |
 | 6 STS3215 servos | serial servo bus, daisy chain |
-| LiDAR | M12 connector: power, and Ethernet to the switch |
-| Ethernet switch (BotBlox SwitchBlox Nano) | LiDAR, Raspberry Pi, operator laptop; powered from the battery through a fuse |
+| LiDAR | M12 connector: power, and Ethernet to the Raspberry Pi |
+| USB 3 to Gigabit Ethernet adapter | on the Raspberry Pi; Ethernet cable to the operator laptop |
 | 2 cameras | USB |
+
+The LiDAR uses the on-board Ethernet port of the Raspberry Pi and the laptop uses the adapter. Put the two interfaces in separate subnets.
 
 ## Cable lengths
 
@@ -33,7 +35,7 @@ Routes in the CAD model, chassis at rest and arm folded. The lengths contain no 
 | Cable | Route length (mm) | Available length (mm) |
 |---|--:|--:|
 | Battery leads to power management | 126 | 150 |
-| LiDAR (M12) to the switch |  |  |
+| LiDAR (M12) to the Raspberry Pi |  |  |
 | Ribbon cable, extension shield | 105 | 300 |
 | Emergency stop, switch, charging socket | 224 |  |
 | Motor front left | 227 | 280 |

@@ -21,11 +21,11 @@ The frame is built from 10 × 10 mm MakerBeam profiles. The base plate is 2 mm a
 
 The electronics bay is closed by 3 mm panels (acrylic, or printed in PLA): lid, rear wall, partition, and an upper and lower panel on each side. The upper panel on the battery side has a window in front of the Mega-Fit connector of the power management board. Each lower side panel has two holes for the motor cables (14 mm front, 12.5 mm rear).
 
-The front wall holds the emergency stop (18.7 mm thread), the rocker switch (19.2 × 13 mm cutout) and a 5 mm status LED. The Ethernet switch sits on a printed bracket between the upper rails above the battery, held by a cable tie.
+The front wall holds the emergency stop (18.7 mm thread), the rocker switch (19.2 × 13 mm cutout) and a 5 mm status LED.
 
 ## Battery
 
-The NiMH pack (about 146 × 36 × 68 mm) sits in a closed tray lined with 2 mm foam. Two printed yokes spread the force of the straps over the cells. Two anchors on the middle posts take longitudinal shocks.
+The NiMH pack (about 146 × 36 × 68 mm) sits in a closed tray lined with 2 mm foam. Two printed yokes spread the force of the straps over the cells. Two anchors on the middle posts take longitudinal shocks. A 12 mm strap, threaded through the lower wishbone cutouts of the base plate, holds the pack down. Deburr the edges or add edge protection where the strap runs over the aluminium, and keep the strap clear of the wishbones through their full travel.
 
 ## Bumpers and wheel caps
 

@@ -19,7 +19,6 @@ The STL files are already rotated onto their print face. The number in the file 
 | radkappe_6x_TPU.stl | Wheel cap | 6 | TPU 95A | 4 | 100 % | 6 |
 | stangenclip_8x_PETG.stl | Rod clip | 8 | PETG | 4 | 100 % | <1 |
 | kabelclip_9x_PETG.stl | Camera cable clip | 9 | PETG | 4 | 100 % | <1 |
-| switch_halter_1x_PETG.stl | Ethernet switch bracket | 1 | PETG | 4 | 40 % | 8 |
 
 ### Frame and protection
 
