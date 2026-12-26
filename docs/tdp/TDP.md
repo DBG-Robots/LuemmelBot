@@ -31,7 +31,7 @@ From the RockBot we learned that width and mechanical simplicity matter more tha
 
 - Components and costs: [bill of materials](../../BOM.md)
 - Rendering: ![LümmelBot](../bilder/robot.png)
-- Open source used: [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2) (BSD-3-Clause), ROS 2, Gazebo, three.js (MIT)
+- Open source used: [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_drive_ros2) (BSD-3-Clause), ROS 2, Gazebo
 - Open hardware used: EduArt Kinematics Kit
 - Contributed: CAD print files and sheet metal files (CERN-OHL-P-2.0), [PI5-HAT-relocator](https://github.com/DBG-Robots/PI5-HAT-relocator), documentation (CC BY 4.0)
 

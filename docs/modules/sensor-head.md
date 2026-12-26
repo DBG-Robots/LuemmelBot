@@ -32,8 +32,6 @@ Visible flat floor within 1 m of the robot centre, geometric calculation with se
 
 The camera figures assume 100° horizontal for the front camera (16:9) and 160° diagonal for the arm camera (4:3, equidistant), with the arm folded.
 
-Interactive views: [sichtfeld/](../../sichtfeld/README.md).
-
 ## W-Seminar variant
 
 For terrain experiments the LiDAR hangs upside down in a printed frame, 30 cm above the floor. Livox support confirmed that this position is permissible; the main effect of the low mounting height is that the floor limits the field of view.

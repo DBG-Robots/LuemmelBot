@@ -33,7 +33,7 @@ Rettungsroboter mit sechs Rädern für die RoboCup Rapidly Manufactured Robot Ch
 | [docs/](docs/README.de.md) | Modulseiten, Bauanleitung, Verkabelung, Software, Ergebnisse, Erfahrungen, Teambeschreibung (auf Englisch) |
 | [cad/](cad/README.de.md) | Druckdateien, Blechteile, Herstellermodelle |
 | [BOM.md](BOM.md) | Stückliste ([CSV](BOM.csv)) |
-| [sichtfeld/](sichtfeld/README.de.md) | Interaktive 3D-Ansichten der Sensorabdeckung |
+| [sichtfeld/](sichtfeld/README.de.md) | Sensorabdeckung, aus dem CAD-Modell gerendert |
 | `software/` | [LuemmelBot-Software](https://github.com/DBG-Robots/LuemmelBot-Software) (Submodul) |
 | `simulation/` | [LuemmelBot-Sim](https://github.com/DBG-Robots/LuemmelBot-Sim) (Submodul) |
 
@@ -49,4 +49,4 @@ git clone --recurse-submodules https://github.com/DBG-Robots/LuemmelBot.git
 | Dokumentation in `docs/` und die READMEs | [CC BY 4.0](docs/LICENSE) |
 | Code und alles Übrige | [GPL-2.0](LICENSE) |
 
-Material Dritter behält seine eigene Lizenz: die Livox-Modelle in `cad/herstellermodelle/`, three.js in `sichtfeld/lib/` (MIT) und `edu_drive_ros2` in `software/` (BSD-3-Clause).
+Material Dritter behält seine eigene Lizenz: die Livox-Modelle in `cad/herstellermodelle/` und `edu_drive_ros2` in `software/` (BSD-3-Clause).
