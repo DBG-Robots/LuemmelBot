@@ -1,0 +1,42 @@
+name: Pictures from CAD
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag with the two STEP files
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tools/requirements.txt
+      - name: Download the STEP files of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release download "$TAG" --dir "$RUNNER_TEMP/step" --pattern '*Wettbewerb*.step' --pattern '*W-Seminar*.step'
+      - run: python3 tools/bilder.py "$RUNNER_TEMP"/step/*Wettbewerb*.step "$RUNNER_TEMP"/step/*W-Seminar*.step
+      - name: Commit changed pictures
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          NAME: Merlin2LmmL
+          EMAIL: ortnermerlin@gmail.com
+        run: |
+          git config user.name "$NAME"
+          git config user.email "$EMAIL"
+          git add sichtfeld/bilder docs/bilder
+          git diff --cached --quiet || git commit -m "Pictures for $TAG"
+          git push

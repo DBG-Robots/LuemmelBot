@@ -1,5 +1,7 @@
 # Frame, electronics bay and battery
 
+![Dimension drawing](../bilder/masse.png)
+
 ## Frame and base plate
 
 The frame is built from 10 × 10 mm MakerBeam profiles. The base plate is 2 mm aluminium 5052, bent to a U with front and rear walls (304 × 80 × 56.5 mm). It has countersinks into the rails, a 58 × 49 mm Raspberry Pi pattern, a 3 × 8 grid for M3 and four pairs of strap slots. File: [base plate STEP](../../cad/fertigung/Grundplatte_Alu5052_2mm.step).

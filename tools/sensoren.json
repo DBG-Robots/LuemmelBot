@@ -1,0 +1,26 @@
+{
+  "sensoren": {
+    "lidar": {"teile": "^OUT_SHELL", "neigung": 10, "vertikal": [-7, 52], "min": 100},
+    "tof": [
+      {"teil": "^ToF rechts", "azimut": -90, "nach_unten": 20},
+      {"teil": "^ToF links", "azimut": 90, "nach_unten": 20},
+      {"teil": "^ToF hinten rechts", "azimut": -150, "nach_unten": 15},
+      {"teil": "^ToF hinten links", "azimut": 150, "nach_unten": 15}
+    ],
+    "tof_feld": {"horizontal": 68, "vertikal": 53, "max": 2000},
+    "frontkamera": {"teil": "^Frontkamera Linse", "azimut": 0, "nach_unten": 20, "horizontal": 100, "seitenverhaeltnis": [16, 9]},
+    "armkamera": {"teil": "^Kamera A", "azimut": 180, "nach_unten": 0, "diagonal": 160, "seitenverhaeltnis": [4, 3]}
+  },
+  "zusatzteile_wseminar": [
+    {"stl": "cad/druckteile/geruest_wseminar_1x_PETG.stl", "matrix": [[1, 0, 0, 30], [0, 0, -1, 80], [0, 1, 0, 20.2]]}
+  ],
+  "fahrwerk": {
+    "stangen": "^Abstandsclip",
+    "bolzen": "^Cup Head",
+    "reifen": "^Reifen",
+    "daempferauge": [24, -4],
+    "daempfer": {"ausgefahren": 70, "block": 60},
+    "lenkerwinkel": [-23, 17.5]
+  },
+  "raeder": "Reifen|Rad|Wheel"
+}

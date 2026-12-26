@@ -12,9 +12,9 @@ Six driven wheels, each on its own double wishbone, skid steering, no differenti
 
 | | |
 |---|---|
-| Wishbones | 60 mm long, 59 mm apart, parallel |
+| Wishbones | 52 mm between pivots, 59 mm apart, parallel |
 | Dampers | 2 oil dampers with springs per wheel, 70 mm eye to eye, about 17° in the CAD pose |
-| Motion ratio wheel to damper | about 0.29 |
+| Motion ratio wheel to damper | about 0.4 |
 | Spring force near full compression | about 15 to 17 N per damper (rough measurement) |
 | Spring travel | 20 mm |
 | Down stop | TPU pad in the slot of the lower rail |
@@ -24,6 +24,12 @@ Six driven wheels, each on its own double wishbone, skid steering, no differenti
 The suspension sits beside the frame instead of below it. This lowers the centre of mass, at the price of a narrow frame: the upper HAT board has to be turned by 90° with a [relocator board](https://github.com/DBG-Robots/PI5-HAT-relocator).
 
 Four 4 mm rods run along the whole chassis and carry the wishbones. Printed open sleeves fill the gaps between posts, wishbones and dampers, so nothing on the rods can walk sideways and no screw or collar is needed.
+
+## Travel
+
+![Suspension parts at full extension, ride height and full compression](../bilder/fahrwerk-teile.png)
+
+![Damper length, sideways wheel movement and track width over wheel travel](../bilder/fahrwerk-federweg.png)
 
 ## Rod sleeves
 

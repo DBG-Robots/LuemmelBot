@@ -4,7 +4,24 @@
 
 3D views generated from the CAD model. They show the state before the LiDAR mount and the arm were revised. Coverage figures: [sensors](../docs/modules/sensor-head.md).
 
-![CAD model with a hole moving through the shell to show the electronics](bilder/scan.gif)
+![Floor seen by the cameras](bilder/sichtfeld-kameras.png)
+
+![Floor seen by LiDAR and time-of-flight sensors](bilder/sichtfeld-lidar-tof.png)
+
+![Floor seen with the LiDAR upside down](bilder/sichtfeld-lidar-kopfueber.png)
+
+## Pictures for each release
+
+Attach both STEP exports to the release (`*Wettbewerb*.step` and `*W-Seminar*.step`). The workflow `.github/workflows/bilder.yml` then renders these pictures and those of the [suspension](../docs/modules/suspension.md) and [dimensions](../docs/modules/chassis.md) and commits them.
+
+To render locally:
+
+```
+pip install -r tools/requirements.txt
+python3 tools/bilder.py LuemmelBot-Wettbewerb.step LuemmelBot-W-Seminar.step
+```
+
+Sensor angles, fields of view and part names are set in [tools/sensoren.json](../tools/sensoren.json). Positions are read from the model.
 
 ## Views
 
@@ -15,7 +32,6 @@ All files run offline in a browser with a GPU: download and open.
 | `sichtfeld.html` | Floor seen by LiDAR and ToF sensors, competition and W-Seminar variant |
 | `explosion.html` | Exploded view |
 | `roentgen.html` | Cut through the shell with the mouse |
-| `scan.html` | Animated cut through the robot |
 | `mars-*.html` | Rotatable Mars scenes, created by `build.py` |
 
 ## Updating from a new CAD version

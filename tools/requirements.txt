@@ -1,0 +1,7 @@
+cascadio
+trimesh
+embreex
+matplotlib
+numpy
+scipy
+networkx

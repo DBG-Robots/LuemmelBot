@@ -24,20 +24,21 @@ A bent 3 mm aluminium sheet carries the LiDAR and acts as its heat sink ([STEP](
 
 ## Coverage
 
-Visible flat floor within 1 m of the robot centre, geometric calculation with self-occlusion, ToF range 2 m. The figures were calculated with the LiDAR at 20° and without the arm.
+Visible flat floor within 1 m of the robot centre, geometric calculation with self-occlusion, ToF range 2 m.
 
-| Sector | LiDAR only | with ToF | upside down, LiDAR only | upside down, with ToF |
-|---|--:|--:|--:|--:|
-| front | 69 % | 69 % | 87 % | 87 % |
-| sides | 11 % | 81 % | 91 % | 95 % |
-| rear | 0 % | 93 % | 87 % | 93 % |
-| total | 22 % | 81 % | 89 % | 93 % |
+![Floor seen by LiDAR and time-of-flight sensors](../../sichtfeld/bilder/sichtfeld-lidar-tof.png)
+
+![Floor seen by the cameras](../../sichtfeld/bilder/sichtfeld-kameras.png)
+
+The camera figures assume 100° horizontal for the front camera (16:9) and 160° diagonal for the arm camera (4:3, equidistant), with the arm folded.
 
 Interactive views: [sichtfeld/](../../sichtfeld/README.md).
 
 ## W-Seminar variant
 
 For terrain experiments the LiDAR hangs upside down in a printed frame, 30 cm above the floor. Livox support confirmed that this position is permissible; the main effect of the low mounting height is that the floor limits the field of view.
+
+![Floor seen with the LiDAR upside down](../../sichtfeld/bilder/sichtfeld-lidar-kopfueber.png)
 
 ## Known weaknesses
 
