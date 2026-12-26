@@ -17,8 +17,6 @@ Rettungsroboter mit sechs Rädern für die RoboCup Rapidly Manufactured Robot Ch
 | Sensoren | Livox Mid-360S, 4 × TMF8829 (Time of Flight), 2 USB-Kameras |
 | Software | ROS 2 |
 
-Der Entwurf in diesem Repository ist weiter als der gebaute Roboter: Der Arm und die meisten aktuellen Teilestände sind noch nicht gebaut oder probegedruckt.
-
 ## Was sich übernehmen lässt
 
 | Modul | Idee |

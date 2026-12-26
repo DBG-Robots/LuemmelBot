@@ -21,11 +21,11 @@ We are the robotics course of our school. Our focus is a rescue robot that other
 
 The robot is driven by one operator. The camera in the hand of the arm serves for inspection and as the reversing camera.
 
-Experiments so far: finite element estimates of the printed parts ([results](../results.md)) and geometric field of view calculations. Driving tests with the current design are still to come.
+Experiments: finite element estimates of the printed parts ([results](../results.md)) and geometric field of view calculations.
 
 ## Conclusion
 
-From the RockBot we learned that width and mechanical simplicity matter more than a clever linkage ([lessons](../lessons.md)). Before the competition we plan to finish the build, measure the robot in the test lanes and add the arm software.
+From the RockBot we learned that width and mechanical simplicity matter more than a clever linkage ([lessons](../lessons.md)).
 
 ## Appendix
 

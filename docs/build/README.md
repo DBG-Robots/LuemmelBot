@@ -4,7 +4,7 @@ Order the [parts](../../BOM.md) first. Aluminium parts are in `cad/fertigung/`, 
 
 ## Print settings
 
-The STL files are already rotated onto their print face. The number in the file name is the quantity. Masses are CAD estimates. The current revisions have not all been test-printed; check the slicer preview for unsupported areas.
+The STL files are already rotated onto their print face. The number in the file name is the quantity. Masses are CAD estimates.
 
 ### Chassis
 

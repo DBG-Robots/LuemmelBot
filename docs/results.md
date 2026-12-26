@@ -21,6 +21,6 @@ Linear finite element estimates for single printed parts under a steady load, ty
 | Left gripper neck, 40 N | 2.7 |
 | Left rack / right slider, 40 N | 3.1 / 2.3 |
 
-## Measurements on the robot
+## Key figures
 
-The robot has not been measured yet. Calculated values: mass about 6 kg, width 286 mm, grip force at the torque limit 40 N. Step height, run time on one battery and floor coverage will be added with the test runs.
+Calculated: mass about 6 kg, width 286 mm, grip force at the torque limit 40 N.

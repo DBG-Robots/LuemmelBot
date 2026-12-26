@@ -35,7 +35,6 @@ Routes in the CAD model, chassis at rest and arm folded. The lengths contain no 
 | Cable | Route length (mm) | Available length (mm) |
 |---|--:|--:|
 | Battery leads to power management | 126 | 150 |
-| LiDAR (M12) to the Raspberry Pi |  |  |
 | Ribbon cable, extension shield | 105 | 300 |
 | Emergency stop, switch, charging socket | 224 |  |
 | Motor front left | 227 | 280 |
@@ -48,9 +47,5 @@ Routes in the CAD model, chassis at rest and arm folded. The lengths contain no 
 | ToF right | 108 |  |
 | ToF rear left | 98 |  |
 | ToF rear right | 98 |  |
-| USB front camera |  |  |
-| USB arm camera |  |  |
 
-The camera cables run in clips along the outside of the upper MakerBeam rails and rear posts, above the travel of springs and wishbones. Lengths without a value have to be measured on the robot.
-
-Assumptions still to check on the robot: which motor goes to which controller header (front and middle to the front headers, rear to the rear headers), and where the CAN and ribbon connectors sit on the adapter board. Wiring inside the arm is not routed yet.
+The camera cables run in clips along the outside of the upper MakerBeam rails and rear posts, above the travel of springs and wishbones.

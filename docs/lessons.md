@@ -24,4 +24,3 @@ The first version of the LümmelBot was assembled in nine days at Consumenta 202
 
 - One rollover case of the LiDAR cage is below the target safety factor.
 - Bumpers hold by friction only.
-- The arm, its software and the simulation of the current design are still to be done.

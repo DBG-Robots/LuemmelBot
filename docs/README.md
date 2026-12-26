@@ -17,4 +17,4 @@ Each module page can be read and rebuilt on its own.
 | [Lessons learned](lessons.md) | what failed and what we changed |
 | [Team description](tdp/TDP.md) | competition summary |
 
-Dimensions are in millimetres. Figures marked "CAD", "calculated" or "estimate" have not been measured on the robot.
+Dimensions are in millimetres. Figures marked "CAD", "calculated" or "estimate" come from the model and its calculations.

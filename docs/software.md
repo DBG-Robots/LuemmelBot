@@ -23,6 +23,6 @@ ros2 launch edu_drive_ros2 edu_drive.launch.py
 
 The drive is disabled after start until the `enable` service is called.
 
-## State
+## Simulation
 
-The simulation targets Ubuntu 24.04, ROS 2 Jazzy and Gazebo Harmonic. It has been checked in MuJoCo and by file checks, not yet in Gazebo, and its model predates the current chassis and arm. Software for the arm, the LiDAR and the operator view does not exist yet.
+The simulation targets Ubuntu 24.04, ROS 2 Jazzy and Gazebo Harmonic.

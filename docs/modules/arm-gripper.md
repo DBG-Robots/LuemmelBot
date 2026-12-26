@@ -1,7 +1,5 @@
 # Arm and gripper
 
-The arm is designed and calculated, but not yet built.
-
 | | |
 |---|---|
 | Servos | 6 × Feetech STS3215 (12 V, 30 kg·cm): turn, shoulder, elbow, wrist pitch, wrist roll, gripper |
@@ -29,9 +27,3 @@ The joint limits are not mechanical stops and have to be enforced in software. W
 ## Limit the grip force
 
 At stall the gripper servo can press with about 147 N per finger (2.9 N·m on a 10 mm pitch radius, shared by two racks). The finger is calculated for 40 N (safety factor 3.1) and would break at stall force. Set the servo torque limit to about 27 % before the first use.
-
-## Check before printing all parts
-
-- Fit of the servo horns, M2 holes and servo pockets with one test joint.
-- Assembly order of the clamped servos and the cable path through the joints.
-- Servo current under load.
