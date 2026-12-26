@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Servos | 6 × Feetech STS3215 (12 V, 30 kg·cm): turn, shoulder, elbow, wrist pitch, wrist roll, gripper |
+| Servos | 6 × Feetech STS3215-C018 (12 V, 1/345, 30 kg·cm): turn, shoulder, elbow, wrist pitch, wrist roll, gripper |
 | Turntable | 6808 bearing, gear ratio 68 : 44 |
 | Gripper | two printed racks on one pinion (module 1, 20 teeth), opening 0 to 60 mm, TPU pads |
 | Camera | 160° fisheye in the hand, tilt set by hand with two screws |
@@ -16,6 +16,12 @@
 | Wrist roll | ±180° |
 
 The joint limits are not mechanical stops and have to be enforced in software. When folded, the hand rests on two supports on the turntable, so a fall does not load the servo gears.
+
+## Servos and power
+
+The six servos can be bought as a set with a URT-2 adapter board (88.75 € from Feetech on Alibaba, 2026-12-26, without shipping). The adapter sets the servo IDs from a PC.
+
+Supply the servos with 12 V. They must not be connected to the 19.2 V battery directly.
 
 ## Design choices
 

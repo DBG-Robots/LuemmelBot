@@ -41,7 +41,7 @@ Prices are list prices without shipping, looked up on the date given. Rows witho
 
 | Part | Qty | Unit price | Notes |
 |---|--:|--:|---|
-| [Feetech STS3215-C018, 12 V, 30 kg·cm](https://openelab.io/de/collections/feetech-motor) | 6 | 27.78 € | 26.12.2026; horns and cables as delivered |
+| Feetech STS3215-C018 set: 6 servos (12 V, 1/345, 30 kg·cm) and URT-2 adapter, from Feetech on Alibaba | 1 set | 88.75 € | 2026-12-26 |
 | [Ball bearing 6808-2RS, 40 × 52 × 7 mm](https://www.ebay.de/itm/374303527909) | 1 | 8.90 € per 2 | 26.12.2026 |
 
 ### Mechanical parts and material
