@@ -1,55 +1,56 @@
 # Bill of materials
 
-Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronics were provided by EduArt; they, the wheels and the Raspberry Pi are reused from the [RockBot](https://github.com/DBG-Robots/RockBot). Prices in the first table are what was paid including shipping (US dollars converted at the ECB rate of the order date). All other prices are estimates without shipping.
+Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronics were provided by EduArt; they, the wheels and the Raspberry Pi are reused from the [RockBot](https://github.com/DBG-Robots/RockBot). Prices marked "ca." are approximate and exclude shipping; the others include shipping unless noted (US dollars converted at the ECB rate).
 
-## Ordered
+## Parts
 
-| Part | Qty | Paid | Note |
-|---|--:|--:|---|
-| [Wheel hubs 17 mm hex (Traxxas E-REVO), set of 2](https://www.aliexpress.com/item/1005005917333291.html) | 2 sets | 12.95 € | |
-| [Cap nuts DIN 1587 M6, stainless, 20 pcs](https://www.aliexpress.com/item/1005008234345441.html) | 1 | 5.80 € | |
-| [Shaft collars 4 mm, 5 per pack](https://www.aliexpress.com/item/1005012580624664.html) | 2 | 14.34 € | |
-| [Linear shaft 4 × 500 mm, 5 pcs](https://www.aliexpress.com/item/1005009384686024.html) | 1 | 11.23 € | |
-| [AXSPEED metal dampers, red, set of 4](https://www.aliexpress.com/item/1005009981344201.html) | 3 | 42.80 € | 70 mm |
-| [Rocker switch KCD11 10 × 15 mm, 5 pcs](https://www.aliexpress.com/item/1005009143297950.html) | 1 | 5.19 € | |
-| [USB camera 160° fisheye, 5 MP, with housing](https://www.aliexpress.com/item/1005007647171855.html) | 1 | 25.85 € | arm camera |
-| [WAGO 221-412, 5 pcs](https://www.aliexpress.com/item/1005012151944981.html) | 1 | 6.85 € | |
-| [USB camera module with changeable lens](https://www.aliexpress.com/item/1005001630814040.html) | 1 | with the next item | not used |
-| [4 MP wide angle USB camera module](https://www.aliexpress.com/item/1005004968030691.html) | 1 | 45.21 € | front camera; price for both modules |
-| [MakerBeam Premium Starter Kit black](https://www.makerbeam.com/makerbeam-makerbeam-starter-kit-black-premium.html) | 1 | 145.75 € | list price of 2026-12-12 without shipping |
+### Drivetrain, suspension, cameras and frame
 
-Total: 315.97 €
+| Part | Qty | Price | Note | Link |
+|---|--:|--:|---|---|
+| Wheel hubs 17 mm hex (Traxxas E-REVO), set of 2 | 2 sets | 12.95 € |  | [AliExpress](https://www.aliexpress.com/item/1005005917333291.html) |
+| Cap nuts DIN 1587 M6, stainless, 20 pcs | 1 | 5.80 € |  | [AliExpress](https://www.aliexpress.com/item/1005008234345441.html) |
+| Shaft collars 4 mm, 5 per pack | 2 | 14.34 € |  | [AliExpress](https://www.aliexpress.com/item/1005012580624664.html) |
+| Linear shaft 4 × 500 mm, 5 pcs | 1 | 11.23 € |  | [AliExpress](https://www.aliexpress.com/item/1005009384686024.html) |
+| AXSPEED metal dampers, red, set of 4 | 3 | 42.80 € | 70 mm | [AliExpress](https://www.aliexpress.com/item/1005009981344201.html) |
+| Rocker switch KCD11 10 × 15 mm, 5 pcs | 1 | 5.19 € |  | [AliExpress](https://www.aliexpress.com/item/1005009143297950.html) |
+| USB camera 160° fisheye, 5 MP, with housing | 1 | 25.85 € | arm camera | [AliExpress](https://www.aliexpress.com/item/1005007647171855.html) |
+| WAGO 221-412, 5 pcs | 1 | 6.85 € |  | [AliExpress](https://www.aliexpress.com/item/1005012151944981.html) |
+| USB camera module with changeable lens | 1 | with the next item | not used | [AliExpress](https://www.aliexpress.com/item/1005001630814040.html) |
+| 4 MP wide angle USB camera module | 1 | 45.21 € | front camera; price for both modules | [AliExpress](https://www.aliexpress.com/item/1005004968030691.html) |
+| MakerBeam Premium Starter Kit black | 1 | 145.75 € | list price, without shipping | [MakerBeam](https://www.makerbeam.com/makerbeam-makerbeam-starter-kit-black-premium.html) |
 
 ### Electronics and sensors
 
-| Part | Qty | Est. price | Notes |
-|---|--:|--:|---|
-| Livox Mid-360S | 1 | 773 € | |
-| M12 cable for the Mid-360S, A-coded, 12-pin, angled, or the Livox 1-to-3 splitter cable | 1 | 40 € | not in the LiDAR box |
-| EduArt Minipanel TMF8829 | 4 | 120 € | |
-| USB 3 to Gigabit Ethernet adapter | 1 | 15 € | |
-| Ethernet cable, robot to laptop | 1 | 10 € | length to suit the test field |
+| Part | Qty | Price | Note | Link |
+|---|--:|--:|---|---|
+| Livox Mid-360S | 1 | ca. 773 € |  |  |
+| M12 cable for the Mid-360S, A-coded, 12-pin, angled, or the Livox 1-to-3 splitter cable | 1 | ca. 40 € | not in the LiDAR box |  |
+| EduArt Minipanel TMF8829 | 4 | ca. 120 € |  |  |
+| USB 3 to Gigabit Ethernet adapter | 1 | ca. 15 € |  |  |
+| Ethernet cable, robot to laptop | 1 | ca. 10 € | length to suit the test field |  |
 
 ### Arm
 
-| Part | Qty | Est. price | Notes |
-|---|--:|--:|---|
-| Feetech STS3215-C018 set: 6 servos (12 V, 1/345, 30 kg·cm) and URT-2 adapter | 1 set | 89 € | |
-| Ball bearing 6808-2RS, 40 × 52 × 7 mm, 2 pcs | 1 | 9 € | |
+| Part | Qty | Price | Note | Link |
+|---|--:|--:|---|---|
+| Feetech STS3215-C018 set: 6 servos (12 V, 1/345, 30 kg·cm) and URT-2 adapter | 1 set | ca. 89 € |  |  |
+| Ball bearing 6808-2RS, 40 × 52 × 7 mm, 2 pcs | 1 | ca. 9 € |  |  |
 
 ### Mechanical parts and material
 
-| Part | Qty | Est. price | Notes |
-|---|--:|--:|---|
-| Base plate, 2 mm Al 5052, bent ([STEP](cad/fertigung/Grundplatte_Alu5052_2mm.step)) | 1 | 40 € | rear wall engraving: [DXF](cad/fertigung/Grundplatte_Beschriftung_Rueckwand.dxf) |
-| LiDAR carrier, 3 mm Al 5052, bent ([STEP](cad/fertigung/LiDAR-Traeger_Alu5052_3mm.step)) | 1 | 30 € | |
-| Head plate, 3 mm Al 5052 ([STEP](cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.step)) | 1 | 20 € | W-Seminar variant only |
-| Acrylic sheet, 3 mm, red translucent, laser cut | 7 panels | 35 € | or print the panels in PLA |
-| Foam sheet, 2 mm | 1 | 3 € | battery tray lining |
-| Strap, 12 mm wide | 1 | 5 € | holds the battery |
-| PETG filament, 1 kg | 2 | 40 € | |
-| TPU 95A filament | 1 | 30 € | about 150 g needed |
-| PLA filament | 1 | 20 € | motor housings, optional panels |
+| Part | Qty | Price | Note | Link |
+|---|--:|--:|---|---|
+| Base plate, 2 mm Al 5052, bent ([STEP](cad/fertigung/Grundplatte_Alu5052_2mm.step)) | 1 | ca. 40 € | rear wall engraving: [DXF](cad/fertigung/Grundplatte_Beschriftung_Rueckwand.dxf) |  |
+| LiDAR carrier, 3 mm Al 5052, bent ([STEP](cad/fertigung/LiDAR-Traeger_Alu5052_3mm.step)) | 1 | ca. 30 € |  |  |
+| Head plate, 3 mm Al 5052 ([STEP](cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.step)) | 1 | ca. 20 € | W-Seminar variant only |  |
+| Acrylic sheet, 3 mm, red translucent, laser cut | 7 panels | ca. 35 € | or print the panels in PLA |  |
+| Foam sheet, 2 mm | 1 | ca. 3 € | battery tray lining |  |
+| Strap, 12 mm wide | 1 | ca. 5 € | holds the battery |  |
+| PETG filament, 1 kg | 2 | ca. 40 € |  |  |
+| TPU 95A filament | 1 | ca. 30 € | about 150 g needed |  |
+| PLA filament | 1 | ca. 20 € | motor housings, optional panels |  |
+| M4 threaded brass heat-set inserts | 1 set | ca. 10 € | spare, not used in the CAD model |  |
 
 ### Screws and nuts
 
@@ -67,7 +68,7 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 | M3 × 12 (left gripper slider) | 3 |
 | M3 × 12 countersunk ISO 10642 (fingers) | 4 |
 | M3 × 10 countersunk (battery tray, anchors) | 5 |
-| M3 × 8 (gripper bed) | 4 |
+| M3 × 8 (gripper bed and drive cover) | 8 |
 | M3 × 6 countersunk (shield carriers) | 4 |
 | M3 countersunk, arm base to rails | 6 |
 | M3 screws and nuts, servo basket | 4 |
@@ -75,14 +76,14 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 | M3 heat-set insert, 5 mm long (motor mounts) | 12 |
 | M3 heat-set insert, 5.7 mm long (battery tray) | 3 |
 | M3 slot nuts for MakerBeam | as needed |
-| M2 × 5 (gripper cover) | 4 |
+| M2 × 5, one socket head and one countersunk (camera tilt) | 2 |
 | M2 (gripper bed to servo) | 2 |
 
 ### Planned extension
 
 Not part of the CAD model yet: a temperature sensor on a GPIO extender and a small display or LEDs on top between arm and LiDAR.
 
-Estimated total of the parts without a paid price: about 1306 €.
+Total without the EduArt and RockBot parts: about 1630 €.
 
 ## Provided by EduArt
 

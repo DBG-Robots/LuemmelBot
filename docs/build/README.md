@@ -86,7 +86,8 @@ Print the wishbones, battery tray and fingers first as test pieces: they carry t
 | Battery tray to base plate | 3 × M3 × 10 countersunk into heat-set nuts |
 | Shield carrier to rail | M3 × 6 countersunk in slot nuts |
 | Cage dome to arch | 1 × M3 × 16 with nut |
-| Gripper drive cover | 4 × M2 × 5 |
+| Gripper drive cover | 4 × M3 × 8 |
 | Each finger | 2 × M3 × 12 countersunk |
 | Left slider to neck | 3 × M3 × 12 |
 | Gripper bed to hand | 4 × M3 × 8, plus 2 × M2 into the servo |
+| Camera to hand | 2 × M2 × 5, one socket head and one countersunk |
