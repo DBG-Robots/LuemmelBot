@@ -6,7 +6,7 @@ Der Roboter ist in Autodesk Fusion konstruiert; überarbeitete Teile sind auf de
 
 | Ordner | Inhalt |
 |---|---|
-| `druckteile/` | STL der gedruckten Teile, zum Drucken ausgerichtet ([Einstellungen](../docs/06-printing-and-assembly.md)) |
+| `druckteile/` | STL der gedruckten Teile, zum Drucken ausgerichtet ([Einstellungen](../docs/build/README.md)) |
 | `fertigung/` | Grundplatte und LiDAR-Träger (gebogenes Aluminium), Kopfplatte der W-Seminar-Variante, Gravur-DXF |
 | `herstellermodelle/` | Livox Mid-360S und sein Sichtfeld (STEP) |
 

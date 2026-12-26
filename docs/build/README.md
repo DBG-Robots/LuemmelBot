@@ -1,4 +1,6 @@
-# Printing and assembly
+# Build instructions
+
+Order the [parts](../../BOM.md) first. Aluminium parts are in `cad/fertigung/`, printed parts in `cad/druckteile/`.
 
 ## Print settings
 
@@ -72,20 +74,19 @@ Print the wishbones, battery tray and fingers first as test pieces: they carry t
 2. Heat-set nuts into the battery tray, tray onto the base plate from below with M3 × 10 countersunk.
 3. Rods, wishbones, motor housings, dampers, rod clips.
 4. Wheels, wheel caps with sliders.
-5. Electronics stack, shield carriers, cables ([lengths](03-electronics-and-wiring.md)).
+5. Electronics stack and shield carriers, then the cables ([wiring](../wiring.md)).
 6. Panels, LiDAR carrier, LiDAR, cage.
-7. Arm from the base upwards; fit each servo cable before closing the next part.
+7. Arm from the base upwards. Fit each servo cable before closing the next part.
 8. Corner bumpers last.
 
-## Fasteners named in the design
+## Screws by joint
 
 | Joint | Screw |
 |---|---|
 | Battery tray to base plate | 3 × M3 × 10 countersunk into heat-set nuts |
 | Shield carrier to rail | M3 × 6 countersunk in slot nuts |
+| Cage dome to arch | 1 × M3 × 16 with nut |
 | Gripper drive cover | 4 × M2 × 5 |
 | Each finger | 2 × M3 × 12 countersunk |
 | Left slider to neck | 3 × M3 × 12 |
 | Gripper bed to hand | 4 × M3 × 8, plus 2 × M2 into the servo |
-
-This is not a complete screw list.

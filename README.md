@@ -19,11 +19,20 @@ A six-wheeled rescue robot for the RoboCup Rapidly Manufactured Robot Challenge 
 
 The design in this repository is ahead of the physical robot: the arm and most current part revisions are not yet built or print-tested.
 
+## What you can reuse
+
+| Module | Idea |
+|---|---|
+| [Suspension](docs/modules/suspension.md) | printed double wishbones on 4 mm rods, TPU bumpers without screws |
+| [Arm and gripper](docs/modules/arm-gripper.md) | low-cost bus servos, gripper with two racks on one pinion |
+| [Sensor head](docs/modules/sensor-head.md) | tilted LiDAR under a rollover cage, time-of-flight sensors for the blind zones |
+| [Electronics bay](docs/modules/chassis.md) | bent aluminium base plate with a crash-safe battery tray |
+
 ## Contents
 
 | Path | Contents |
 |---|---|
-| [docs/](docs/README.md) | Design, mechanics, wiring, sensors, arm, build, software, tests |
+| [docs/](docs/README.md) | Module pages, build instructions, wiring, software, results, lessons, team description |
 | [cad/](cad/README.md) | Print files, sheet metal files, manufacturer models |
 | [BOM.md](BOM.md) | Bill of materials ([CSV](BOM.csv)) |
 | [sichtfeld/](sichtfeld/README.md) | Interactive 3D views of sensor coverage |

@@ -2,7 +2,7 @@
 
 # Field of view and 3D views
 
-3D views generated from the CAD model. They show the state before the LiDAR mount and the arm were revised. Coverage figures: [sensors](../docs/04-sensors.md).
+3D views generated from the CAD model. They show the state before the LiDAR mount and the arm were revised. Coverage figures: [sensors](../docs/modules/sensor-head.md).
 
 ![CAD model with a hole moving through the shell to show the electronics](bilder/scan.gif)
 

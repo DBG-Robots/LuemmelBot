@@ -2,13 +2,19 @@
 
 # LümmelBot documentation
 
-1. [Design decisions](01-design.md)
-2. [Mechanics](02-mechanics.md): suspension, frame, base plate, panels, battery, bumpers
-3. [Electronics and wiring](03-electronics-and-wiring.md)
-4. [Sensors and field of view](04-sensors.md)
-5. [Arm and gripper](05-arm.md)
-6. [Printing and assembly](06-printing-and-assembly.md)
-7. [Software and simulation](07-software.md)
-8. [Strength estimates and open tests](08-testing.md)
+Each module page can be read and rebuilt on its own.
 
-Dimensions are in millimetres. Figures marked "CAD" or "estimate" are calculated and have not been measured on the robot.
+| Page | Contents |
+|---|---|
+| [Suspension and drive](modules/suspension.md) | wishbones, dampers, TPU bumpers, wheel caps |
+| [Arm and gripper](modules/arm-gripper.md) | servos, joint ranges, rack gripper |
+| [Sensors and rollover cage](modules/sensor-head.md) | LiDAR mount, time-of-flight sensors, field of view |
+| [Frame, electronics bay and battery](modules/chassis.md) | frame, base plate, panels, battery tray |
+| [Build instructions](build/README.md) | print settings, assembly order, screws |
+| [Electronics and wiring](wiring.md) | board stack, connections, cable lengths |
+| [Software and simulation](software.md) | driver, simulation |
+| [Results](results.md) | calculated strength, measurements |
+| [Lessons learned](lessons.md) | what failed and what we changed |
+| [Team description](tdp/TDP.md) | competition summary |
+
+Dimensions are in millimetres. Figures marked "CAD", "calculated" or "estimate" have not been measured on the robot.

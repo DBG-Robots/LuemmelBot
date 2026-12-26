@@ -19,11 +19,20 @@ Rettungsroboter mit sechs Rädern für die RoboCup Rapidly Manufactured Robot Ch
 
 Der Entwurf in diesem Repository ist weiter als der gebaute Roboter: Der Arm und die meisten aktuellen Teilestände sind noch nicht gebaut oder probegedruckt.
 
+## Was sich übernehmen lässt
+
+| Modul | Idee |
+|---|---|
+| [Fahrwerk](docs/modules/suspension.md) | gedruckte Doppelquerlenker auf 4-mm-Stangen, TPU-Bumper ohne Schrauben |
+| [Arm und Greifer](docs/modules/arm-gripper.md) | günstige Bus-Servos, Greifer mit zwei Zahnstangen an einem Ritzel |
+| [Sensorkopf](docs/modules/sensor-head.md) | geneigter LiDAR unter einem Überrollkäfig, ToF-Sensoren für die toten Winkel |
+| [Elektronikraum](docs/modules/chassis.md) | gebogene Alu-Grundplatte mit sturzfester Akkuwanne |
+
 ## Inhalt
 
 | Pfad | Inhalt |
 |---|---|
-| [docs/](docs/README.de.md) | Entwurf, Mechanik, Verkabelung, Sensorik, Arm, Bau, Software, Tests (Kapitel auf Englisch) |
+| [docs/](docs/README.de.md) | Modulseiten, Bauanleitung, Verkabelung, Software, Ergebnisse, Erfahrungen, Teambeschreibung (auf Englisch) |
 | [cad/](cad/README.de.md) | Druckdateien, Blechteile, Herstellermodelle |
 | [BOM.md](BOM.md) | Stückliste ([CSV](BOM.csv)) |
 | [sichtfeld/](sichtfeld/README.de.md) | Interaktive 3D-Ansichten der Sensorabdeckung |

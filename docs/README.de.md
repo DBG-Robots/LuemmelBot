@@ -2,15 +2,17 @@
 
 # LümmelBot-Dokumentation
 
-Die Kapitel sind auf Englisch geschrieben.
+Die Seiten sind auf Englisch. Jede Modulseite lässt sich für sich lesen und nachbauen.
 
-1. [Entwurfsentscheidungen](01-design.md)
-2. [Mechanik](02-mechanics.md): Fahrwerk, Frame, Grundplatte, Scheiben, Akku, Bumper
-3. [Elektronik und Verkabelung](03-electronics-and-wiring.md)
-4. [Sensoren und Sichtfeld](04-sensors.md)
-5. [Arm und Greifer](05-arm.md)
-6. [Drucken und Zusammenbau](06-printing-and-assembly.md)
-7. [Software und Simulation](07-software.md)
-8. [Festigkeitsschätzungen und offene Tests](08-testing.md)
-
-Maße in Millimetern. Werte mit „CAD“ oder „Schätzung“ sind berechnet und nicht am Roboter gemessen.
+| Seite | Inhalt |
+|---|---|
+| [Fahrwerk und Antrieb](modules/suspension.md) | Querlenker, Dämpfer, TPU-Bumper, Radkappen |
+| [Arm und Greifer](modules/arm-gripper.md) | Servos, Gelenkbereiche, Zahnstangengreifer |
+| [Sensorik und Überrollkäfig](modules/sensor-head.md) | LiDAR-Halter, ToF-Sensoren, Sichtfeld |
+| [Rahmen, Elektronikraum und Akku](modules/chassis.md) | Frame, Grundplatte, Scheiben, Akkuwanne |
+| [Bauanleitung](build/README.md) | Druckeinstellungen, Montagereihenfolge, Schrauben |
+| [Elektronik und Verkabelung](wiring.md) | Platinenstapel, Anschlüsse, Kabellängen |
+| [Software und Simulation](software.md) | Treiber, Simulation |
+| [Ergebnisse](results.md) | Festigkeitsrechnung, Messwerte |
+| [Erfahrungen](lessons.md) | was versagt hat und was wir geändert haben |
+| [Teambeschreibung](tdp/TDP.md) | Zusammenfassung für den Wettbewerb |

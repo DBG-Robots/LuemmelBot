@@ -2,7 +2,7 @@
 
 # Sichtfeld und 3D-Ansichten
 
-3D-Ansichten des LümmelBots aus dem CAD-Modell. Sie zeigen den Stand vor dem Umbau von LiDAR-Halterung und Arm. Die Zahlen zur Bodenabdeckung und die beiden Mars-Szenen stehen in [Sensorik und Sichtfeld](../docs/04-sensors.md).
+3D-Ansichten des LümmelBots aus dem CAD-Modell. Sie zeigen den Stand vor dem Umbau von LiDAR-Halterung und Arm. Die Zahlen zur Bodenabdeckung und die beiden Mars-Szenen stehen in [Sensorik](../docs/modules/sensor-head.md).
 
 ![CAD-Modell, ein Loch wandert durch die Hülle und zeigt die Elektronik](bilder/scan.gif)
 

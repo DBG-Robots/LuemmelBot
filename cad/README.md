@@ -6,7 +6,7 @@ The robot is designed in Autodesk Fusion; revised parts are modelled on top of t
 
 | Folder | Contents |
 |---|---|
-| `druckteile/` | STL files of the printed parts, oriented for printing ([settings](../docs/06-printing-and-assembly.md)) |
+| `druckteile/` | STL files of the printed parts, oriented for printing ([settings](../docs/build/README.md)) |
 | `fertigung/` | Base plate and LiDAR carrier (bent aluminium), top plate of the W-Seminar variant, engraving DXF |
 | `herstellermodelle/` | Livox Mid-360S and its field of view (STEP) |
 
