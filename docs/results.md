@@ -11,7 +11,7 @@ Linear finite element estimates for single printed parts under a steady load, ty
 | Upper wishbone, hit on an edge | 2.0 |
 | Battery tray, shock forwards / backwards / sideways | 1.7 / 1.7 / 1.7 |
 | LiDAR cage arch, rollover B | 2.3 |
-| LiDAR cage arch, rollover A | **1.7, below target** |
+| LiDAR cage arch, rollover A | **1.5, below target** |
 | Upper arm, 300 g at full reach | 4.5 |
 | Forearm, 300 g stretched | 6.8 |
 | Arm base, arm stretched backwards / sideways | 3.0 / 2.1 |
