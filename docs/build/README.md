@@ -94,6 +94,8 @@ Print the wishbones, battery tray and fingers first as test pieces: they carry t
 
 | Joint | Screw |
 |---|---|
+| Base plate to rails | 10 × M3 × 6 countersunk in slot nuts |
+| Base plate end walls to posts | 8 × M3 × 6 in slot nuts |
 | Battery tray to base plate | 3 × M3 × 10 countersunk into heat-set nuts |
 | Shield carrier to rail | M3 × 6 countersunk in slot nuts |
 | Cage dome to arch | 1 × M3 × 16 with nut |

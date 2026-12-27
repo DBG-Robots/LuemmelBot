@@ -7,7 +7,7 @@ Der Roboter ist in Autodesk Fusion konstruiert; überarbeitete Teile sind auf de
 | Ordner | Inhalt |
 |---|---|
 | `druckteile/` | STL der gedruckten Teile, zum Drucken ausgerichtet ([Einstellungen](../docs/build/README.md)) |
-| `fertigung/` | Grundplatte und LiDAR-Träger (gebogenes Aluminium), Kopfplatte der W-Seminar-Variante, Gravur-DXF |
+| `fertigung/` | Grundplatte und LiDAR-Träger (gebogenes Aluminium), Kopfplatte der W-Seminar-Variante, Zeichnung und Markier-DXF |
 | `herstellermodelle/` | Livox Mid-360S und sein Sichtfeld (STEP) |
 
 Die Gesamtmodelle sind zu groß für das Repository. Die Relocator-Platine ist in [PI5-HAT-relocator](https://github.com/DBG-Robots/PI5-HAT-relocator) dokumentiert.

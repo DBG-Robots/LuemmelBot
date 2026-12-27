@@ -41,7 +41,7 @@ Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronic
 
 | Part | Qty | Price | Note | Link |
 |---|--:|--:|---|---|
-| Base plate, 2 mm Al 5052, bent ([STEP](cad/fertigung/Grundplatte_Alu5052_2mm.step)) | 1 | ca. 40 € | rear wall engraving: [DXF](cad/fertigung/Grundplatte_Beschriftung_Rueckwand.dxf) |  |
+| Base plate, 2 mm Al 5052, bent ([STEP](cad/fertigung/Grundplatte_Alu5052_2mm.step)) | 1 | ca. 40 € | [drawing](cad/fertigung/Grundplatte_Alu5052_2mm.pdf), rear wall laser marking: [DXF](cad/fertigung/Grundplatte_Alu5052_2mm.dxf) |  |
 | LiDAR carrier, 3 mm Al 5052, bent ([STEP](cad/fertigung/LiDAR-Traeger_Alu5052_3mm.step)) | 1 | ca. 30 € |  |  |
 | Head plate, 3 mm Al 5052 ([STEP](cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.step)) | 1 | ca. 20 € | W-Seminar variant only |  |
 | Acrylic sheet, 3 mm, red translucent, laser cut | 7 panels | ca. 35 € | or print the panels in PLA |  |
@@ -62,6 +62,8 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 | M6 nut DIN 4032 | 6 |
 | M5 nut | 6 |
 | M4 × 6 set screw (wheel hubs) | 6 |
+| M3 × 6 countersunk ISO 10642 (base plate to rails) | 10 |
+| M3 × 6 socket head ISO 4762 (base plate end walls to posts) | 8 |
 | M3 × 30 socket head ISO 4762 | 6 |
 | M3 × 20 socket head ISO 4762 | 6 |
 | M3 × 16 with nut (cage dome) | 1 |
