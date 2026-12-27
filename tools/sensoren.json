@@ -22,5 +22,24 @@
     "daempfer": {"ausgefahren": 70, "block": 60},
     "lenkerwinkel": [-23, 17.5]
   },
-  "raeder": "Reifen|Rad|Wheel"
+  "raeder": "Reifen|Rad|Wheel",
+  "gazebo": {
+    "lidar": {"spalten": 1000, "zeilen": 20, "min_m": 0.2, "max_m": 40.0, "hz": 10, "rauschen_m": 0.02},
+    "lidar_gehaeuse": "^(OUT_SHELL|YC_ST)",
+    "lidar_g": 265,
+    "imu_teil": "^EduArt Extension Shield",
+    "traeger_ab": 40,
+    "dreht_mit": "^(Reifen|Radgleiter|Radkappe|Wheel|Shaft|Hexagon Socket Set Screw)",
+    "kollision": {
+      "rahmen": "^(MakerBeam_|Grundplatte|Akkuwanne)",
+      "boegen": "^Eckbogen",
+      "mast": "^(LiDAR|OUT_SHELL|YC_ST|geruest)",
+      "aufbau": ""
+    },
+    "reibung": 1.0,
+    "rad_nm": 1.0,
+    "rad_rad_s": 8.0,
+    "federung_hz": 2.5,
+    "daempfung": 0.35
+  }
 }
