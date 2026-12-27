@@ -42,7 +42,7 @@ Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronic
 | Part | Qty | Price | Note | Link |
 |---|--:|--:|---|---|
 | Base plate, 2 mm Al 5052, bent ([STEP](cad/fertigung/Grundplatte_Alu5052_2mm.step)) | 1 | ca. 40 € | [drawing](cad/fertigung/Grundplatte_Alu5052_2mm.pdf), rear wall laser marking: [DXF](cad/fertigung/Grundplatte_Alu5052_2mm.dxf) |  |
-| LiDAR carrier, 3 mm Al 5052, bent ([STEP](cad/fertigung/LiDAR-Traeger_Alu5052_3mm.step)) | 1 | ca. 30 € |  |  |
+| LiDAR carrier, 3 mm Al 5052, bent ([STEP](cad/fertigung/LiDAR-Traeger_Alu5052_3mm.step)) | 1 | ca. 30 € | [drawing](cad/fertigung/LiDAR-Traeger_Alu5052_3mm.pdf) |  |
 | Head plate, 3 mm Al 5052 ([STEP](cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.step)) | 1 | ca. 20 € | W-Seminar variant only |  |
 | Acrylic sheet, 3 mm, red translucent, laser cut | 7 panels | ca. 35 € | or print the panels in PLA |  |
 | Foam sheet, 2 mm | 1 | ca. 3 € | battery tray lining |  |

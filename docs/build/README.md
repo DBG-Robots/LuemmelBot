@@ -41,7 +41,8 @@ The STL files are already rotated onto their print face. The number in the file 
 | akkubuegel_2x_PETG.stl | Battery yoke | 2 | PETG | 5 | 60 % | 7 |
 | akkuwanne_1x_PETG.stl | Battery tray | 1 | PETG | 5 | 100 % | 109 |
 | kaefig_krone_1x_TPU.stl | LiDAR cage dome | 1 | TPU 95A | 2 | 12 % | 42 |
-| kaefig_rahmen_2x_PETG.stl | LiDAR cage arch | 2 | PETG | 6 | 100 % | 13 |
+| kaefig_rahmen_schlitz_oben_1x_PETG.stl | LiDAR cage arch, slot open at the top | 1 | PETG | 6 | 100 % | 13 |
+| kaefig_rahmen_schlitz_unten_1x_PETG.stl | LiDAR cage arch, slot open at the bottom | 1 | PETG | 6 | 100 % | 13 |
 | shield_traeger_2x_PETG.stl | Shield carrier | 2 | PETG | 4 | 40 % | 7 |
 
 ### Arm and gripper
