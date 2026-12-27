@@ -1,5 +1,7 @@
 # Suspension and drive
 
+![Suspension travel](../bilder/federung.gif)
+
 ![CAD model of the LümmelBot](../bilder/robot.png)
 
 ## Task

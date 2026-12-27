@@ -29,6 +29,15 @@ jobs:
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: gh release download "$TAG" --dir "$RUNNER_TEMP/step" --pattern '*Wettbewerb*.step' --pattern '*W-Seminar*.step'
       - run: python3 tools/bilder.py "$RUNNER_TEMP"/step/*Wettbewerb*.step "$RUNNER_TEMP"/step/*W-Seminar*.step
+      - name: Render animations and assembly steps
+        run: python3 tools/animationen.py "$RUNNER_TEMP"/step/*Wettbewerb*.step
+      - name: Attach the pictures to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          python3 tools/medien.py "$RUNNER_TEMP/LuemmelBot-Media.zip"
+          gh release upload "$TAG" "$RUNNER_TEMP/LuemmelBot-Media.zip" --clobber
       - name: Commit changed pictures
         env:
           TAG: ${{ github.event.release.tag_name || inputs.tag }}

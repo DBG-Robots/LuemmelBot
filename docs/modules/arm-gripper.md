@@ -1,5 +1,7 @@
 # Arm and gripper
 
+![Gripper opening and closing](../bilder/greifer.gif)
+
 | | |
 |---|---|
 | Servos | 6 × Feetech STS3215-C018 (12 V, 1/345, 30 kg·cm): turn, shoulder, elbow, wrist pitch, wrist roll, gripper |

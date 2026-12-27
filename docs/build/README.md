@@ -1,6 +1,6 @@
 # Build instructions
 
-Order the [parts](../../BOM.md) first. Aluminium parts are in `cad/fertigung/`, printed parts in `cad/druckteile/`.
+Parts are listed in the [bill of materials](../../BOM.md). Aluminium parts are in `cad/fertigung/`, printed parts in `cad/druckteile/`.
 
 ## Print settings
 
@@ -82,14 +82,55 @@ Print the wishbones, battery tray and fingers first as test pieces: they carry t
 
 ## Assembly order
 
-1. Frame from MakerBeam profiles, then the base plate with countersunk screws.
-2. Heat-set nuts into the battery tray, tray onto the base plate from below with M3 × 10 countersunk.
-3. Rods, wishbones, motor housings, dampers, rod sleeves ([order](../modules/suspension.md#rod-sleeves)).
-4. Wheels, wheel caps with sliders.
-5. Electronics stack and shield carriers, then the cables ([wiring](../wiring.md)).
-6. Panels, LiDAR carrier, LiDAR, cage.
-7. Arm from the base upwards. Fit each servo cable before closing the next part.
-8. Corner bumpers last.
+Parts added in a step are shown in colour, earlier ones are pale. Screws are not drawn.
+
+### 1. Frame
+
+Frame from MakerBeam profiles, then the base plate with countersunk screws.
+
+![Step 1: frame](../bilder/schritt-1.png)
+
+### 2. Battery tray
+
+Heat-set nuts into the battery tray, tray onto the base plate from below with M3 × 10 countersunk.
+
+![Step 2: battery tray](../bilder/schritt-2.png)
+
+### 3. Suspension and drive
+
+Rods, wishbones, motor housings, dampers, rod sleeves ([order](../modules/suspension.md#rod-sleeves)).
+
+![Step 3: suspension and drive](../bilder/schritt-3.png)
+
+### 4. Wheels
+
+Wheels, wheel caps with sliders.
+
+![Step 4: wheels](../bilder/schritt-4.png)
+
+### 5. Electronics
+
+Electronics stack and shield carriers, then the cables ([wiring](../wiring.md)).
+
+![Step 5: electronics](../bilder/schritt-5.png)
+
+### 6. Panels and sensors
+
+Panels, LiDAR carrier, LiDAR, cage.
+
+![Step 6: panels and sensors](../bilder/schritt-6.png)
+
+### 7. Arm
+
+Arm from the base upwards. Fit each servo cable before closing the next part.
+
+![Step 7: arm](../bilder/schritt-7.png)
+
+### 8. Bumpers
+
+Corner bumpers last.
+
+![Step 8: bumpers](../bilder/schritt-8.png)
 
 ## Screws by joint
 

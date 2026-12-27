@@ -17,6 +17,15 @@ A six-wheeled rescue robot for the RoboCup Rapidly Manufactured Robot Challenge 
 | Sensors | Livox Mid-360S, 4 × TMF8829 time-of-flight, 2 USB cameras |
 | Software | ROS 2 |
 
+## In motion
+
+| ![Suspension](docs/bilder/federung.gif) | ![Gripper](docs/bilder/greifer.gif) |
+|---|---|
+
+![Turntable](docs/bilder/drehung.gif)
+
+![Components](docs/bilder/bauteile.png)
+
 ## What you can reuse
 
 | Module | Idea |

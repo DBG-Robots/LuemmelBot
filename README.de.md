@@ -17,6 +17,15 @@ Rettungsroboter mit sechs Rädern für die RoboCup Rapidly Manufactured Robot Ch
 | Sensoren | Livox Mid-360S, 4 × TMF8829 (Time of Flight), 2 USB-Kameras |
 | Software | ROS 2 |
 
+## In Bewegung
+
+| ![Fahrwerk](docs/bilder/federung.gif) | ![Greifer](docs/bilder/greifer.gif) |
+|---|---|
+
+![Turntable](docs/bilder/drehung.gif)
+
+![Components](docs/bilder/bauteile.png)
+
 ## Was sich übernehmen lässt
 
 | Modul | Idee |

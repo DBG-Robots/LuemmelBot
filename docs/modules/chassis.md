@@ -1,5 +1,7 @@
 # Frame, electronics bay and battery
 
+![Components with the side panels removed](../bilder/bauteile.png)
+
 ![Dimension drawing](../bilder/masse.png)
 
 ## Frame and base plate
