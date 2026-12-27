@@ -56,6 +56,6 @@ git clone --recurse-submodules https://github.com/DBG-Robots/LuemmelBot.git
 |---|---|
 | Hardware-Entwurfsdateien in `cad/` | [CERN-OHL-P-2.0](cad/LICENSE) |
 | Dokumentation in `docs/` und die READMEs | [CC BY 4.0](docs/LICENSE) |
-| Code und alles Übrige | [GPL-2.0](LICENSE) |
+| Code und alles Übrige | [MIT](LICENSE) |
 
 Material Dritter behält seine eigene Lizenz: die Livox-Modelle in `cad/herstellermodelle/` und `edu_drive_ros2` in `software/` (BSD-3-Clause).
