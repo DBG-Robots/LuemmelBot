@@ -43,7 +43,7 @@ Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronic
 |---|--:|--:|---|---|
 | Base plate, 2 mm Al 5052, bent ([STEP](cad/fertigung/Grundplatte_Alu5052_2mm.step)) | 1 | ca. 40 € | [drawing](cad/fertigung/Grundplatte_Alu5052_2mm.pdf), rear wall laser marking: [DXF](cad/fertigung/Grundplatte_Alu5052_2mm.dxf) |  |
 | LiDAR carrier, 3 mm Al 5052, bent ([STEP](cad/fertigung/LiDAR-Traeger_Alu5052_3mm.step)) | 1 | ca. 30 € | [drawing](cad/fertigung/LiDAR-Traeger_Alu5052_3mm.pdf) |  |
-| Head plate, 3 mm Al 5052 ([STEP](cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.step)) | 1 | ca. 20 € | W-Seminar variant only |  |
+| Head plate, 3 mm Al 5052 ([STEP](cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.step)) | 1 | ca. 20 € | W-Seminar variant only, [drawing](cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.pdf) |  |
 | Acrylic sheet, 3 mm, red translucent, laser cut | 7 panels | ca. 35 € | or print the panels in PLA |  |
 | Foam sheet, 2 mm | 1 | ca. 3 € | battery tray lining |  |
 | Strap, 12 mm wide | 1 | ca. 5 € | holds the battery |  |
@@ -74,6 +74,8 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 | M3 × 6 countersunk (shield carriers) | 4 |
 | M3 countersunk, arm base to rails | 6 |
 | M3 screws and nuts, servo basket | 4 |
+| M3 × 6 socket head ISO 4762 (LiDAR to carrier or head plate) | 4 |
+| M3 × 8 socket head ISO 4762 (head plate to frame, W-Seminar variant) | 4 |
 | M3 nut | 12 |
 | M3 heat-set insert, 5 mm long (motor mounts) | 12 |
 | M3 heat-set insert, 5.7 mm long (battery tray) | 3 |

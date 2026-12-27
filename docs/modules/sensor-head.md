@@ -36,6 +36,8 @@ The camera figures assume 100° horizontal for the front camera (16:9) and 160°
 
 For terrain experiments the LiDAR hangs upside down in a printed frame, 30 cm above the floor. Livox support confirmed that this position is permissible; the main effect of the low mounting height is that the floor limits the field of view.
 
+The LiDAR is screwed with 4 × M3 × 6 to a flat 3 mm aluminium plate ([STEP](../../cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.step), [drawing](../../cad/fertigung/Kopfplatte_W-Seminar_Alu5052_3mm.pdf)). The plate sits in the ring of the frame from below, held by 4 × M3 × 8.
+
 ![Floor seen with the LiDAR upside down](../../sichtfeld/bilder/sichtfeld-lidar-kopfueber.png)
 
 ## Known weaknesses
