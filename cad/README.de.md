@@ -76,7 +76,6 @@ Die STL-Dateien liegen schon auf ihrer Druckfläche, die Zahl im Dateinamen ist 
 | Teil | Anzahl | Material | Wände | Füllung | g je Stück |
 |---|--:|---|--:|--:|--:|
 | [Antriebsdeckel Greifer](druckteile/antriebsdeckel_1x_PETG.stl) | 1 | PETG | 3 | 100 % | 8 |
-| [Kabelclip Arm](druckteile/armclip_5x_PETG.stl) | 5 | PETG | 4 | 100 % | <1 |
 | [Armsockel](druckteile/armsockel_1x_PETG.stl) | 1 | PETG | 4 | 100 % | 68 |
 | [Greiferhals links](druckteile/backe_links_1x_PETG.stl) | 1 | PETG | 6 | 100 % | 5 |
 | [Schieber rechts](druckteile/backe_rechts_1x_PETG.stl) | 1 | PETG | 6 | 100 % | 10 |
@@ -90,9 +89,9 @@ Die STL-Dateien liegen schon auf ihrer Druckfläche, die Zahl im Dateinamen ist 
 | [Hand](druckteile/hand_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 21 |
 | [Handwurzel](druckteile/handwurzel_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 41 |
 | [Nabenkappe](druckteile/nabenkappe_1x_PETG.stl) | 1 | PETG | 4 | 60 % | 2 |
-| [Oberarm](druckteile/oberarm_1x_PETG.stl) | 1 | PETG | 5 | 60 % | 63 |
+| [Oberarm](druckteile/oberarm_1x_PETG.stl) | 1 | PETG | 5 | 60 % | 64 |
 | [Servokorb](druckteile/servokorb_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 14 |
-| [Unterarm](druckteile/unterarm_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 26 |
+| [Unterarm](druckteile/unterarm_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 27 |
 | [Schieber links](druckteile/zahnstange_links_1x_PETG.stl) | 1 | PETG | 6 | 100 % | 12 |
 
 Lizenz: [CERN-OHL-P-2.0](LICENSE), ausgenommen die Herstellermodelle.

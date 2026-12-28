@@ -76,7 +76,6 @@ The STL files are already rotated onto their print face; the number in the file 
 | Part | Qty | Material | Walls | Infill | g each |
 |---|--:|---|--:|--:|--:|
 | [Gripper drive cover](druckteile/antriebsdeckel_1x_PETG.stl) | 1 | PETG | 3 | 100 % | 8 |
-| [Arm cable clip](druckteile/armclip_5x_PETG.stl) | 5 | PETG | 4 | 100 % | <1 |
 | [Arm base](druckteile/armsockel_1x_PETG.stl) | 1 | PETG | 4 | 100 % | 68 |
 | [Left gripper neck](druckteile/backe_links_1x_PETG.stl) | 1 | PETG | 6 | 100 % | 5 |
 | [Right slider](druckteile/backe_rechts_1x_PETG.stl) | 1 | PETG | 6 | 100 % | 10 |
@@ -90,9 +89,9 @@ The STL files are already rotated onto their print face; the number in the file 
 | [Hand](druckteile/hand_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 21 |
 | [Wrist](druckteile/handwurzel_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 41 |
 | [Hub cap](druckteile/nabenkappe_1x_PETG.stl) | 1 | PETG | 4 | 60 % | 2 |
-| [Upper arm](druckteile/oberarm_1x_PETG.stl) | 1 | PETG | 5 | 60 % | 63 |
+| [Upper arm](druckteile/oberarm_1x_PETG.stl) | 1 | PETG | 5 | 60 % | 64 |
 | [Servo basket](druckteile/servokorb_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 14 |
-| [Forearm](druckteile/unterarm_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 26 |
+| [Forearm](druckteile/unterarm_1x_PETG.stl) | 1 | PETG | 4 | 35 % | 27 |
 | [Left slider](druckteile/zahnstange_links_1x_PETG.stl) | 1 | PETG | 6 | 100 % | 12 |
 
 License: [CERN-OHL-P-2.0](LICENSE), except the manufacturer models.

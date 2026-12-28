@@ -76,7 +76,6 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 | M3 × 6 socket head ISO 4762 (LiDAR to carrier or head plate) | 4 |
 | M3 × 8 socket head ISO 4762 (head plate to frame, W-Seminar variant) | 4 |
 | M3 × 6 countersunk (bearing retainer 6, hub cap 3) | 9 |
-| M3 × 6 countersunk (arm cable clips) | 5 |
 | Axle pin 4 × 11 mm, cut from the linear shaft (turntable bearings) | 6 |
 | M3 nut | 12 |
 | M3 heat-set insert, 5 mm long (motor mounts) | 12 |

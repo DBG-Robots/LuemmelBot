@@ -55,7 +55,7 @@ The camera cables run in clips along the outside of the upper MakerBeam rails an
 
 ## Cables on the arm
 
-Three cables run along the arm: the servo bus, the arm camera's USB cable and a sensor lead. They enter from below through the hollow turntable axis and are held side by side by five clips (turntable, upper arm twice, forearm, wrist). Press them in from above.
+Three cables run along the arm: the servo bus, the arm camera's USB cable and a sensor lead. They enter from below through the hollow turntable axis and are held side by side by five holders moulded into the arm parts (turntable, upper arm twice, forearm, wrist). Push the cables past the small lip into each holder.
 
 Leave a loop at every joint so that no cable is pulled tight at the end stops:
 

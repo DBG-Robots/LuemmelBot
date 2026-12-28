@@ -23,7 +23,7 @@ STEPS = [  # one picture per step of docs/build; the first matching step takes a
     r'^(Reifen|Wheel|Radkappe|Radgleiter)',
     r'^(Shield|EduArt|Status-LED|Not-Aus|Wippschalter|Kabelclip|solid|YC_)',
     r'^(Seitenscheibe|Heckscheibe|Deckscheibe|Trennwand|LiDAR|OUT_SHELL|M12|ToF|Frontkamera|Kamerahalter|Eckwinkel)',
-    r'^(Armsockel|Armservo|Armclip|Drehkranz|Drehritzel|Haltering|Kugellager|Lagerachse|Servokorb|Oberarm|Unterarm'
+    r'^(Armsockel|Armservo|Drehkranz|Drehritzel|Haltering|Kugellager|Lagerachse|Servokorb|Oberarm|Unterarm'
     r'|Handwurzel|Hand|Greif|Schieber|Hals|Antriebsdeckel|Nabenkappe|Kamera A)',
     r'^(Eckbogen)',
 ]
@@ -161,13 +161,10 @@ def servos(parts):
 
 def link_of(name, v):
     """Which arm segment a part moves with; None for the rest of the robot."""
-    y, z = (v.min(0) + v.max(0))[1:] / 2
     if name.startswith('Armservo'):
         return name.split()[1].split('_')[0]
     if name.startswith(('Drehkranz', 'Haltering')):
         return 'drehkranz'
-    if name.startswith('Armclip'):
-        return 'drehkranz' if z < 162 else 'oberarm' if z < 180 else 'unterarm' if y < 40 else 'handwurzel'
     for link, names in (('oberarm', 'Oberarm'), ('unterarm', 'Unterarm'), ('handwurzel', 'Handwurzel'),
                         ('hand', ('Hand mit', 'Kamera A', 'Greif', 'Schieber', 'Hals', 'Antriebsdeckel',
                                   'Schraube M2', 'Senkschraube M2'))):
