@@ -22,11 +22,14 @@ The drivers come from [edu_drive_ros2](https://github.com/EduArt-Robotik/edu_dri
 | 4 ToF boards | CAN FD to the adapter board |
 | EduArt Extension Shield (display, servo bus) | ribbon cable to the adapter board |
 | 6 STS3215 servos | serial servo bus, daisy chain |
-| LiDAR | M12 connector: power, and Ethernet to the Raspberry Pi |
-| USB 3 to Gigabit Ethernet adapter | on the Raspberry Pi; Ethernet cable to the operator laptop |
+| LiDAR | M12 connector: power, and Ethernet to the USB adapter |
+| USB 2.0 to Ethernet adapter | USB port of the Raspberry Pi, carries the LiDAR data |
+| Operator laptop | Ethernet cable to the on-board port |
 | 2 cameras | USB |
 
-The LiDAR uses the on-board Ethernet port of the Raspberry Pi and the laptop uses the adapter. Put the two interfaces in separate subnets.
+The LiDAR uses the USB adapter and the laptop uses the on-board Ethernet port of the Raspberry Pi. Put the two interfaces in separate subnets.
+
+The STS3215 servos connect through the URT-2 adapter on a USB port. The cameras use the two USB 3 ports.
 
 ## Cable lengths
 
@@ -49,3 +52,18 @@ Routes in the CAD model, chassis at rest and arm folded. The lengths contain no 
 | ToF rear right | 98 |  |
 
 The camera cables run in clips along the outside of the upper MakerBeam rails and rear posts, above the travel of springs and wishbones.
+
+## Cables on the arm
+
+Three cables run along the arm: the servo bus, the arm camera's USB cable and a sensor lead. They enter from below through the hollow turntable axis and are held side by side by five clips (turntable, upper arm twice, forearm, wrist). Press them in from above.
+
+Leave a loop at every joint so that no cable is pulled tight at the end stops:
+
+| Joint | Extra length |
+|---|--:|
+| Shoulder | 35 mm |
+| Elbow | 30 mm |
+| Wrist | 35 mm |
+| Hand roll, ±180° | a loose turn around the roll axis |
+
+After mounting, move every joint by hand through its full range before powering the servos.

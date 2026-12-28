@@ -1,11 +1,14 @@
 # Arm and gripper
 
+![Arm unfolding, reaching to the ground, gripping and turning](../bilder/arm.gif)
+
 ![Gripper opening and closing](../bilder/greifer.gif)
 
 | | |
 |---|---|
 | Servos | 6 × Feetech STS3215-C018 (12 V, 1/345, 30 kg·cm): turn, shoulder, elbow, wrist pitch, wrist roll, gripper |
-| Turntable | 6808 bearing, gear ratio 68 : 44 |
+| Turntable | six 624ZZ bearings on 4 mm axle pins, gear ratio 68 : 44 |
+| Cables | through the hollow turntable axis, [five clips](../wiring.md#cables-on-the-arm) |
 | Gripper | two printed racks on one pinion (module 1, 20 teeth), opening 0 to 60 mm, TPU pads |
 | Camera | 160° fisheye in the hand, tilt set by hand with two screws |
 

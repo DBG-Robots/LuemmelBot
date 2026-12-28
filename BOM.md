@@ -13,7 +13,6 @@ Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronic
 | Shaft collars 4 mm, 5 per pack | 2 | 14.34 € |  | [AliExpress](https://www.aliexpress.com/item/1005012580624664.html) |
 | Linear shaft 4 × 500 mm, 5 pcs | 1 | 11.23 € |  | [AliExpress](https://www.aliexpress.com/item/1005009384686024.html) |
 | AXSPEED metal dampers, red, set of 4 | 3 | 42.80 € | 70 mm | [AliExpress](https://www.aliexpress.com/item/1005009981344201.html) |
-| Rocker switch KCD11 10 × 15 mm, 5 pcs | 1 | 5.19 € |  | [AliExpress](https://www.aliexpress.com/item/1005009143297950.html) |
 | USB camera 160° fisheye, 5 MP, with housing | 1 | 25.85 € | arm camera | [AliExpress](https://www.aliexpress.com/item/1005007647171855.html) |
 | WAGO 221-412, 5 pcs | 1 | 6.85 € |  | [AliExpress](https://www.aliexpress.com/item/1005012151944981.html) |
 | USB camera module with changeable lens | 1 | with the next item | not used | [AliExpress](https://www.aliexpress.com/item/1005001630814040.html) |
@@ -27,7 +26,7 @@ Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronic
 | Livox Mid-360S | 1 | ca. 773 € |  |  |
 | M12 cable for the Mid-360S, A-coded, 12-pin, angled, or the Livox 1-to-3 splitter cable | 1 | ca. 40 € | not in the LiDAR box |  |
 | EduArt Minipanel TMF8829 | 4 | ca. 120 € |  |  |
-| USB 3 to Gigabit Ethernet adapter | 1 | ca. 15 € |  |  |
+| USB 2.0 to Ethernet adapter, 100 Mbit/s | 1 | ca. 6 € | connects the LiDAR |  |
 | Ethernet cable, robot to laptop | 1 | ca. 10 € | length to suit the test field |  |
 
 ### Arm
@@ -35,7 +34,7 @@ Same data as a table for calculations: [BOM.csv](BOM.csv). Motors and electronic
 | Part | Qty | Price | Note | Link |
 |---|--:|--:|---|---|
 | Feetech STS3215-C018 set: 6 servos (12 V, 1/345, 30 kg·cm) and URT-2 adapter | 1 set | ca. 89 € |  |  |
-| Ball bearing 6808-2RS, 40 × 52 × 7 mm, 2 pcs | 1 | ca. 9 € |  |  |
+| Ball bearing 624ZZ, 4 × 13 × 5 mm, 10 pcs | 1 | ca. 6 € | 6 used in the arm turntable |  |
 
 ### Mechanical parts and material
 
@@ -76,6 +75,9 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 | M3 screws and nuts, servo basket | 4 |
 | M3 × 6 socket head ISO 4762 (LiDAR to carrier or head plate) | 4 |
 | M3 × 8 socket head ISO 4762 (head plate to frame, W-Seminar variant) | 4 |
+| M3 × 6 countersunk (bearing retainer 6, hub cap 3) | 9 |
+| M3 × 6 countersunk (arm cable clips) | 5 |
+| Axle pin 4 × 11 mm, cut from the linear shaft (turntable bearings) | 6 |
 | M3 nut | 12 |
 | M3 heat-set insert, 5 mm long (motor mounts) | 12 |
 | M3 heat-set insert, 5.7 mm long (battery tray) | 3 |
@@ -87,7 +89,7 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 
 Not part of the CAD model yet: a temperature sensor on a GPIO extender and a small display or LEDs on top between arm and LiDAR.
 
-Total without the EduArt and RockBot parts: about 1630 €.
+Total without the EduArt and RockBot parts: about 1610 €.
 
 ## Provided by EduArt
 

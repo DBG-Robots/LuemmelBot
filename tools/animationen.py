@@ -1,11 +1,14 @@
-"""Renders the animations, assembly steps and component overview from the competition STEP.
+"""Renders the animations (arm, gripper, suspension, turntable), assembly steps and component
+overview from the competition STEP.
 
     python3 tools/animationen.py LuemmelBot-Wettbewerb.step
 """
+import json
 import re
 import sys
 
 import numpy as np
+import trimesh
 from PIL import Image, ImageDraw, ImageFont
 
 from bilder import CFG, ROOT, Robot, corner_parts, linkage, load, posed
@@ -20,8 +23,8 @@ STEPS = [  # one picture per step of docs/build; the first matching step takes a
     r'^(Reifen|Wheel|Radkappe|Radgleiter)',
     r'^(Shield|EduArt|Status-LED|Not-Aus|Wippschalter|Kabelclip|solid|YC_)',
     r'^(Seitenscheibe|Heckscheibe|Deckscheibe|Trennwand|LiDAR|OUT_SHELL|M12|ToF|Frontkamera|Kamerahalter|Eckwinkel)',
-    r'^(Armsockel|Drehkranz|Drehritzel|Haltering|Kugellager|Servokorb|Oberarm|Unterarm|Handwurzel|Hand|Greif|Schieber|Hals'
-    r'|Antriebsdeckel|Nabenkappe|Kamera A)',
+    r'^(Armsockel|Armservo|Armclip|Drehkranz|Drehritzel|Haltering|Kugellager|Lagerachse|Servokorb|Oberarm|Unterarm'
+    r'|Handwurzel|Hand|Greif|Schieber|Hals|Antriebsdeckel|Nabenkappe|Kamera A)',
     r'^(Eckbogen)',
 ]
 
@@ -99,39 +102,121 @@ def suspension(parts):
     there_and_back([view.render(p) for p in poses], OUT / 'federung.gif')
 
 
+def grip(parts, closed):
+    """Gripper jaws moved from the stored, open pose; closed runs from 0 to 1."""
+    out = []
+    for name, v, f, c in parts:
+        side = 0
+        if name.startswith(('Schieber links', 'Hals links')):
+            side = 1
+        elif name.startswith('Schieber rechts'):
+            side = -1
+        elif name.startswith(('Greiffinger', 'Greifpolster')):
+            side = -np.sign(v[:, 0].mean())
+        if name.startswith('Greifritzel'):          # rack travel on a 10 mm pitch radius
+            c0 = (v.min(0) + v.max(0)) / 2
+            a = 28 * closed / 10
+            turn = np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]])
+            v = (v - c0) @ turn + c0
+        out.append((name, v + [28 * closed * side, 0, 0], f, c))
+    return out
+
+
 def gripper(parts):
-    hand = [p for p in parts if re.match(r'^(Greif|Schieber|Hals|Hand_|Hand mit|Antriebsdeckel)', p[0])]
-
-    def pose(closed):
-        out = []
-        for name, v, f, c in hand:
-            side = 0
-            if name.startswith(('Schieber links', 'Hals links')):
-                side = 1
-            elif name.startswith('Schieber rechts'):
-                side = -1
-            elif name.startswith(('Greiffinger', 'Greifpolster')):
-                side = -np.sign(v[:, 0].mean())
-            if name.startswith('Greifritzel'):          # rack travel on a 10 mm pitch radius
-                c0 = (v.min(0) + v.max(0)) / 2
-                a = 30 * closed / 10
-                turn = np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]])
-                v = (v - c0) @ turn + c0
-            v = v + [30 * closed * side, 0, 0]
-            out.append((name, v, f, c))
-        return out
-
-    open_pose = [p for p in pose(0) if not p[0].startswith('Antriebsdeckel')]
-    view = View(open_pose, 180, 70, (720, 480))
-    frames = [view.render([p for p in pose(t) if not p[0].startswith('Antriebsdeckel')])
-              for t in (1 - np.cos(np.linspace(0, np.pi, 16))) / 2]
+    hand = [p for p in parts if re.match(r'^(Greif|Schieber|Hals|Hand_|Hand mit)', p[0])]
+    view = View(hand, 180, 70, (720, 480))
+    frames = [view.render(grip(hand, t)) for t in (1 - np.cos(np.linspace(0, np.pi, 16))) / 2]
     there_and_back(frames, OUT / 'greifer.gif')
+
+
+def box(parts, name):
+    v = next(p[1] for p in parts if p[0].startswith(name))
+    return v.min(0), v.max(0)
+
+
+def joints(parts):
+    """Pivot points of the folded arm, read from the parts themselves."""
+    low, high = box(parts, 'Nabenkappe')
+    yaw = (low + high) / 2
+    low, high = box(parts, 'Oberarm')
+    z = (low[2] + high[2]) / 2
+    shoulder, elbow = np.array([0, yaw[1], z]), np.array([0, low[1] + 13.8, z])
+    low, high = box(parts, 'Handwurzel')
+    wrist = np.array([0, low[1] + 13.95, (low[2] + high[2]) / 2])
+    return {'basis': yaw, 'drehung': shoulder, 'ellbogen': elbow, 'handgelenk': wrist}
+
+
+def servos(parts):
+    """The bought servos are meshes and not part of the STEP file."""
+    config = json.loads((ROOT / 'tools' / 'arm.json').read_text())
+    mesh = trimesh.load(ROOT / config['servo'])
+    pivot = joints(parts)
+    out = []
+    for i, servo in enumerate(config['servos']):
+        m = np.array(servo['lage'])
+        v = mesh.vertices @ m[:, :3].T + m[:, 3] + pivot[servo['gelenk']]
+        out.append((f"Armservo {servo['glied']}_{i}", np.asarray(v), np.asarray(mesh.faces), np.array([0.11, 0.11, 0.13])))
+    return out
+
+
+def link_of(name, v):
+    """Which arm segment a part moves with; None for the rest of the robot."""
+    y, z = (v.min(0) + v.max(0))[1:] / 2
+    if name.startswith('Armservo'):
+        return name.split()[1].split('_')[0]
+    if name.startswith(('Drehkranz', 'Haltering')):
+        return 'drehkranz'
+    if name.startswith('Armclip'):
+        return 'drehkranz' if z < 162 else 'oberarm' if z < 180 else 'unterarm' if y < 40 else 'handwurzel'
+    for link, names in (('oberarm', 'Oberarm'), ('unterarm', 'Unterarm'), ('handwurzel', 'Handwurzel'),
+                        ('hand', ('Hand mit', 'Kamera A', 'Greif', 'Schieber', 'Hals', 'Antriebsdeckel',
+                                  'Schraube M2', 'Senkschraube M2'))):
+        if name.startswith(names):
+            return link
+    return None
+
+
+def about(point, axis, degrees):
+    """4 x 4 rotation about an axis through a point."""
+    return trimesh.transformations.rotation_matrix(np.radians(degrees), axis, point)
+
+
+def arm_pose(parts, yaw, shoulder, elbow, wrist, closed=0):
+    """Angles as in the CAD model; folded is (0, 180, -159.1, -20.9)."""
+    pivot = joints(parts)
+    d = pivot['handgelenk'] - pivot['ellbogen']
+    forearm = np.degrees(np.arctan2(d[2], d[1]))
+    move = {'sockel': np.eye(4), 'drehkranz': about(pivot['basis'], [0, 0, 1], yaw)}
+    move['oberarm'] = move['drehkranz'] @ about(pivot['drehung'], [1, 0, 0], shoulder - 180)
+    move['unterarm'] = move['oberarm'] @ about(pivot['ellbogen'], [1, 0, 0], elbow - (forearm - 180))
+    move['handwurzel'] = move['unterarm'] @ about(pivot['handgelenk'], [1, 0, 0], wrist + forearm)
+    move['hand'] = move['handwurzel']
+    out = []
+    for name, v, f, c in grip(parts, closed):
+        m = move.get(link_of(name, v))
+        out.append((name, v if m is None else v @ m[:3, :3].T + m[:3, 3], f, c))
+    return out
+
+
+def arm(parts):
+    """Unfold, reach to the ground, grab, turn and fold again."""
+    poses = [(0, 180, -159.1, -20.9, 0), (0, 75, -75, 0, 0), (0, 45, -95, -20, 0), (0, 45, -95, -20, 1),
+             (0, 75, -75, 0, 1), (90, 75, -75, 0, 1), (0, 75, -75, 0, 1), (0, 180, -159.1, -20.9, 0)]
+    steps = [16, 12, 6, 10, 14, 14, 20]
+    path = [np.array(poses[0], float)]
+    for a, b, n in zip(poses, poses[1:], steps):
+        path += [np.array(a) + (np.array(b) - a) * (1 - np.cos(np.pi * i / n)) / 2 for i in range(1, n + 1)]
+    ends = [arm_pose(parts, *p) for p in poses]
+    everything = [p for pose in ends for p in pose if link_of(p[0], p[1])] + parts
+    view = View(everything, 62, 16, (800, 600))
+    frames = [view.render(arm_pose(parts, *p)) for p in path]
+    gif(frames, OUT / 'arm.gif', [700] + [80] * (len(frames) - 2) + [700])
 
 
 LABELS = [('Battery', r'^Akkupack'), ('Drive motors', r'^2232U_SR'), ('Gearboxes', r'^22GPT'),
           ('Raspberry Pi shield', r'^EduArt'), ('Emergency stop', r'^Not-Aus, Pilzkopf'), ('Rocker switch', r'^Wippschalter'),
           ('Status LED', r'^Status-LED, Linse'), ('Front camera', r'^Frontkamera Objektiv'), ('LiDAR', r'^OUT_SHELL'),
-          ('Time-of-flight sensors', r'^ToF hinten links'), ('Arm turntable', r'^Drehkranz')]
+          ('Time-of-flight sensors', r'^ToF hinten links'), ('Robot arm', r'^Oberarm')]
 
 
 def components(parts):
@@ -182,6 +267,8 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     parts = load(sys.argv[1])
+    parts += servos(parts)
+    arm(parts)
     turntable(parts)
     suspension(parts)
     gripper(parts)

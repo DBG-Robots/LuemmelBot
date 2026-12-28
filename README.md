@@ -19,6 +19,8 @@ A six-wheeled rescue robot for the RoboCup Rapidly Manufactured Robot Challenge 
 
 ## In motion
 
+![Arm](docs/bilder/arm.gif)
+
 ![Turntable](docs/bilder/drehung.gif)
 
 ## What you can reuse

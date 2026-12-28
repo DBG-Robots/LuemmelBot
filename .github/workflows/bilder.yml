@@ -31,6 +31,15 @@ jobs:
       - run: python3 tools/bilder.py "$RUNNER_TEMP"/step/*Wettbewerb*.step "$RUNNER_TEMP"/step/*W-Seminar*.step
       - name: Render animations and assembly steps
         run: python3 tools/animationen.py "$RUNNER_TEMP"/step/*Wettbewerb*.step
+      - name: Render the overview of the printed parts
+        run: python3 tools/druckteile.py
+      - name: Attach the print files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          (cd cad/druckteile && zip -q "$RUNNER_TEMP/LuemmelBot-Print.zip" *.stl)
+          gh release upload "$TAG" "$RUNNER_TEMP/LuemmelBot-Print.zip" --clobber
       - name: Attach the pictures to the release
         env:
           GH_TOKEN: ${{ github.token }}
