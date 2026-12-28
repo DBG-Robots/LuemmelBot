@@ -44,7 +44,7 @@ def load(step):
         vertices = trimesh.transform_points(mesh.vertices, transform) * 1000
         rgb = np.asarray(mesh.visual.material.baseColorFactor[:3], float) / 255
         parts.append((node, vertices, np.asarray(mesh.faces), srgb(rgb)))
-    return parts
+    return [dome(parts, p) if re.search(CFG['kuppel'], p[0]) else p for p in parts]
 
 
 def extra_parts(entries):
@@ -73,6 +73,21 @@ def bbox(parts):
 def centre(parts):
     lo, hi = bbox(parts)
     return (lo + hi) / 2
+
+
+def dome(parts, part):
+    """The mesher leaves holes in the LiDAR dome, so close it as a solid of revolution."""
+    name, v, _, colour = part
+    c = CFG['sensoren']['lidar']
+    flipped = centre([part])[2] < centre(find(parts, c['teile']))[2]
+    tilt = 0 if flipped else np.radians(c['neigung'])
+    up = np.array([0, -np.sin(tilt), np.cos(tilt)]) * (-1 if flipped else 1)
+    height = v @ up
+    rim = v[height < height.min() + 1]
+    axis = (rim.min(0) + rim.max(0)) / 2
+    turns = [trimesh.transformations.rotation_matrix(a, up, axis) for a in np.radians(range(0, 360, 10))]
+    hull = trimesh.convex.convex_hull(np.vstack([trimesh.transform_points(v, m) for m in turns]))
+    return name, np.asarray(hull.vertices), np.asarray(hull.faces), colour
 
 
 class Robot:

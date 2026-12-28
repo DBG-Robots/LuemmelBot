@@ -1,4 +1,5 @@
 {
+  "kuppel": "^OUT_SHELL:1_1$",
   "sensoren": {
     "lidar": {"teile": "^OUT_SHELL", "neigung": 10, "vertikal": [-7, 52], "min": 100},
     "tof": [
