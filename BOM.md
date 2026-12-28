@@ -81,6 +81,8 @@ Counted from the CAD model. The list may be incomplete, so keep spares. About 27
 | M3 heat-set insert, 5 mm long (motor mounts) | 12 |
 | M3 heat-set insert, 5.7 mm long (battery tray) | 3 |
 | M3 slot nuts for MakerBeam | as needed |
+| M2.5 × 6 socket head ISO 4762 (extension shield on its carriers) | 4 |
+| M2.5 screw with nut (Raspberry Pi on base plate, length to suit the spacers) | 4 |
 | M2 × 5, one socket head and one countersunk (camera tilt) | 2 |
 | M2 (gripper bed to servo) | 2 |
 

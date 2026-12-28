@@ -9,7 +9,7 @@ import trimesh
 
 from bilder import ROOT
 
-SHIFT = 0.2
+SHIFT = 0.4
 SKIP = ('querlenker',)  # already elongated in the CAD model
 
 
