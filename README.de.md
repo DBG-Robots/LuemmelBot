@@ -19,12 +19,7 @@ Rettungsroboter mit sechs Rädern für die RoboCup Rapidly Manufactured Robot Ch
 
 ## In Bewegung
 
-| ![Fahrwerk](docs/bilder/federung.gif) | ![Greifer](docs/bilder/greifer.gif) |
-|---|---|
-
 ![Turntable](docs/bilder/drehung.gif)
-
-![Components](docs/bilder/bauteile.png)
 
 ## Was sich übernehmen lässt
 
