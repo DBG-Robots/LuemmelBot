@@ -503,7 +503,7 @@ def suspension(parts, out):
     g.axhline(ext, color='#0b6bcb', lw=1)
     g.axhline(block, color='#c2570c', lw=1)
     if not usable.all():
-        g.text(travel[0], ext - 0.8, f'longer than the {ext} mm damper', color='#b42318', fontsize=10, va='top')
+        g.text(travel[usable][0], ext + 0.4, f'longer than the {ext} mm damper', color='#b42318', fontsize=10, va='bottom')
     graph([0.62, 0.37, 0.35, 0.23], lateral, 'wheel sideways (mm)')
     g = graph([0.62, 0.08, 0.35, 0.23], 2 * (inner + wheel_x + lateral), 'track width (mm)')
     g.set_xlabel('wheel travel from ride height (mm)', color=INK)
