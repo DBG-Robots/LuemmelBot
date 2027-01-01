@@ -19,9 +19,10 @@
     "stangen": "^Abstandsclip",
     "bolzen": "^Cup Head",
     "reifen": "^Reifen",
-    "daempferauge": [24, -4],
+    "daempferauge": [24, 0],
     "daempfer": {"ausgefahren": 70, "block": 60},
-    "lenkerwinkel": [-23, 17.5]
+    "lenkerwinkel": [-23, 8],
+    "ruhelage": -9
   },
   "raeder": "Reifen|Rad|Wheel",
   "gazebo": {
@@ -30,14 +31,16 @@
     "lidar_g": 265,
     "imu_teil": "^EduArt Extension Shield",
     "traeger_ab": 40,
-    "dreht_mit": "^(Reifen|Radgleiter|Radkappe|Wheel|Shaft|Hexagon Socket Set Screw)",
+    "dreht_mit": "^(Reifen|Radgleiter|Radkappe|Radring|Wheel|Shaft|Hexagon Socket Set Screw)",
     "kollision": {
       "rahmen": "^(MakerBeam_|Grundplatte|Akkuwanne)",
       "boegen": "^Eckbogen",
       "mast": "^(LiDAR|OUT_SHELL|YC_ST|geruest)",
       "aufbau": ""
     },
+    "gleitteile": {"radring": "^Radring", "radkappe": "^Radkappe", "radgleiter": "^Radgleiter"},
     "reibung": 1.0,
+    "reibung_gleitteile": 0.25,
     "rad_nm": 1.0,
     "rad_rad_s": 8.0,
     "federung_hz": 2.5,
