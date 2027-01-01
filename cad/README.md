@@ -26,9 +26,10 @@ The STL files are already rotated onto their print face; the number in the file 
 | [Motor housing left](druckteile/motorgehaeuse_links_3x_PLA.stl) | 3 | PLA | 4 | 40 % | 62 |
 | [Motor housing right](druckteile/motorgehaeuse_rechts_3x_PLA.stl) | 3 | PLA | 4 | 40 % | 62 |
 | [Upper wishbone](druckteile/querlenker_oben_6x_PETG.stl) | 6 | PETG | 6 | 100 % | 26 |
-| [Lower wishbone](druckteile/querlenker_unten_6x_PETG.stl) | 6 | PETG | 6 | 100 % | 38 |
+| [Lower wishbone](druckteile/querlenker_unten_6x_PETG.stl) | 6 | PETG | 6 | 100 % | 40 |
 | [Wheel slider](druckteile/radgleiter_6x_PETG.stl) | 6 | PETG | 4 | 100 % | <1 |
 | [Wheel cap](druckteile/radkappe_6x_TPU.stl) | 6 | TPU 95A | 4 | 100 % | 6 |
+| [Wheel ring](druckteile/radring_4x_PETG.stl) | 4 | PETG | 4 | 100 % | 27 |
 | [Rod sleeve 1.5 mm](druckteile/stangenclip_1_5mm_6x_PETG.stl) | 6 | PETG | 4 | 100 % | <1 |
 | [Rod sleeve 2.5 mm](druckteile/stangenclip_2_5mm_4x_PETG.stl) | 4 | PETG | 4 | 100 % | <1 |
 | [Rod sleeve 2 mm](druckteile/stangenclip_2mm_6x_PETG.stl) | 6 | PETG | 4 | 100 % | <1 |

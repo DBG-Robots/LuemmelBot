@@ -6,9 +6,10 @@ Linear finite element estimates for single printed parts under a steady load, ty
 
 | Part and load case | Safety factor |
 |---|--:|
-| Lower wishbone, landing on a block | 2.3 |
+| Lower wishbone, landing on a block | 2.1 |
 | Lower wishbone, landing at mid spring travel | 2.0 |
 | Upper wishbone, hit on an edge | 2.0 |
+| Wheel ring, 60 N sideways on its edge | 2.4 |
 | Battery tray, shock forwards / backwards / sideways | 1.7 / 1.7 / 1.7 |
 | LiDAR cage arch, rollover B | 2.3 |
 | LiDAR cage arch, rollover A | **1.5, below target** |
@@ -23,4 +24,4 @@ Linear finite element estimates for single printed parts under a steady load, ty
 
 ## Key figures
 
-Calculated: mass about 6 kg, width 286 mm, grip force at the torque limit 40 N.
+Calculated: mass about 6 kg, width 285 mm, grip force at the torque limit 40 N.

@@ -8,7 +8,8 @@ Rettungsroboter mit sechs Rädern für die RoboCup Rapidly Manufactured Robot Ch
 
 | | |
 |---|---|
-| Maße (CAD) | 286 × 412 × 263 mm mit eingeklapptem Arm (Liga-Grenze: 300 mm Breite) |
+| Maße (CAD) | 285 × 412 × 271 mm mit eingeklapptem Arm (Liga-Grenze: 300 mm Breite) |
+| Bodenfreiheit | 22 mm |
 | Masse (Schätzung aus dem CAD) | etwa 6 kg |
 | Antrieb | 6 × Faulhaber 2232 mit Getriebe 22GPT, Panzerlenkung |
 | Fahrwerk | Doppelquerlenker neben dem Frame, 2 Dämpfer (70 mm) pro Rad |

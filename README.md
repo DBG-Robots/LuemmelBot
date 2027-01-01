@@ -8,7 +8,8 @@ A six-wheeled rescue robot for the RoboCup Rapidly Manufactured Robot Challenge 
 
 | | |
 |---|---|
-| Size (CAD) | 286 × 412 × 263 mm with the arm folded (league width limit: 300 mm) |
+| Size (CAD) | 285 × 412 × 271 mm with the arm folded (league width limit: 300 mm) |
+| Ground clearance | 22 mm |
 | Mass (CAD estimate) | about 6 kg |
 | Drive | 6 × Faulhaber 2232 with 22GPT gearbox, skid steering |
 | Suspension | double wishbones beside the frame, 2 dampers (70 mm) per wheel |

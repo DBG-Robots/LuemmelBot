@@ -30,7 +30,7 @@ Rods, wishbones, motor housings, dampers, rod sleeves ([order](../modules/suspen
 
 ### 4. Wheels
 
-Wheels, wheel caps with sliders.
+Wheels, wheel caps with sliders. On the four corner wheels lay the ring on the rim before the cap goes on.
 
 ![Step 4: wheels](../bilder/schritt-4.png)
 
