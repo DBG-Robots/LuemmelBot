@@ -20,7 +20,7 @@ STEPS = [  # one picture per step of docs/build; the first matching step takes a
     r'^(MakerBeam|Makerbeam|Grundplatte)',
     r'^(Akku)',
     r'^(Querlenker|rod|Rod|Shaft|Spring|Housing|Bushing|Abstandsclip|Ausfederpuffer|Motor|2232|22GPT|Body)',
-    r'^(Reifen|Wheel|Radkappe|Radgleiter)',
+    r'^(Reifen|Wheel|Radkappe|Radgleiter|Radring)',
     r'^(Shield|EduArt|Status-LED|Not-Aus|Wippschalter|Kabelclip|solid|YC_)',
     r'^(Seitenscheibe|Heckscheibe|Deckscheibe|Trennwand|LiDAR|OUT_SHELL|M12|ToF|Frontkamera|Kamerahalter|Eckwinkel)',
     r'^(Armsockel|Armservo|Drehkranz|Drehritzel|Haltering|Kugellager|Lagerachse|Servokorb|Oberarm|Unterarm'
@@ -217,7 +217,7 @@ LABELS = [('Battery', r'^Akkupack'), ('Drive motors', r'^2232U_SR'), ('Gearboxes
 
 
 def components(parts):
-    shown = [p for p in parts if not re.search(r'^(Seitenscheibe|Heckscheibe|Deckscheibe|LiDAR-Kaefigkuppel|Reifen|Radkappe|Eckbogen)',
+    shown = [p for p in parts if not re.search(r'^(Seitenscheibe|Heckscheibe|Deckscheibe|LiDAR-Kaefigkuppel|Reifen|Radkappe|Radring|Eckbogen)',
                                                p[0])]
     size = (1400, 1000)
     view = View(shown, 55, 38, size)

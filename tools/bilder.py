@@ -2,7 +2,7 @@
 
     python3 tools/bilder.py LuemmelBot-Wettbewerb.step LuemmelBot-W-Seminar.step
 
-The STEP files are in mm, z up, front towards -y, floor at z = 0.
+The STEP files are in mm, z up, front towards -y.
 Sensor angles and part names are set in sensoren.json.
 """
 import json
@@ -56,6 +56,12 @@ def extra_parts(entries):
         vertices = mesh.vertices @ m[:, :3].T + m[:, 3]
         out.append((Path(e['stl']).stem, vertices, np.asarray(mesh.faces), np.array([0.16, 0.16, 0.17])))
     return out
+
+
+def on_floor(parts):
+    """Lowers or lifts the model until the tyres stand on z = 0."""
+    down = bbox(find(parts, CFG['fahrwerk']['reifen']))[0] * [0, 0, 1]
+    return [(name, v - down, f, rgb) for name, v, f, rgb in parts]
 
 
 def find(parts, pattern):
@@ -373,8 +379,10 @@ def field_of_view(parts, layers, out, title):
 def dimensions(parts, out):
     robot = Robot(parts)
     lo, hi = bbox(parts)
-    wheels = re.compile(CFG['raeder'])
-    clearance = min(p[1][:, 2].min() for p in parts if not wheels.search(p[0]))
+    tyre_lo, tyre_hi = bbox([find(parts, CFG['fahrwerk']['reifen'])[0]])
+    inside = min(abs(tyre_lo[0]), abs(tyre_hi[0]))
+    between = [p for p in parts if np.abs(p[1][:, 0]).max() < inside + 1]      # everything between the wheels
+    clearance = min(p[1][:, 2].min() for p in between)
     size = hi - lo
     views = [('front', ((1, 0, 0), (0, 0, 1), (0, 1, 0)), (lo[0], hi[0])),
              ('side', ((0, 1, 0), (0, 0, 1), (-1, 0, 0)), (lo[1], hi[1])),
@@ -400,7 +408,7 @@ def dimensions(parts, out):
         arrow(ax, (u[0] - 30, v[0]), (u[0] - 30, v[1]), f'{v[1] - v[0]:.0f}', (-18, 0))
         if name == 'side':
             ax.plot([u[0] - 10, u[1] + 10], [0, 0], color=INK, lw=0.8)
-            low = min((p[1] for p in parts if not wheels.search(p[0])), key=lambda v: v[:, 2].min())
+            low = min((p[1] for p in between), key=lambda v: v[:, 2].min())
             y = low[low[:, 2].argmin(), 1]
             ax.plot([y, y], [clearance, -42], color=INK, lw=0.7)
             ax.plot([y - 6, y + 6], [clearance, clearance], color=INK, lw=1.2)
@@ -421,12 +429,13 @@ def linkage(parts):
     inner = np.median(np.abs(rods[:, 0]))
     z_low, z_up = rods[:, 2].min(), rods[:, 2].max()
     bolts = np.array([centre([p]) for p in find(parts, c['bolzen'])])
-    length = np.median(np.abs(bolts[:, 0])) - inner
+    rest = np.radians(c['ruhelage'])                # link angle in the STEP file, at ride height
+    length = (np.median(np.abs(bolts[:, 0])) - inner) / np.cos(rest)
     ex, ez = c['daempferauge']
 
     def state(phi):
         a = np.radians(phi)
-        shift = np.array([length * (np.cos(a) - 1), length * np.sin(a)])
+        shift = length * np.array([np.cos(a) - np.cos(rest), np.sin(a) - np.sin(rest)])
         eye = np.array([ex * np.cos(a) - ez * np.sin(a), ex * np.sin(a) + ez * np.cos(a)])
         return shift, eye, np.hypot(eye[0], z_up - z_low - eye[1])
 
@@ -456,13 +465,14 @@ def suspension(parts, out):
     fig.text(0.02, 0.95, 'Suspension travel, one wheel seen from the front', fontsize=19, color=INK, weight='bold')
     ax = fig.add_axes([0.05, 0.09, 0.50, 0.80])
     chassis = -z_low       # ground at ride height, relative to the lower inner rod
-    styles = [(phi_max, '#c2570c', 'full compression'), (0.0, INK, 'ride height'), (droop_limit, '#0b6bcb', 'damper fully extended')]
+    knee = length * np.array([np.cos(np.radians(c['ruhelage'])), np.sin(np.radians(c['ruhelage']))])
+    styles = [(phi_max, '#c2570c', 'full compression'), (c['ruhelage'], INK, 'ride height'), (droop_limit, '#0b6bcb', 'damper fully extended')]
     for p, colour, label in styles:
         shift, eye, dl = state(p)
-        lw = 2.6 if p == 0 else 1.6
+        lw = 2.6 if p == c['ruhelage'] else 1.6
         for h in (0, z_up - z_low):
-            ax.plot([0, length + shift[0]], [h, h + shift[1]], color=colour, lw=lw, marker='o', ms=5)
-        ax.plot([length + shift[0]] * 2, [shift[1], z_up - z_low + shift[1]], color=colour, lw=lw)
+            ax.plot([0, knee[0] + shift[0]], [h, h + knee[1] + shift[1]], color=colour, lw=lw, marker='o', ms=5)
+        ax.plot([knee[0] + shift[0]] * 2, [knee[1] + shift[1], z_up - z_low + knee[1] + shift[1]], color=colour, lw=lw)
         ax.plot([0, eye[0]], [z_up - z_low, eye[1]], color=colour, lw=lw * 0.8, ls=(0, (3, 2)))
         centre_w = np.array([wheel_x + shift[0], wheel_z + shift[1]])
         ax.add_patch(plt.Rectangle(centre_w - (width / 2, radius), width, 2 * radius, fill=False, ec=colour, lw=lw * 0.7))
@@ -539,7 +549,8 @@ def corner_parts(parts, inner):
 def posed(groups, phi, inner, z_low, z_up, state):
     """Moves the parts of one corner to the link angle phi."""
     shift, eye, length = state(phi)
-    _, eye0, length0 = state(0.0)
+    rest = CFG['fahrwerk']['ruhelage']
+    _, eye0, length0 = state(rest)
     top = np.array([-inner, z_up])                                  # upper damper eye (x, z)
     axis0 = np.array([-eye0[0], z_low + eye0[1] - z_up]) / length0
     axis1 = np.array([-eye[0], z_low + eye[1] - z_up]) / length
@@ -547,7 +558,7 @@ def posed(groups, phi, inner, z_low, z_up, state):
                      [axis0[0] * axis1[1] - axis0[1] * axis1[0], axis0 @ axis1]])
     spring = np.vstack([p[1] for p in groups['spring']])[:, [0, 2]]
     t0, t1 = ((spring - top) @ axis0)[[((spring - top) @ axis0).argmin(), ((spring - top) @ axis0).argmax()]]
-    a = np.radians(phi)
+    a = np.radians(phi - rest)
     swing = np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])   # about a rod, -x is outwards
 
     def move(group, q):
@@ -580,7 +591,7 @@ def posed(groups, phi, inner, z_low, z_up, state):
 def suspension_parts(parts, out):
     inner, z_low, z_up, _, state, droop = linkage(parts)
     groups = corner_parts(parts, inner)
-    poses = [('damper fully extended', droop), ('ride height', 0.0), ('full compression', CFG['fahrwerk']['lenkerwinkel'][1])]
+    poses = [('damper fully extended', droop), ('ride height', CFG['fahrwerk']['ruhelage']), ('full compression', CFG['fahrwerk']['lenkerwinkel'][1])]
     fig = plt.figure(figsize=(16, 8), dpi=100)
     fig.text(0.02, 0.93, 'Suspension under compression, rear wheel seen from behind', fontsize=19, color=INK, weight='bold')
     u, v = (20, 145), (-14, 134)
@@ -609,6 +620,7 @@ def main():
         sys.exit(__doc__)
     competition, seminar = load(sys.argv[1]), load(sys.argv[2])
     seminar += extra_parts(CFG['zusatzteile_wseminar'])
+    competition, seminar = on_floor(competition), on_floor(seminar)
     fov = ROOT / 'sichtfeld' / 'bilder'
     docs = ROOT / 'docs' / 'bilder'
     orange, blue = (0.98, 0.66, 0.22), (0.25, 0.62, 0.90)
