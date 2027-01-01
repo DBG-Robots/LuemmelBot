@@ -22,6 +22,25 @@ Linear finite element estimates for single printed parts under a steady load, ty
 | Left gripper neck, 40 N | 2.7 |
 | Left rack / right slider, 40 N | 3.1 / 2.3 |
 
+## Courses in simulation
+
+Gazebo, courses from the RMRC 2023 Construction Guide, 30 random poses per course. The value is the share of short drives of 10 to 12 cm that reach their goal without getting stuck. Differences below about 10 points are within the scatter.
+
+| Course | Before 1 January 2027 | Now |
+|---|--:|--:|
+| Ramps on crossover slope, turned ramps | 29 % | 63 % |
+| Ramps on crossover slope, continuous | 63 % | 69 % |
+| Elevated ramps | 17 % | 31 % |
+| K-rails, flat | 71 % | 96 % |
+| K-rails on crossover slope | 69 % | 82 % |
+| Hurdles, one layer | 94 % | 90 % |
+| Hurdles, two layers | 81 % | 85 % |
+| Incline, 15° | 85 % | 85 % |
+| Sand and gravel, as a firm surface | 54 % | 60 % |
+| Wheel lift when driving into a wall at an angle, mean | 31 mm | 14 mm |
+
+How far the wheels sink into sand and gravel is not simulated. Method: [`tools/mobility.py`](https://github.com/DBG-Robots/LuemmelBot-Sim/blob/main/tools/mobility.py).
+
 ## Key figures
 
 Calculated: mass about 6 kg, width 285 mm, grip force at the torque limit 40 N.
